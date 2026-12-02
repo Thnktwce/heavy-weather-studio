@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import EngineDeck from '../components/EngineDeck.astro';
+import EngineMap from '../components/EngineMap.astro';
+import { localePath, formatDate, type Lang } from '../lib/i18n';
+import { engine, engineModules, pageCopy } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const eng = engine[lang];
+const snap = engine.snapshot;
+const page = pageCopy(lang).engineering;
+const flows = engineModules.flows[lang];
+const decisions = engineModules.decisions[lang];
+const limits = engineModules.limits[lang];
+const L = lang === 'ru'
+  ? { version: 'Версия', released: 'Релиз', unity: 'Unity', snapshot: 'Срез', modules: 'Модули и зависимости', modulesIntro: 'Зависимости направлены внутрь: адаптеры зависят от приложения и домена, композиция собирает реализации. Редакторские инструменты отделены от рантайма.', flows: 'Потоки данных', flowsLabel: 'RUNTIME / ДАННЫЕ', flowsIntro: 'Три пути, на которых держатся сохранения, монетизация и телеметрия.', decisions: 'Решения и их причины', decisionsLabel: 'ADR / ПОЧЕМУ ТАК', limits: 'Известные ограничения', limitsLabel: 'ГРАНИЦЫ', limitsIntro: 'То, что ещё не доказано или сознательно не сделано.', title: 'Enterprise Engine — инженерный кейс · POLYUS' }
+  : { version: 'Version', released: 'Released', unity: 'Unity', snapshot: 'Snapshot', modules: 'Modules and dependencies', modulesIntro: 'Dependencies point inward: adapters depend on application and domain, composition wires the implementations. Editor tools stay apart from the runtime.', flows: 'Data flows', flowsLabel: 'RUNTIME / DATA', flowsIntro: 'Three paths that saves, monetization and telemetry rely on.', decisions: 'Decisions and their reasons', decisionsLabel: 'ADR / WHY', limits: 'Known limitations', limitsLabel: 'LIMITS', limitsIntro: 'What is not proven yet or deliberately not done.', title: 'Enterprise Engine — engineering case · POLYUS' };
+const site = Astro.site!;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'POLYUS', item: new URL(localePath(lang, '/'), site).href },
+      { '@type': 'ListItem', position: 2, name: 'Engineering', item: new URL(localePath(lang, '/engineering/'), site).href },
+      { '@type': 'ListItem', position: 3, name: 'Enterprise Engine', item: new URL(localePath(lang, '/engineering/enterprise-engine/'), site).href },
+    ],
+  },
+];
+---
+
+<BaseLayout lang={lang} path="/engineering/enterprise-engine/" title={L.title} description={eng.intro} nav="engineering" jsonLd={jsonLd}>
+  <PageHead lang={lang} eyebrow="ENGINEERING / CASE" title="Enterprise Engine" lead={eng.intro} crumbs={[{ label: 'Engineering', href: '/engineering/' }, { label: 'Enterprise Engine' }]} />
+
+  <section class="engine section-block flush-top">
+    <div class="shell">
+      <p class="ai-note">{page.aiNote}</p>
+      <dl class="engine-facts">
+        <div><dt>{L.version}</dt><dd>{snap.version}</dd></div>
+        <div><dt>{L.released}</dt><dd>{formatDate(new Date(snap.released), lang)}</dd></div>
+        <div><dt>{L.unity}</dt><dd>{snap.unity}</dd></div>
+        <div><dt>{L.snapshot}</dt><dd>{formatDate(new Date(snap.date), lang)} · {snap.branch}</dd></div>
+      </dl>
+
+      <div class="engine-summary">
+        <p class="engine-lead">{eng.lead}</p>
+        <div><p>{eng.summary}</p><span class="engine-status">{eng.status}</span></div>
+      </div>
+      <EngineDeck lang={lang} />
+
+      <div class="engine-detail">
+        <div class="engine-detail-heading">
+          <p class="eyebrow">{eng.architectureLabel}</p>
+          <div><h3>{eng.architectureTitle}</h3><p>{eng.architectureIntro}</p></div>
+        </div>
+        <div class="engine-layers">
+          {
+            eng.layers.map((layer) => (
+              <article class="engine-layer">
+                <span class="engine-layer-number">{layer.number}</span>
+                <h4>{layer.title}</h4>
+                <div><span class="engine-layer-tag">{layer.tag}</span><p>{layer.text}</p></div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="engine-block wide" id="modules">
+        <div>
+          <p class="eyebrow">{lang === 'ru' ? 'КАТАЛОГ / ЗАВИСИМОСТИ' : 'CATALOG / DEPENDENCIES'}</p>
+          <h3>{L.modules}</h3>
+          <p>{L.modulesIntro}</p>
+        </div>
+        <div>
+          <EngineMap lang={lang} />
+        </div>
+      </div>
+
+      <div class="engine-boundary">
+        <div><p class="eyebrow">{eng.flowLabel}</p><h3>{eng.flowTitle}</h3></div>
+        <div class="engine-flow">
+          {
+            eng.flow.map((step, i) => (
+              <div class="engine-flow-step">
+                <span class="eyebrow">{String(i + 1).padStart(2, '0')}</span>
+                <h4>{step.title}</h4>
+                <p>{step.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="engine-block wide">
+        <div><p class="eyebrow">{L.flowsLabel}</p><h3>{L.flows}</h3><p>{L.flowsIntro}</p></div>
+        <div class="engine-flows">
+          {
+            flows.map((flow) => (
+              <div class="engine-flow-card">
+                <h4>{flow.title}</h4>
+                <ol>
+                  {flow.steps.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ol>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="engine-block">
+        <div><p class="eyebrow">{L.decisionsLabel}</p><h3>{L.decisions}</h3></div>
+        <ul class="engine-decisions">
+          {
+            decisions.map((d) => (
+              <li>
+                <h4>{d.title}</h4>
+                <p>{d.why}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="engine-evidence">
+        <div><p class="eyebrow">{eng.evidenceLabel}</p><h3>{eng.evidenceTitle}</h3><p>{eng.evidenceIntro}</p></div>
+        <div class="engine-evidence-list">
+          {
+            eng.evidence.map((item) => (
+              <article class="engine-evidence-item">
+                <span class="engine-proof-tag">{item.state}</span>
+                <div><h4>{item.title}</h4><p>{item.text}</p></div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="engine-roadmap">
+        <div><p class="eyebrow">{eng.roadmapLabel}</p><h3>{eng.roadmapTitle}</h3><p>{eng.roadmapIntro}</p></div>
+        <ol>
+          {
+            eng.roadmap.map((item) => (
+              <li>
+                <span class="engine-proof-tag">{item.state}</span>
+                <h4>{item.title}</h4>
+                <p>{item.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="engine-roadmap">
+        <div><p class="eyebrow">{L.limitsLabel}</p><h3>{L.limits}</h3><p>{L.limitsIntro}</p></div>
+        <ol>
+          {limits.map((item) => <li><p style="color:var(--ivory)">{item}</p></li>)}
+        </ol>
+      </div>
+
+      <p class="engine-asof">{eng.asof}</p>
+    </div>
+  </section>
+</BaseLayout>

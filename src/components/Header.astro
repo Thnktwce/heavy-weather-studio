@@ -1,0 +1,62 @@
+---
+import { localePath, otherLang, t, type Lang } from '../lib/i18n';
+import type { NavKey } from '../layouts/BaseLayout.astro';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  nav: NavKey;
+  hasAlternate: boolean;
+  alternatePath?: string;
+}
+const { lang, path, nav, hasAlternate, alternatePath } = Astro.props;
+const copy = t(lang);
+const alt = otherLang(lang);
+const items: { key: NavKey; href: string; label: string }[] = [
+  { key: 'games', href: '/games/', label: copy.navGames },
+  { key: 'engineering', href: '/engineering/', label: copy.navEngineering },
+  { key: 'creative', href: '/creative/', label: copy.navCreative },
+  { key: 'journal', href: '/journal/', label: copy.navJournal },
+  { key: 'about', href: '/about/', label: copy.navAbout },
+  { key: 'contact', href: '/contact/', label: copy.navContact },
+];
+// Without a translation the switch leads to the other language's section index (or its home).
+const section = path.split('/')[1] ?? '';
+const sectionRoots = ['games', 'engineering', 'creative', 'journal', 'about', 'contact', 'privacy'];
+const fallback = sectionRoots.includes(section) ? `/${section}/` : '/';
+const altHref = alternatePath ?? (hasAlternate ? localePath(alt, path) : localePath(alt, fallback));
+const hrefFor = (l: Lang) => (l === lang ? localePath(lang, path) : altHref);
+---
+
+<header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="site-name" href={localePath(lang, '/')} aria-label={copy.homeLabel}>
+      <img src="/favicon.svg" alt="" width="30" height="30" />POLYUS
+    </a>
+    <div class="header-actions">
+      <nav aria-label={copy.mainNav}>
+        {items.map((item) => (
+          <a href={localePath(lang, item.href)} aria-current={nav === item.key ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <div class="language-switch" role="group" aria-label={copy.langSwitch}>
+        {(['ru', 'en'] as Lang[]).map((l, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            <a
+              href={hrefFor(l)}
+              hreflang={l}
+              lang={l}
+              aria-current={l === lang ? 'true' : undefined}
+              data-lang={l}
+            >
+              {l.toUpperCase()}
+            </a>
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>

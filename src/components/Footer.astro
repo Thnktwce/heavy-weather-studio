@@ -1,0 +1,17 @@
+---
+import { localePath, t, type Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t(lang);
+---
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>POLYUS / TECHNICAL GAME DESIGN</span>
+    <a href="#top">{copy.backToTop}</a>
+    <a href={localePath(lang, '/privacy/')}>{copy.privacy}</a>
+    <span>{copy.footerNote}</span>
+  </div>
+</footer>

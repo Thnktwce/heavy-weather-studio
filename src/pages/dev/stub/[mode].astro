@@ -1,0 +1,31 @@
+---
+// Fake playable for the dev bench: speaks protocol polyus-playable/1.
+export const getStaticPaths = () => (import.meta.env.PROD ? [] : ['ok', 'error', 'silent'].map((mode) => ({ params: { mode } })));
+const { mode } = Astro.params;
+---
+
+<html lang="ru">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>stub</title></head>
+  <body style="margin:0;height:100vh;display:grid;place-items:center;background:#202020;color:#e9e3d9;font:16px Arial">
+    <div style="text-align:center">
+      <p id="status">stub: {mode}</p>
+      <button id="tap" style="font-size:20px;padding:16px 26px">Tap ×3</button>
+      <p id="log" style="font:12px monospace;opacity:.7"></p>
+    </div>
+    <script is:inline define:vars={{ mode }}>
+      const send = (type) => parent.postMessage({ protocol: 'polyus-playable/1', type }, '*');
+      const log = (t) => (document.getElementById('log').textContent = t);
+      let taps = 0;
+      if (mode === 'ok') send('ready');
+      if (mode === 'error') setTimeout(() => send('error'), 600);
+      document.getElementById('tap').onclick = () => {
+        if (mode !== 'ok') return;
+        taps++;
+        if (taps === 1) send('start');
+        log('taps: ' + taps);
+        if (taps >= 3) send('complete');
+      };
+      addEventListener('message', (e) => { if (e.data && e.data.protocol === 'polyus-playable/1') log('got: ' + e.data.type); });
+    </script>
+  </body>
+</html>

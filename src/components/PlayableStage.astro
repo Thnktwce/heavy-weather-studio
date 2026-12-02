@@ -1,0 +1,49 @@
+---
+import { localePath, type Lang } from '../lib/i18n';
+import { safeImage } from '../lib/media';
+interface Props {
+  lang: Lang;
+  slug: string;
+  title: string;
+  src: string;
+  poster?: string;
+  orientation?: 'portrait' | 'landscape';
+  sameOrigin?: boolean;
+  cta?: boolean;
+}
+const { lang, slug, title, src, poster, orientation = 'portrait', sameOrigin = true, cta = true } = Astro.props;
+const posterUrl = safeImage(poster);
+const labels = lang === 'ru'
+  ? { play: 'Играть', loading: 'Загрузка демо…', complete: 'Демо пройдено', replay: 'Сыграть ещё', failed: 'Демо не запустилось', failedText: 'Проверьте соединение и попробуйте ещё раз.', cta: 'Обсудить проект', mute: 'Без звука', unmute: 'Со звуком', full: 'Во весь экран', exitFull: 'Выйти', close: 'Закрыть' }
+  : { play: 'Play', loading: 'Loading the demo…', complete: 'Demo complete', replay: 'Play again', failed: 'The demo did not start', failedText: 'Check your connection and try again.', cta: 'Discuss a project', mute: 'Mute', unmute: 'Sound on', full: 'Full screen', exitFull: 'Exit', close: 'Close' };
+---
+
+<polyus-playable
+  data-slug={slug}
+  data-title={title}
+  data-src={src}
+  data-same-origin={sameOrigin ? 'true' : 'false'}
+  data-cta={cta ? localePath(lang, '/contact/') : undefined}
+  data-labels={JSON.stringify(labels)}
+>
+  <div class="stage" data-stage data-orientation={orientation}>
+    <div class="stage-frame" data-frame>
+      <button type="button" class="stage-poster" data-poster data-play aria-label={`${labels.play}: ${title}`}>
+        {posterUrl && <img src={posterUrl} alt="" loading="lazy" />}
+        <span class="play" aria-hidden="true">▶</span>
+        <span>{labels.play}</span>
+      </button>
+      <div class="stage-overlay" data-overlay hidden aria-live="polite"></div>
+    </div>
+    <div class="stage-bar">
+      <button type="button" data-replay data-when-active hidden>{labels.replay}</button>
+      <button type="button" data-mute data-when-active hidden>{labels.mute}</button>
+      <button type="button" data-fullscreen data-when-active hidden>{labels.full}</button>
+      <button type="button" data-close data-when-active hidden>{labels.close}</button>
+    </div>
+  </div>
+</polyus-playable>
+
+<script>
+  import '../scripts/playable-stage';
+</script>

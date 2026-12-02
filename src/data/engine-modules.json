@@ -1,0 +1,366 @@
+{
+  "source": "Packages/CLAUDE.md, CHANGELOG.md and package.json files on Enterprise Engine dev @ 6fdca73a, read 03.12.2026",
+  "rings": [
+    {
+      "id": "0",
+      "ru": "Кольцо 0 · домен",
+      "en": "Ring 0 · domain",
+      "noteRu": "без Unity",
+      "noteEn": "no Unity"
+    },
+    {
+      "id": "1",
+      "ru": "Кольцо 1 · приложение",
+      "en": "Ring 1 · application",
+      "noteRu": "сервисы и порты",
+      "noteEn": "services and ports"
+    },
+    {
+      "id": "2",
+      "ru": "Кольцо 2 · адаптеры",
+      "en": "Ring 2 · adapters",
+      "noteRu": "Unity и платформы",
+      "noteEn": "Unity and platforms"
+    },
+    {
+      "id": "3",
+      "ru": "Кольцо 3 · композиция",
+      "en": "Ring 3 · composition",
+      "noteRu": "сборка зависимостей",
+      "noteEn": "dependency wiring"
+    },
+    {
+      "id": "editor",
+      "ru": "Editor",
+      "en": "Editor",
+      "noteRu": "инструменты редактора",
+      "noteEn": "editor tools"
+    }
+  ],
+  "modules": [
+    {
+      "id": "domain",
+      "ring": "0",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [],
+      "ru": "Сущности, value objects и порты. Не зависит от Unity, поэтому тестируется без PlayerLoop.",
+      "en": "Entities, value objects and ports. No Unity dependency, so it is tested without the PlayerLoop."
+    },
+    {
+      "id": "application",
+      "ring": "1",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "domain"
+      ],
+      "ru": "Сервисы и правила поверх портов: сохранения, экономика, события, телеметрия, настройки, локализация, жизненный цикл приложения.",
+      "en": "Services and rules on top of the ports: saves, economy, events, telemetry, settings, localization, app lifecycle."
+    },
+    {
+      "id": "security",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Защита сохранений, включая журнал против отката.",
+      "en": "Save protection, including the anti-rollback journal."
+    },
+    {
+      "id": "persistence",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Хранение сохранений под единым корнем данных; в WebGL — сброс на диск при скрытии вкладки.",
+      "en": "Save storage under one data root; on WebGL, a flush when the tab is hidden."
+    },
+    {
+      "id": "audio",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Категории звуков, бюджет голосов, музыка с кроссфейдами и плейлистами, фоновые петли, громкости игрока.",
+      "en": "Sound categories, a voice budget, music with crossfades and playlists, ambient loops, player volumes."
+    },
+    {
+      "id": "input",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Адаптер ввода поверх Unity Input System.",
+      "en": "Input adapter on top of the Unity Input System."
+    },
+    {
+      "id": "camera",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Камера и точки камеры, адресуемые строковым id.",
+      "en": "Camera and camera anchors addressed by string id."
+    },
+    {
+      "id": "content",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Загрузка авторского контента и якоря внутри него по строковому id.",
+      "en": "Loading authored content and the anchors inside it by string id."
+    },
+    {
+      "id": "vfx",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Эффекты с пулом объектов и гарантированным возвратом в пул.",
+      "en": "Effects with object pooling and a guaranteed return to the pool."
+    },
+    {
+      "id": "ui",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "UI-компоненты, включая LocalizedText — текст TextMeshPro, который показывает ключ локализации.",
+      "en": "UI components, including LocalizedText — a TextMeshPro text that shows a localization key."
+    },
+    {
+      "id": "analytics.gameanalytics",
+      "ring": "2",
+      "kind": "Runtime + Editor",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Адаптер GameAnalytics как один из приёмников телеметрии.",
+      "en": "GameAnalytics adapter as one of the telemetry sinks."
+    },
+    {
+      "id": "platform.steam",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "partial",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Steam: запуск, оверлей, страницы магазина, остановка после сохранения. В dev с 13.11.2026; проверен на заглушке API, не с настоящим Steamworks.",
+      "en": "Steam: start-up, overlay, store pages, shutdown after the save. In dev since 13 Nov 2026; verified against an API stub, not real Steamworks."
+    },
+    {
+      "id": "platform.crazygames",
+      "ring": "2",
+      "kind": "Runtime",
+      "status": "branch",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Реклама CrazyGames для WebGL. Живёт в игровых ветках, а не в dev.",
+      "en": "CrazyGames ads for WebGL. Lives in game branches, not in dev."
+    },
+    {
+      "id": "bootstrap",
+      "ring": "3",
+      "kind": "Runtime",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain",
+        "security",
+        "persistence",
+        "audio",
+        "input",
+        "camera",
+        "content",
+        "vfx",
+        "ui"
+      ],
+      "ru": "Корень композиции на VContainer: EngineScope, ProjectComposition, слоты адаптеров и защита от прямой регистрации.",
+      "en": "Composition root on VContainer: EngineScope, ProjectComposition, adapter slots and a guard against direct registration."
+    },
+    {
+      "id": "tools",
+      "ring": "editor",
+      "kind": "Editor",
+      "status": "release",
+      "dependsOn": [
+        "application",
+        "domain"
+      ],
+      "ru": "Doctor, валидаторы, Telemetry Dashboard и другие инструменты редактора.",
+      "en": "Doctor, validators, the Telemetry Dashboard and other editor tools."
+    }
+  ],
+  "statuses": {
+    "release": {
+      "ru": "в v0.3.0",
+      "en": "in v0.3.0"
+    },
+    "partial": {
+      "ru": "частично проверен",
+      "en": "partially verified"
+    },
+    "branch": {
+      "ru": "в игровых ветках",
+      "en": "in game branches"
+    }
+  },
+  "flows": {
+    "ru": [
+      {
+        "title": "Сохранение при выходе",
+        "steps": [
+          "IAppLifecycle: Foreground → Background или Quitting",
+          "AppQuitSequence: сначала все шаги SaveState",
+          "Сброс сохранений (на десктопе — ожидание до 2 с)",
+          "Шаги Shutdown, например остановка Steam"
+        ]
+      },
+      {
+        "title": "Реклама ставит игру на паузу",
+        "steps": [
+          "Игра запрашивает показ через AdsService",
+          "AdsService берёт паузу канала Gameplay",
+          "Адаптер сети показывает рекламу",
+          "Пауза снимается при любом исходе: показ, пропуск, ошибка, отмена"
+        ]
+      },
+      {
+        "title": "Событие → телеметрия",
+        "steps": [
+          "Игра публикует событие",
+          "Телеметрия собирает его",
+          "Приёмники картриджа и композиции получают событие",
+          "Ошибка одного приёмника изолирована от остальных"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Saving on exit",
+        "steps": [
+          "IAppLifecycle: Foreground → Background or Quitting",
+          "AppQuitSequence: every SaveState step first",
+          "Save flush (desktop waits up to 2 s)",
+          "Shutdown steps, such as stopping Steam"
+        ]
+      },
+      {
+        "title": "An ad pauses the game",
+        "steps": [
+          "The game asks AdsService to show an ad",
+          "AdsService takes a Gameplay pause hold",
+          "The network adapter shows the ad",
+          "The hold is released on every ending: shown, skipped, failed, cancelled"
+        ]
+      },
+      {
+        "title": "Event → telemetry",
+        "steps": [
+          "The game publishes an event",
+          "Telemetry collects it",
+          "The cartridge's and the composition's sinks receive it",
+          "A failing sink is isolated from the others"
+        ]
+      }
+    ]
+  },
+  "decisions": {
+    "ru": [
+      {
+        "title": "Одна версия на весь набор пакетов",
+        "why": "Игра собрана на «Enterprise Engine 0.3.0», а не на наборе независимо меняющихся пакетов. Цена — исправление в одном пакете поднимает версию всех."
+      },
+      {
+        "title": "Платформа выбирается на краю",
+        "why": "ProjectComposition живёт в сборке композиции игры, а не в картридже. Игровой код не называет вендора, и одна игра может выходить на разные площадки."
+      },
+      {
+        "title": "Один поставщик на слот — иначе ошибка",
+        "why": "VContainer молча оставляет последнюю регистрацию. Поэтому два источника рекламы или прямая регистрация порта останавливают сборку контейнера с понятным сообщением."
+      },
+      {
+        "title": "Релиз не притворяется",
+        "why": "Заглушки рекламы, покупок и шеринга существуют только в редакторе и dev-сборках. В релизе пустой слот честно отвечает «недоступно», а не выдаёт награду бесплатно."
+      },
+      {
+        "title": "Тесты не трогают профиль разработчика",
+        "why": "Все данные Engine лежат под одним корнем, который в редакторе можно перенаправить. Тесты идут на одноразовой копии проекта с проверкой, что профиль не изменился."
+      }
+    ],
+    "en": [
+      {
+        "title": "One version for the whole suite",
+        "why": "A game is built on “Enterprise Engine 0.3.0”, not on a set of independently drifting packages. The cost: a fix in one package bumps them all."
+      },
+      {
+        "title": "The platform is chosen at the edge",
+        "why": "ProjectComposition lives in the title's composition assembly, not in the cartridge. Game code never names a vendor, and one game can ship to several targets."
+      },
+      {
+        "title": "One provider per slot, or an error",
+        "why": "VContainer silently keeps the last registration. So two ad sources or a direct port registration stop the container build with a clear message."
+      },
+      {
+        "title": "Release builds do not pretend",
+        "why": "Ad, purchase and share stand-ins exist only in the editor and development builds. In release an empty slot honestly answers “unavailable” instead of handing out rewards for free."
+      },
+      {
+        "title": "Tests never touch the developer profile",
+        "why": "All Engine data lives under one root that can be redirected in the editor. Tests run on a disposable copy of the project with a check that the profile did not change."
+      }
+    ]
+  },
+  "limits": {
+    "ru": [
+      "Чистая сборка Win64 не доказана: ранняя попытка (октябрь 2026) не прошла аудит содержимого.",
+      "Полного прогона тестов на текущем dev после добавления Steam, локализации и аудио пока нет.",
+      "Steam-пакет проверен на заглушке API, не с настоящим Steamworks.",
+      "В WebGL последняя запись при закрытии вкладки не гарантирована — браузер не ждёт IndexedDB.",
+      "VContainer и UniTask ставятся из git без тега; версию фиксирует lock-файл.",
+      "Покупки, лидерборды, хаптика и шеринг пока без точки подключения адаптера.",
+      "Engine — внутренняя инфраструктура, не коммерческий SDK: публичных релизов и лицензий нет."
+    ],
+    "en": [
+      "A clean Win64 build is not proven: an early attempt (October 2026) failed the content audit.",
+      "There is no full test run on the current dev since Steam, localization and audio were added.",
+      "The Steam package is verified against an API stub, not real Steamworks.",
+      "On WebGL the final write on tab close is not guaranteed — the browser does not wait for IndexedDB.",
+      "VContainer and UniTask install from git without a tag; the lock file pins the version.",
+      "Purchases, leaderboards, haptics and sharing have no adapter override point yet.",
+      "Engine is internal infrastructure, not a commercial SDK: there are no public releases or licences."
+    ]
+  }
+}

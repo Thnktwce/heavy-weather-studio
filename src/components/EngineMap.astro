@@ -1,0 +1,120 @@
+---
+// Interactive module map: chips grouped by dependency ring. Selecting a module highlights
+// what it depends on and shows its card. The catalog table below carries the same data
+// for readers without JavaScript and for search engines.
+import { engineModules } from '../lib/data';
+import type { Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { rings, modules, statuses } = engineModules;
+const statusText = (s: string) => (statuses as Record<string, { ru: string; en: string }>)[s]?.[lang] ?? s;
+const ringName = (id: string) => rings.find((r) => r.id === id)?.[lang] ?? id;
+const L = lang === 'ru'
+  ? { title: 'КАРТА МОДУЛЕЙ', hint: 'Выберите модуль — подсветятся его зависимости.', idle: 'Модуль не выбран', idleText: 'Нажмите на любой пакет, чтобы увидеть назначение, кольцо, тип и зависимости.', catalog: 'Каталог модулей', th: ['Пакет', 'Кольцо', 'Тип', 'Статус', 'Назначение'], deps: 'Зависит от', none: 'нет зависимостей', ring: 'Кольцо', kind: 'Тип', status: 'Статус' }
+  : { title: 'MODULE MAP', hint: 'Pick a module to highlight what it depends on.', idle: 'No module selected', idleText: 'Press any package to see its purpose, ring, type and dependencies.', catalog: 'Module catalog', th: ['Package', 'Ring', 'Type', 'Status', 'Purpose'], deps: 'Depends on', none: 'no dependencies', ring: 'Ring', kind: 'Type', status: 'Status' };
+const payload = modules.map((m) => ({ id: m.id, ring: ringName(m.ring), kind: m.kind, status: statusText(m.status), deps: m.dependsOn, text: m[lang] }));
+---
+
+<div class="engine-map" data-engine-map data-labels={JSON.stringify(L)} data-modules={JSON.stringify(payload)}>
+  <div class="engine-map-head">
+    <p class="eyebrow">{L.title}</p>
+    <div class="engine-legend" aria-hidden="true">
+      <span><i></i>{statusText('release')}</span>
+      <span><i class="partial"></i>{statusText('partial')}</span>
+      <span><i class="branch"></i>{statusText('branch')}</span>
+    </div>
+  </div>
+  <div class="engine-rings">
+    {
+      rings.map((ring) => (
+        <div class="engine-ring">
+          <div class="engine-ring-label">
+            {ring[lang]}
+            <small>{lang === 'ru' ? ring.noteRu : ring.noteEn}</small>
+          </div>
+          <div class="engine-chips">
+            {modules
+              .filter((m) => m.ring === ring.id)
+              .map((m) => (
+                <button type="button" class="engine-chip" data-module={m.id} data-status={m.status} aria-pressed="false" aria-label={`${m.id}: ${statusText(m.status)}`}>
+                  <span class="dot" aria-hidden="true" />
+                  {m.id}
+                </button>
+              ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="engine-detail-card" aria-live="polite" data-detail>
+    <h4>{L.idle}</h4>
+    <p>{L.idleText}</p>
+  </div>
+</div>
+
+<div class="table-scroll">
+  <table class="engine-catalog">
+    <caption>{L.catalog} · {engineModules.source}</caption>
+    <thead>
+      <tr>{L.th.map((h) => <th scope="col">{h}</th>)}</tr>
+    </thead>
+    <tbody>
+      {
+        modules.map((m) => (
+          <tr>
+            <td>{m.id}</td>
+            <td>{ringName(m.ring)}</td>
+            <td>{m.kind}</td>
+            <td>{statusText(m.status)}</td>
+            <td>{m[lang]}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<script>
+  import { track } from '../scripts/analytics';
+
+  type Mod = { id: string; ring: string; kind: string; status: string; deps: string[]; text: string };
+  document.querySelectorAll<HTMLElement>('[data-engine-map]').forEach((map) => {
+    const mods: Mod[] = JSON.parse(map.dataset.modules || '[]');
+    const L = JSON.parse(map.dataset.labels || '{}');
+    const chips = [...map.querySelectorAll<HTMLButtonElement>('[data-module]')];
+    const detail = map.querySelector<HTMLElement>('[data-detail]')!;
+    const el = (tag: string, cls: string | null, text: string) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      n.textContent = text;
+      return n;
+    };
+    let selected: string | null = null;
+    const select = (id: string | null) => {
+      selected = id;
+      const mod = mods.find((m) => m.id === id);
+      map.classList.toggle('has-selection', Boolean(mod));
+      chips.forEach((chip) => {
+        chip.setAttribute('aria-pressed', String(chip.dataset.module === id));
+        chip.classList.toggle('is-dep', Boolean(mod?.deps.includes(chip.dataset.module || '')));
+      });
+      if (!mod) {
+        detail.replaceChildren(el('h4', null, L.idle), el('p', null, L.idleText));
+        return;
+      }
+      track('engine_explore', { module: mod.id }, { once: 'engine_explore' });
+      detail.replaceChildren(
+        el('h4', null, mod.id),
+        el('p', null, mod.text),
+        el('p', 'meta', `${L.ring}: ${mod.ring} · ${L.kind}: ${mod.kind} · ${L.status}: ${mod.status}`),
+        el('p', 'meta', `${L.deps}: ${mod.deps.length ? mod.deps.join(', ') : L.none}`),
+      );
+    };
+    chips.forEach((chip) => chip.addEventListener('click', () => select(selected === chip.dataset.module ? null : chip.dataset.module || null)));
+    map.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') select(null);
+    });
+  });
+</script>

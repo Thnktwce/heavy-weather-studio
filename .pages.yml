@@ -1,6 +1,6 @@
 # POLYUS content and design editor for https://app.pagescms.org/
 media:
-  input: media
+  input: public/media
   output: /media
   rename: safe
   categories:
@@ -9,7 +9,7 @@ content:
 - name: texts
   label: Тексты сайта · RU / EN
   type: file
-  path: content.json
+  path: src/data/content.json
   format: json
   fields:
   - name: ru
@@ -299,7 +299,7 @@ content:
 - name: projects
   label: Проекты · порядок сверху вниз
   type: file
-  path: projects.json
+  path: src/data/projects.json
   format: json
   list: true
   fields:
@@ -538,7 +538,7 @@ content:
 - name: creatives
   label: Рекламные креативы · только разрешённые к публикации
   type: file
-  path: creatives.json
+  path: src/data/creatives.json
   format: json
   list: true
   fields:
@@ -601,7 +601,7 @@ content:
 - name: design
   label: Оформление и ссылки
   type: file
-  path: design.json
+  path: src/data/design.json
   format: json
   fields:
   - name: background
@@ -666,7 +666,7 @@ content:
 - name: enterprise
   label: Enterprise Engine · слайды и архитектура
   type: file
-  path: enterprise.json
+  path: src/data/enterprise.json
   format: json
   fields:
   - name: ru
@@ -973,3 +973,85 @@ content:
     - name: asof
       label: Дата и оговорка
       type: text
+- name: journal
+  label: POLYUS JOURNAL · статьи
+  type: collection
+  path: src/content/journal
+  filename: '{fields.slug}.{fields.lang}.mdx'
+  format: yaml-frontmatter
+  view:
+    fields: [title, lang, rubric, status, date]
+    sort: [date]
+  fields:
+  - name: title
+    label: Заголовок
+    type: string
+    required: true
+  - name: description
+    label: Описание (лид и метаданные для соцсетей)
+    type: text
+    required: true
+  - name: lang
+    label: Язык
+    type: select
+    options:
+      values: [ru, en]
+    required: true
+  - name: slug
+    label: Адрес (латиница, цифры, дефис)
+    type: string
+    required: true
+    pattern: ^[a-z0-9-]+$
+  - name: translationKey
+    label: Ключ перевода (одинаковый у RU и EN версии)
+    type: string
+    required: true
+  - name: rubric
+    label: Рубрика
+    type: select
+    options:
+      values:
+      - value: game-design
+        label: Game Design
+      - value: engineering
+        label: Engineering
+      - value: creative-development
+        label: Creative Development
+      - value: developers-notes
+        label: Developer's Notes
+    required: true
+  - name: tags
+    label: Теги
+    type: string
+    list: true
+  - name: date
+    label: Дата публикации
+    type: date
+    required: true
+  - name: updated
+    label: Дата обновления
+    type: date
+  - name: cover
+    label: Обложка
+    type: image
+  - name: coverAlt
+    label: Описание обложки
+    type: string
+  - name: related
+    label: Связанные статьи и кейсы (slug)
+    type: string
+    list: true
+  - name: status
+    label: Статус
+    type: select
+    options:
+      values: [draft, published]
+    default: draft
+  - name: notionUrl
+    label: Исходник в Notion
+    type: string
+  - name: body
+    label: Текст
+    type: code
+    options:
+      language: markdown

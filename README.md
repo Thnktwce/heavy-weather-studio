@@ -1,18 +1,43 @@
-# POLYUS — Game Design Portfolio
+# POLYUS — Technical Game Designer
 
-**[polyus.dev](https://polyus.dev)** · personal portfolio of an independent game designer and Unity developer.
+**[polyus.dev](https://polyus.dev)** · personal professional platform: game design case studies, engineering (Enterprise Engine), Creative Development / Playable Ads and POLYUS JOURNAL.
 
 [![polyus.dev](docs/screenshot.jpg)](https://polyus.dev)
 
-Gameplay design · Technical design · Prototyping
+## Stack
 
-## On the site
-- **Projects** — case studies of shipped and in-progress games (How High, 4×4, Blood Rave): role, design decisions, current state.
-- **Engine** — Enterprise Engine, a Unity foundation for building games faster: architecture and status.
-- **Creatives** — ad creatives and their production.
-- **Approach** — how I design, build and test mechanics.
+Static [Astro](https://astro.build) site on GitHub Pages. No server, no paid services.
 
-## Tech
-Static site on GitHub Pages — HTML, CSS and vanilla JavaScript, no build step. Content lives in JSON files (`content.json`, `projects.json`, `creatives.json`, `enterprise.json`, `design.json`) and is edited through [Pages CMS](https://pagescms.org/). Russian and English versions (`?lang=en`).
+- Russian at the root (`/`), English under `/en/`; every page has its own URL, canonical and hreflang.
+- Content lives in the repository: `src/data/*.json` (edited through [Pages CMS](https://pagescms.org/)) and `src/content/journal/*.mdx`.
+- JavaScript only where there is interaction: video on click, Engine slides and module map, playable stage, analytics hook.
+- Images: WebP siblings and the default Open Graph image are generated before each build (`scripts/optimize-images.mjs`).
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Local dev server at `http://localhost:4321` (shows journal drafts and the `/dev/playable/` test bench) |
+| `npm run build` | Optimize images and build `dist/` |
+| `npm run check:site` | Post-build checks: metadata, hreflang, sitemap, links, alt text, forbidden mentions |
+| `npm run preview` | Serve the built `dist/` |
+
+## Layout
+
+```
+src/
+  data/            JSON content (Pages CMS): texts, projects, creatives, design, Engine, pages, playables
+  content/journal/ Journal articles, one file per language: <slug>.<lang>.mdx
+  views/           Page templates (one per page type, rendered for both languages)
+  pages/           Routes: RU at the root, EN under en/
+  components/      Header, cards, case blocks, Engine map, playable stage, contacts
+  scripts/         Analytics hook, playable stage element
+  styles/          base.css (the v0.9 visual system) + site.css (2.0 additions)
+public/            Media, favicon, CNAME, robots.txt — served as is
+scripts/           Image optimization and post-build checks
+```
+
+Deployment: `.github/workflows/deploy.yml` builds on every push to `main`. Before the first run, set **Settings → Pages → Source** to **GitHub Actions**.
 
 Editing notes: [docs/CMS.md](docs/CMS.md).

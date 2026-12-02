@@ -1,0 +1,110 @@
+---
+import '../styles/base.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { localePath, otherLang, t, type Lang } from '../lib/i18n';
+import { design } from '../lib/data';
+
+export type NavKey = 'home' | 'games' | 'engineering' | 'creative' | 'journal' | 'about' | 'contact' | 'none';
+
+interface Props {
+  lang: Lang;
+  /** Language-neutral path, e.g. "/games/how-high/". */
+  path: string;
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  /** False when the page has no version in the other language. */
+  hasAlternate?: boolean;
+  /** Explicit URL of the other-language version (journal articles with different slugs). */
+  alternatePath?: string;
+  noindex?: boolean;
+  nav?: NavKey;
+  trackView?: { name: string; params?: Record<string, string> };
+}
+
+const {
+  lang,
+  path,
+  title,
+  description,
+  image = '/og/default.jpg',
+  imageAlt = 'POLYUS',
+  type = 'website',
+  jsonLd = [],
+  hasAlternate = true,
+  alternatePath,
+  noindex = false,
+  nav = 'none',
+  trackView,
+} = Astro.props;
+
+const site = Astro.site!;
+const copy = t(lang);
+const canonical = new URL(localePath(lang, path), site).href;
+const alt = otherLang(lang);
+const altHref = alternatePath ? new URL(alternatePath, site).href : new URL(localePath(alt, path), site).href;
+const ruHref = lang === 'ru' ? canonical : altHref;
+const enHref = lang === 'en' ? canonical : altHref;
+const ogImage = new URL(image, site).href;
+
+const hex = (v: unknown) => (typeof v === 'string' && /^#[\da-f]{6}$/i.test(v) ? v : null);
+const vars = [
+  ['--ink', hex(design.background)],
+  ['--panel', hex(design.panel)],
+  ['--ivory', hex(design.paper)],
+  ['--muted', hex(design.muted)],
+  ['--red', hex(design.accent)],
+]
+  .filter(([, v]) => v)
+  .map(([k, v]) => `${k}:${v}`)
+  .join(';');
+const headlineScale = ['compact', 'standard', 'large'].includes(design.headlineScale ?? '') ? design.headlineScale : 'standard';
+---
+
+<!doctype html>
+<html lang={lang} style={vars || undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {hasAlternate && <link rel="alternate" hreflang="ru" href={ruHref} />}
+    {hasAlternate && <link rel="alternate" hreflang="en" href={enHref} />}
+    {hasAlternate && <link rel="alternate" hreflang="x-default" href={ruHref} />}
+    <meta name="theme-color" content={hex(design.background) ?? '#1A1A1A'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="POLYUS JOURNAL" href={localePath(lang, '/journal/rss.xml')} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="POLYUS" />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    {hasAlternate && <meta property="og:locale:alternate" content={lang === 'ru' ? 'en_US' : 'ru_RU'} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <slot name="head" />
+  </head>
+  <body data-headline-scale={headlineScale} data-track-view={trackView?.name} data-track-params={trackView?.params ? JSON.stringify(trackView.params) : undefined}>
+    <a class="skip-link" href="#main">{copy.skip}</a>
+    <Header lang={lang} path={path} nav={nav} hasAlternate={hasAlternate} alternatePath={alternatePath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import { initAnalytics } from '../scripts/analytics';
+      initAnalytics();
+    </script>
+  </body>
+</html>

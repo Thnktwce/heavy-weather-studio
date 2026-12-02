@@ -1,0 +1,59 @@
+---
+title: "Тестовая статья: проверка формата журнала"
+description: "Служебный черновик. Проверяет код, таблицы, схемы, видео и встроенную демо-сборку. В продакшен-сборку не попадает."
+lang: ru
+slug: journal-format
+translationKey: journal-format
+rubric: developers-notes
+tags: [format, test]
+date: 2026-12-03
+status: draft
+related: [how-high]
+---
+
+Это служебный черновик. Он виден только в режиме разработки (`npm run dev`) и проверяет, как журнал показывает разные типы материалов.
+
+## Код
+
+```csharp
+// Пример блока кода с подсветкой
+public sealed class HealthService
+{
+    public int Current { get; private set; } = 100;
+    public void Damage(int amount) => Current = Math.Max(0, Current - amount);
+}
+```
+
+## Таблица
+
+| Параметр | До | После |
+| --- | --- | --- |
+| Пример A | 1 | 2 |
+| Пример B | 3 | 4 |
+
+## Схема
+
+<figure>
+  <svg viewBox="0 0 520 120" role="img" aria-label="Пример схемы: игра, контракты, композиция">
+    <g fill="none" stroke="currentColor" stroke-width="1.25">
+      <rect x="10" y="40" width="140" height="44" rx="6" />
+      <rect x="190" y="40" width="140" height="44" rx="6" />
+      <rect x="370" y="40" width="140" height="44" rx="6" />
+      <path d="M150 62H190M330 62H370" />
+    </g>
+    <g fill="currentColor" font-size="13" text-anchor="middle" font-family="Arial">
+      <text x="80" y="66">Игра</text>
+      <text x="260" y="66">Контракты</text>
+      <text x="440" y="66">Композиция</text>
+    </g>
+  </svg>
+  <figcaption>Пример инженерной схемы внутри статьи.</figcaption>
+</figure>
+
+## Видео
+
+<VideoEmbed lang="ru" title="Пример" url="" />
+
+> Цитата для проверки оформления.
+
+Связанный кейс задаётся полем `related` и показывается внизу статьи.

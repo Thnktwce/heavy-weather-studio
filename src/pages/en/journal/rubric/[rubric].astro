@@ -1,0 +1,10 @@
+---
+import JournalIndex from '../../../../views/JournalIndex.astro';
+import { getArticles, usedRubrics } from '../../../../lib/journal';
+import type { Rubric } from '../../../../lib/i18n';
+
+export const getStaticPaths = async () => usedRubrics(await getArticles('en')).map((rubric) => ({ params: { rubric } }));
+const rubric = Astro.params.rubric as Rubric;
+---
+
+<JournalIndex lang="en" rubric={rubric} />

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { localePath, formatDate, rubricName, t, type Lang, type Rubric } from '../lib/i18n';
+import { pageCopy } from '../lib/data';
+import { getArticles, usedRubrics } from '../lib/journal';
+
+interface Props {
+  lang: Lang;
+  rubric?: Rubric;
+}
+const { lang, rubric } = Astro.props;
+const copy = t(lang);
+const page = pageCopy(lang).journal;
+const all = await getArticles(lang);
+const articles = rubric ? all.filter((a) => a.data.rubric === rubric) : all;
+const rubrics = usedRubrics(all);
+const path = rubric ? `/journal/rubric/${rubric}/` : '/journal/';
+const title = rubric ? `${rubricName(rubric, lang)} · ${page.title}` : page.title;
+---
+
+<BaseLayout lang={lang} path={path} title={`${title} · POLYUS`} description={page.description} nav="journal">
+  <PageHead
+    lang={lang}
+    eyebrow="POLYUS / JOURNAL"
+    title={rubric ? rubricName(rubric, lang) : page.title}
+    lead={page.intro}
+    crumbs={rubric ? [{ label: 'Journal', href: '/journal/' }, { label: rubricName(rubric, lang) }] : [{ label: 'Journal' }]}
+  />
+  <section class="section-block flush-top">
+    <div class="shell">
+      {
+        rubrics.length > 1 && (
+          <nav class="journal-filters" aria-label={lang === 'ru' ? 'Рубрики' : 'Sections'}>
+            <a href={localePath(lang, '/journal/')} aria-current={!rubric ? 'page' : undefined}>{copy.allRubrics}</a>
+            {rubrics.map((r) => (
+              <a href={localePath(lang, `/journal/rubric/${r}/`)} aria-current={rubric === r ? 'page' : undefined}>{rubricName(r, lang)}</a>
+            ))}
+          </nav>
+        )
+      }
+      {
+        articles.length > 0 ? (
+          <ul class="journal-list">
+            {articles.map((a) => (
+              <li>
+                <a href={localePath(lang, `/journal/${a.data.slug}/`)}>
+                  <span class="journal-meta">
+                    {formatDate(a.data.date, lang)}
+                    <br />
+                    {rubricName(a.data.rubric, lang)}
+                    {a.data.status === 'draft' && <><br />DRAFT</>}
+                  </span>
+                  <span>
+                    <h3>{a.data.title}</h3>
+                    <p>{a.data.description}</p>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="journal-empty">{copy.journalEmpty}</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

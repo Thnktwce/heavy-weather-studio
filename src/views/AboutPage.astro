@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactCards from '../components/ContactCards.astro';
+import { t, type Lang } from '../lib/i18n';
+import { pageCopy, pages } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t(lang);
+const about = pageCopy(lang).about;
+const cv = (pages.site.cv as Record<string, string>)[lang];
+const cvUrl = typeof cv === 'string' && /^\/[\w./-]+\.pdf$/i.test(cv) ? cv : null;
+---
+
+<BaseLayout lang={lang} path="/about/" title={`About · Technical Game Designer · POLYUS`} description={about.description} nav="about">
+  <PageHead lang={lang} eyebrow="POLYUS / TECHNICAL GAME DESIGNER" title={about.title} lead={about.lead} crumbs={[{ label: 'About / CV' }]} draft />
+
+  <section class="section-block">
+    <div class="shell about-grid">
+      <div>
+        {about.paragraphs.map((p) => <p>{p}</p>)}
+        <h2 class="eyebrow" style="margin-top:40px">{about.aiTitle}</h2>
+        <p>{about.aiText}</p>
+      </div>
+      <div>
+        <h2 class="eyebrow">{about.focusTitle}</h2>
+        <ul class="focus-list">
+          {
+            about.focus.map((f) => (
+              <li>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice section-block" aria-labelledby="practice-title">
+    <div class="shell practice-grid">
+      <div><p class="eyebrow">METHOD</p><h2 id="practice-title"><span>{copy.practiceTitleA}</span> <span>{copy.practiceTitleB}</span></h2></div>
+      <div>
+        <p class="lead">{copy.practiceIntro}</p>
+        <ol class="method-list">
+          <li><span>01</span><div><h3>{copy.methodOne}</h3><p>{copy.methodOneText}</p></div></li>
+          <li><span>02</span><div><h3>{copy.methodTwo}</h3><p>{copy.methodTwoText}</p></div></li>
+          <li><span>03</span><div><h3>{copy.methodThree}</h3><p>{copy.methodThreeText}</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="cv" aria-labelledby="cv-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">CV</p>
+        <h2 id="cv-title">{about.cvTitle}</h2>
+        {
+          cvUrl ? (
+            <p><a class="arrow-link" href={cvUrl} download data-track="cv_download"><span>{about.cvDownload}</span> <span aria-hidden="true">↓</span></a></p>
+          ) : (
+            <p>{about.cvPending}</p>
+          )
+        }
+      </div>
+      <ContactCards lang={lang} source="about" />
+    </div>
+  </section>
+</BaseLayout>

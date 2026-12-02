@@ -1,0 +1,64 @@
+---
+// Click-to-load video: nothing is requested from YouTube/Vimeo before the visitor presses play.
+import { t, type Lang } from '../lib/i18n';
+import { safeImage, videoSource } from '../lib/media';
+interface Props {
+  url?: string;
+  poster?: string;
+  title: string;
+  lang: Lang;
+  kind?: 'game' | 'creative';
+  /** Hide the "video in preparation" placeholder when there is no video. */
+  hideWhenEmpty?: boolean;
+}
+const { url, poster, title, lang, kind = 'game', hideWhenEmpty = false } = Astro.props;
+const source = videoSource(url);
+const posterUrl = safeImage(poster);
+const copy = t(lang);
+const label = kind === 'creative' ? copy.watchVideo : copy.watchGameplay;
+---
+
+{
+  source ? (
+    <figure class="project-video" data-video={source.url} data-video-type={source.type} data-video-title={`${label}: ${title}`}>
+      <button class="video-trigger" type="button" aria-label={`${label}: ${title}`}>
+        {posterUrl && <img src={posterUrl} alt="" loading="lazy" />}
+        <span class="video-play-icon">▶</span>
+        <span class="video-play-label">{label}</span>
+      </button>
+    </figure>
+  ) : (
+    !hideWhenEmpty && (
+      <figure class="project-video video-pending">
+        <span class="video-pending-mark">▶</span>
+        <figcaption>{copy.videoPending}</figcaption>
+      </figure>
+    )
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((figure) => {
+    figure.querySelector('button')?.addEventListener('click', () => {
+      const { video, videoType, videoTitle } = figure.dataset;
+      if (!video) return;
+      if (videoType === 'file') {
+        const el = document.createElement('video');
+        el.controls = true;
+        el.playsInline = true;
+        el.preload = 'metadata';
+        el.src = video;
+        figure.replaceChildren(el);
+        el.play().catch(() => {});
+      } else {
+        const frame = document.createElement('iframe');
+        frame.src = `${video}?autoplay=1`;
+        frame.title = videoTitle || '';
+        frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        figure.replaceChildren(frame);
+      }
+    });
+  });
+</script>

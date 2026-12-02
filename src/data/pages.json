@@ -1,0 +1,195 @@
+{
+  "site": {
+    "email": "",
+    "cv": { "ru": "", "en": "" },
+    "analytics": { "provider": "none" }
+  },
+  "ru": {
+    "home": {
+      "role": "POLYUS / Technical Game Designer",
+      "positioning": "Проектирую игровые системы, собираю играбельные прототипы и разрабатываю инструменты, на которых они держатся.",
+      "ctaWork": "Смотреть работы",
+      "ctaBusiness": "Playable Ads",
+      "expertiseLabel": "02 / ENGINEERING",
+      "expertiseTitle": "Инженерная сторона дизайна",
+      "expertiseIntro": "Механика живёт в коде. Поэтому я проектирую не только правила, но и то, как они собираются, проверяются и переносятся между играми.",
+      "expertise": [
+        { "tag": "ARCHITECTURE", "title": "Системы на контрактах", "text": "Общие сервисы — сохранения, экономика, события, звук — отделены от игры и подключаются через интерфейсы." },
+        { "tag": "VERIFICATION", "title": "Проверяемые решения", "text": "Изменения проходят EditMode и PlayMode тесты в изолированной копии проекта, а не на рабочем профиле." },
+        { "tag": "TOOLS", "title": "Инструменты для авторинга", "text": "Редакторские утилиты и диагностика помогают собирать контент быстрее и находить ошибки раньше." }
+      ],
+      "engineLink": "Инженерный кейс Enterprise Engine",
+      "creativeLink": "Creative Development и Playable Ads",
+      "journalLabel": "06 / JOURNAL",
+      "journalTitle": "Последние публикации",
+      "journalAll": "Все статьи POLYUS JOURNAL"
+    },
+    "games": {
+      "title": "Game Design",
+      "intro": "Кейсы игр: роль, задачи, решения, проверка и текущее состояние. Без выдуманных цифр — только то, что можно показать.",
+      "description": "Игровые проекты POLYUS: кейсы геймдизайна, механики, решения и текущее состояние."
+    },
+    "engineering": {
+      "title": "Engineering",
+      "intro": "Инженерная часть работы: архитектура игровых систем, тестирование, платформенные сборки и инструменты.",
+      "description": "Инженерия игровых систем: архитектура Enterprise Engine, тестирование, платформенные адаптеры и инструменты.",
+      "aiNote": "Разработка ведётся с участием AI-агентов. Постановка задач, архитектурные решения и приёмка результата — мои; каждое утверждение на этой странице опирается на отчёт или коммит."
+    },
+    "creative": {
+      "title": "Creative Development",
+      "intro": "Рекламные игровые демонстрации и ролики: от механики и сцены до версий под разные форматы.",
+      "description": "Creative Development POLYUS: Playable Ads, видеокреативы на игровых сценах Unity и производство под форматы.",
+      "playableTitle": "Playable Ads",
+      "playableIntro": "Интерактивные демонстрации игровых механик, которые запускаются прямо в браузере — на компьютере и в мобильном режиме.",
+      "playableEmpty": "Галерея демонстраций готовится: Puzzle, Action и Transformation Playable появятся здесь после проверки на устройствах.",
+      "videoTitle": "Video Creatives",
+      "servicesTitle": "Services",
+      "services": [
+        { "title": "Playable-демо механики", "text": "Короткая интерактивная сцена, которая показывает главное действие игры за секунды." },
+        { "title": "Видеокреативы на игровых сценах", "text": "Сцены в Unity, съёмка, монтаж и версии под вертикальные и горизонтальные форматы." },
+        { "title": "Прототип механики для теста", "text": "Играбельная проверка идеи до полноценного производства." }
+      ],
+      "servicesNote": "Совместимость с конкретными рекламными сетями проверяется отдельно под каждый проект.",
+      "ctaTitle": "Нужен playable или креатив?",
+      "ctaText": "Опишите игру и формат — отвечу, что можно сделать и как это проверить."
+    },
+    "journal": {
+      "title": "POLYUS JOURNAL",
+      "intro": "Профессиональные заметки о геймдизайне, инженерии и производстве креативов.",
+      "description": "POLYUS JOURNAL — статьи о геймдизайне, инженерии игровых систем и производстве игровых креативов."
+    },
+    "about": {
+      "title": "About",
+      "description": "POLYUS — Technical Game Designer: игровые системы, прототипы и инструменты на Unity.",
+      "lead": "Я Technical Game Designer: проектирую игровые системы, собираю играбельные прототипы и разрабатываю инструменты, на которых они держатся.",
+      "paragraphs": [
+        "Работаю на Unity. Мне интересно место, где правило игры встречается с кодом: как механика читается игроком, как она устроена внутри и как её проверить.",
+        "Параллельно развиваю Enterprise Engine — общую основу для своих игр — и делаю игровые рекламные креативы."
+      ],
+      "focusTitle": "Направления",
+      "focus": [
+        { "title": "Game Design", "text": "Механики, игровые системы, прототипирование, плейтесты." },
+        { "title": "Engineering", "text": "Архитектура на контрактах, тесты, инструменты редактора." },
+        { "title": "Creative Development", "text": "Playable Ads и видеокреативы на игровых сценах." }
+      ],
+      "aiTitle": "Как я использую AI",
+      "aiText": "В производстве работают AI-агенты. В кейсах я отдельно отмечаю, что сделали люди, что — агенты, и кто проверял результат.",
+      "cvTitle": "CV",
+      "cvPending": "CV в PDF появится после согласования.",
+      "cvDownload": "Скачать CV (PDF)"
+    },
+    "contact": {
+      "title": "Контакт",
+      "description": "Связаться с POLYUS: работа и сотрудничество, коммерческие запросы на Playable Ads и креативы.",
+      "intro": "Два направления — два способа связаться. Так я быстрее пойму, о чём разговор.",
+      "careerTitle": "Работа и сотрудничество",
+      "careerText": "Позиции Technical Game Designer, геймдизайн, прототипирование, совместные проекты.",
+      "businessTitle": "Коммерческий запрос",
+      "businessText": "Playable Ads, видеокреативы, прототип механики для теста.",
+      "emailPending": "Адрес для писем появится после согласования. Пока доступны каналы ниже."
+    },
+    "privacy": {
+      "title": "Конфиденциальность",
+      "text": [
+        "Сайт статический и не использует cookies.",
+        "Счётчик посещаемости пока не подключён. Если он появится, это будет сервис без cookies и без сбора личных данных, а эта страница будет обновлена.",
+        "Видео YouTube и Vimeo загружаются только после нажатия на кнопку воспроизведения: до этого запросы к их серверам не отправляются.",
+        "Связь — через внешние сервисы (GitHub, Threads), на которые распространяются их собственные правила."
+      ]
+    }
+  },
+  "en": {
+    "home": {
+      "role": "POLYUS / Technical Game Designer",
+      "positioning": "I design gameplay systems, build playable prototypes and develop the tools behind them.",
+      "ctaWork": "Explore the work",
+      "ctaBusiness": "Playable Ads",
+      "expertiseLabel": "02 / ENGINEERING",
+      "expertiseTitle": "The engineering side of design",
+      "expertiseIntro": "A mechanic lives in code. So I design not only the rules but also how they are assembled, verified and carried from one game to the next.",
+      "expertise": [
+        { "tag": "ARCHITECTURE", "title": "Systems built on contracts", "text": "Shared services — saves, economy, events, audio — stay apart from the game and connect through interfaces." },
+        { "tag": "VERIFICATION", "title": "Decisions you can verify", "text": "Changes pass EditMode and PlayMode tests in an isolated copy of the project, not on a working profile." },
+        { "tag": "TOOLS", "title": "Authoring tools", "text": "Editor utilities and diagnostics help assemble content faster and catch mistakes earlier." }
+      ],
+      "engineLink": "Enterprise Engine engineering case",
+      "creativeLink": "Creative Development and Playable Ads",
+      "journalLabel": "06 / JOURNAL",
+      "journalTitle": "Latest articles",
+      "journalAll": "All POLYUS JOURNAL articles"
+    },
+    "games": {
+      "title": "Game Design",
+      "intro": "Game case studies: role, challenges, decisions, verification and current state. No invented numbers — only what can be shown.",
+      "description": "POLYUS game projects: game design case studies, mechanics, decisions and current state."
+    },
+    "engineering": {
+      "title": "Engineering",
+      "intro": "The engineering side of the work: gameplay system architecture, testing, platform builds and tools.",
+      "description": "Gameplay systems engineering: Enterprise Engine architecture, testing, platform adapters and tools.",
+      "aiNote": "Development involves AI agents. Task definition, architecture decisions and acceptance of results are mine; every claim on this page rests on a report or a commit."
+    },
+    "creative": {
+      "title": "Creative Development",
+      "intro": "Interactive game ads and videos: from the mechanic and the scene to versions for different formats.",
+      "description": "POLYUS Creative Development: Playable Ads, video creatives built on Unity game scenes, production for every format.",
+      "playableTitle": "Playable Ads",
+      "playableIntro": "Interactive demos of game mechanics that run right in the browser — on desktop and in a mobile frame.",
+      "playableEmpty": "The demo gallery is in preparation: Puzzle, Action and Transformation playables will appear here once tested on devices.",
+      "videoTitle": "Video Creatives",
+      "servicesTitle": "Services",
+      "services": [
+        { "title": "Playable demo of a mechanic", "text": "A short interactive scene that shows the core action of a game within seconds." },
+        { "title": "Video creatives from game scenes", "text": "Unity scenes, capture, editing and versions for vertical and horizontal formats." },
+        { "title": "Mechanic prototype for a test", "text": "A playable check of an idea before full production." }
+      ],
+      "servicesNote": "Compatibility with specific ad networks is verified separately for each project.",
+      "ctaTitle": "Need a playable or a creative?",
+      "ctaText": "Describe the game and the format — I will reply with what can be done and how to test it."
+    },
+    "journal": {
+      "title": "POLYUS JOURNAL",
+      "intro": "Professional notes on game design, engineering and creative production.",
+      "description": "POLYUS JOURNAL — articles on game design, gameplay systems engineering and game creative production."
+    },
+    "about": {
+      "title": "About",
+      "description": "POLYUS — Technical Game Designer: gameplay systems, prototypes and tools in Unity.",
+      "lead": "I am a Technical Game Designer: I design gameplay systems, build playable prototypes and develop the tools behind them.",
+      "paragraphs": [
+        "I work in Unity. I am interested in the place where a game rule meets code: how a mechanic reads to the player, how it works inside and how to verify it.",
+        "Alongside that I develop Enterprise Engine — a shared foundation for my games — and make game ad creatives."
+      ],
+      "focusTitle": "Focus areas",
+      "focus": [
+        { "title": "Game Design", "text": "Mechanics, gameplay systems, prototyping, playtests." },
+        { "title": "Engineering", "text": "Contract-based architecture, tests, editor tools." },
+        { "title": "Creative Development", "text": "Playable Ads and video creatives from game scenes." }
+      ],
+      "aiTitle": "How I use AI",
+      "aiText": "AI agents take part in production. In case studies I state separately what people did, what agents did and who verified the result.",
+      "cvTitle": "CV",
+      "cvPending": "A PDF CV will be published after approval.",
+      "cvDownload": "Download CV (PDF)"
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Contact POLYUS: work and collaboration, business enquiries for Playable Ads and creatives.",
+      "intro": "Two directions, two ways to get in touch. It helps me understand the conversation faster.",
+      "careerTitle": "Work and collaboration",
+      "careerText": "Technical Game Designer roles, game design, prototyping, joint projects.",
+      "businessTitle": "Business enquiry",
+      "businessText": "Playable Ads, video creatives, a mechanic prototype for a test.",
+      "emailPending": "An email address will be added after approval. For now, use the channels below."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "text": [
+        "This is a static site and it does not use cookies.",
+        "No visitor analytics is connected yet. If one is added, it will be a cookie-free service that collects no personal data, and this page will be updated.",
+        "YouTube and Vimeo videos load only after you press play: no requests reach their servers before that.",
+        "Contact happens through external services (GitHub, Threads), which apply their own policies."
+      ]
+    }
+  }
+}

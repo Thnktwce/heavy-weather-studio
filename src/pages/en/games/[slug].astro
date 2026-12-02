@@ -1,0 +1,9 @@
+---
+import CasePage from '../../../views/CasePage.astro';
+import { getGames, type Game } from '../../../lib/data';
+
+export const getStaticPaths = () => getGames('en').map((game) => ({ params: { slug: game.slug }, props: { game } }));
+const { game } = Astro.props as { game: Game };
+---
+
+<CasePage lang="en" game={game} />

@@ -1,0 +1,33 @@
+---
+import { localePath, t, type Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs?: { label: string; href?: string }[];
+  draft?: boolean;
+}
+const { lang, eyebrow, title, lead, crumbs = [], draft = false } = Astro.props;
+const copy = t(lang);
+---
+
+<section class="page-head shell">
+  {
+    crumbs.length > 0 && (
+      <nav class="breadcrumbs" aria-label={copy.breadcrumbs}>
+        <ol>
+          <li><a href={localePath(lang, '/')}>POLYUS</a></li>
+          {crumbs.map((c) => (
+            <li>{c.href ? <a href={localePath(lang, c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+          ))}
+        </ol>
+      </nav>
+    )
+  }
+  {draft && <p class="draft-note">{copy.draftNote}</p>}
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h1>{title}</h1>
+  {lead && <p class="lead-text">{lead}</p>}
+  <slot />
+</section>

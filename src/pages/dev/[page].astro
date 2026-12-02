@@ -1,0 +1,20 @@
+---
+// Development-only test bench for <polyus-playable>. Produces no pages in the production build.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlayableStage from '../../components/PlayableStage.astro';
+
+export const getStaticPaths = () => (import.meta.env.PROD ? [] : [{ params: { page: 'playable' } }]);
+---
+
+<BaseLayout lang="ru" path="/dev/playable/" title="Тест плеера playable" description="dev" noindex hasAlternate={false}>
+  <section class="section-block flush-top">
+    <div class="shell" style="max-width:520px;padding-top:40px">
+      <p class="eyebrow">DEV / PLAYABLE STAGE</p>
+      <PlayableStage lang="ru" slug="stub" title="Заглушка" src="/dev/stub/ok/" sameOrigin={true} />
+      <p class="eyebrow" style="margin-top:40px">Сборка с ошибкой</p>
+      <PlayableStage lang="ru" slug="stub-error" title="Ошибка" src="/dev/stub/error/" sameOrigin={true} />
+      <p class="eyebrow" style="margin-top:40px">Сборка без ответа (таймаут 20 с)</p>
+      <PlayableStage lang="ru" slug="stub-silent" title="Молчит" src="/dev/stub/silent/" sameOrigin={true} />
+    </div>
+  </section>
+</BaseLayout>

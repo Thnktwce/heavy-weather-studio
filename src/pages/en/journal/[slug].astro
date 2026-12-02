@@ -1,0 +1,9 @@
+---
+import JournalArticle from '../../../views/JournalArticle.astro';
+import { getArticles, type Article } from '../../../lib/journal';
+
+export const getStaticPaths = async () => (await getArticles('en')).map((article) => ({ params: { slug: article.data.slug }, props: { article } }));
+const { article } = Astro.props as { article: Article };
+---
+
+<JournalArticle lang="en" article={article} />

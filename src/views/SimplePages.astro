@@ -1,0 +1,37 @@
+---
+// Contact and privacy pages share one small template.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactCards from '../components/ContactCards.astro';
+import type { Lang } from '../lib/i18n';
+import { pageCopy } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+  page: 'contact' | 'privacy';
+}
+const { lang, page } = Astro.props;
+const p = pageCopy(lang);
+---
+
+{
+  page === 'contact' ? (
+    <BaseLayout lang={lang} path="/contact/" title={`${p.contact.title} · POLYUS`} description={p.contact.description} nav="contact">
+      <PageHead lang={lang} eyebrow="POLYUS / CONTACT" title={p.contact.title} lead={p.contact.intro} crumbs={[{ label: p.contact.title }]} />
+      <section class="section-block flush-top">
+        <div class="shell">
+          <ContactCards lang={lang} heading="h2" source="contact" />
+        </div>
+      </section>
+    </BaseLayout>
+  ) : (
+    <BaseLayout lang={lang} path="/privacy/" title={`${p.privacy.title} · POLYUS`} description={p.privacy.text[0]}>
+      <PageHead lang={lang} eyebrow="POLYUS / PRIVACY" title={p.privacy.title} crumbs={[{ label: p.privacy.title }]} />
+      <section class="section-block flush-top">
+        <div class="shell"><div class="prose" style="padding-top:0">
+          {p.privacy.text.map((line) => <p>{line}</p>)}</div>
+        </div>
+      </section>
+    </BaseLayout>
+  )
+}

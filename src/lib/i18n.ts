@@ -1,0 +1,136 @@
+import content from '../data/content.json';
+
+export const LANGS = ['ru', 'en'] as const;
+export type Lang = (typeof LANGS)[number];
+
+/** Language-neutral path ("/games/how-high/") → URL path for a language. */
+export const localePath = (lang: Lang, path = '/') => {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return lang === 'ru' ? clean : `/en${clean}`;
+};
+
+export const otherLang = (lang: Lang): Lang => (lang === 'ru' ? 'en' : 'ru');
+
+export const isLang = (value: unknown): value is Lang => value === 'ru' || value === 'en';
+
+/** Interface strings that are part of the code, not of the CMS-edited copy. */
+const ui = {
+  ru: {
+    navHome: 'Главная',
+    navGames: 'Game Design',
+    navEngineering: 'Engineering',
+    navCreative: 'Creative',
+    navJournal: 'Journal',
+    navAbout: 'About / CV',
+    navContact: 'Контакт',
+    mainNav: 'Основная навигация',
+    langSwitch: 'Язык / Language',
+    homeLabel: 'POLYUS — на главную',
+    openCase: 'Открыть кейс ↗',
+    allGames: 'Все игры',
+    caseLabel: 'Кейс',
+    about: 'О проекте',
+    myRole: 'Мой вклад',
+    collaborators: 'Участники и инструменты',
+    concept: 'Игровая концепция',
+    challenges: 'Дизайнерские задачи',
+    constraints: 'Ограничения',
+    systems: 'Механики и системы',
+    decisions: 'Ключевые решения',
+    implementation: 'Техническая реализация',
+    testing: 'Тестирование',
+    results: 'Результаты и выводы',
+    currentState: 'Текущее состояние',
+    stills: 'Кадры из игры / пролистайте →',
+    openStill: 'Открыть оригинал',
+    frame: 'кадр',
+    stores: 'Играть / страницы игры',
+    watchGameplay: 'Смотреть геймплей',
+    watchVideo: 'Смотреть ролик',
+    videoPending: 'Геймплейное видео готовится',
+    readMore: 'Подробнее ↗',
+    backToTop: 'Наверх ↑',
+    breadcrumbs: 'Навигационная цепочка',
+    draftNote: 'Черновик: текст ждёт согласования владельца.',
+    careerCta: 'Работа и сотрудничество',
+    businessCta: 'Коммерческий запрос',
+    journalEmpty: 'Первые публикации готовятся. Здесь появятся статьи о геймдизайне, инженерии и производстве креативов.',
+    allRubrics: 'Все рубрики',
+    readingTime: 'мин чтения',
+    related: 'Связанные материалы',
+    translation: 'Эта статья на английском',
+    notFoundTitle: 'Страница не найдена',
+    notFoundText: 'Такого адреса нет. Возможно, материал переехал после обновления сайта.',
+    toHome: 'На главную',
+    privacy: 'Конфиденциальность',
+    asOf: 'Состояние на',
+  },
+  en: {
+    navHome: 'Home',
+    navGames: 'Game Design',
+    navEngineering: 'Engineering',
+    navCreative: 'Creative',
+    navJournal: 'Journal',
+    navAbout: 'About / CV',
+    navContact: 'Contact',
+    mainNav: 'Main navigation',
+    langSwitch: 'Language / Язык',
+    homeLabel: 'POLYUS — home',
+    openCase: 'View case study ↗',
+    allGames: 'All games',
+    caseLabel: 'Case study',
+    about: 'About the game',
+    myRole: 'My contribution',
+    collaborators: 'People and tools',
+    concept: 'Game concept',
+    challenges: 'Design challenges',
+    constraints: 'Constraints',
+    systems: 'Mechanics and systems',
+    decisions: 'Key design decisions',
+    implementation: 'Technical implementation',
+    testing: 'Testing',
+    results: 'Results and lessons',
+    currentState: 'Current state',
+    stills: 'In-game stills / scroll →',
+    openStill: 'Open full image',
+    frame: 'frame',
+    stores: 'Play / game pages',
+    watchGameplay: 'Watch gameplay',
+    watchVideo: 'Watch video',
+    videoPending: 'Gameplay video in preparation',
+    readMore: 'Read more ↗',
+    backToTop: 'Back to top ↑',
+    breadcrumbs: 'Breadcrumbs',
+    draftNote: 'Draft: this copy awaits the owner’s approval.',
+    careerCta: 'Work and collaboration',
+    businessCta: 'Business enquiry',
+    journalEmpty: 'The first articles are in preparation. This is where notes on game design, engineering and creative production will appear.',
+    allRubrics: 'All sections',
+    readingTime: 'min read',
+    related: 'Related',
+    translation: 'Read this article in Russian',
+    notFoundTitle: 'Page not found',
+    notFoundText: 'This address does not exist. The material may have moved during the site update.',
+    toHome: 'Go to the home page',
+    privacy: 'Privacy',
+    asOf: 'Status as of',
+  },
+} as const;
+
+type ContentCopy = (typeof content)['ru'];
+export type Copy = ContentCopy & (typeof ui)['ru'];
+
+export const t = (lang: Lang): Copy => ({ ...content[lang], ...ui[lang] }) as Copy;
+
+export const RUBRICS = ['game-design', 'engineering', 'creative-development', 'developers-notes'] as const;
+export type Rubric = (typeof RUBRICS)[number];
+export const rubricName = (rubric: Rubric, _lang: Lang) =>
+  ({
+    'game-design': 'Game Design',
+    engineering: 'Engineering',
+    'creative-development': 'Creative Development',
+    'developers-notes': "Developer's Notes",
+  })[rubric];
+
+export const formatDate = (date: Date, lang: Lang) =>
+  new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);

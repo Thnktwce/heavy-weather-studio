@@ -1,0 +1,103 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlayableStage from '../components/PlayableStage.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import { localePath, formatDate, rubricName, t, type Lang } from '../lib/i18n';
+import { getArticles, getTranslation, readingMinutes, type Article } from '../lib/journal';
+import { getGames } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+  article: Article;
+}
+const { lang, article } = Astro.props;
+const { Content } = await render(article);
+const copy = t(lang);
+const d = article.data;
+const translation = await getTranslation(article);
+const path = `/journal/${d.slug}/`;
+const site = Astro.site!;
+
+// Related: explicit `related` slugs (articles or game cases), then shared tags.
+const all = await getArticles(lang);
+const games = getGames(lang);
+const explicit = d.related
+  .map((slug) => {
+    const a = all.find((x) => x.data.slug === slug);
+    if (a) return { href: localePath(lang, `/journal/${slug}/`), title: a.data.title };
+    const g = games.find((x) => x.slug === slug);
+    return g ? { href: localePath(lang, `/games/${slug}/`), title: g.name } : null;
+  })
+  .filter(Boolean) as { href: string; title: string }[];
+const byTags = all
+  .filter((a) => a.id !== article.id && !d.related.includes(a.data.slug) && a.data.tags.some((tag) => d.tags.includes(tag)))
+  .slice(0, 3)
+  .map((a) => ({ href: localePath(lang, `/journal/${a.data.slug}/`), title: a.data.title }));
+const related = [...explicit, ...byTags];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    inLanguage: lang,
+    datePublished: d.date.toISOString(),
+    dateModified: (d.updated ?? d.date).toISOString(),
+    author: { '@type': 'Person', name: 'POLYUS', url: new URL(localePath(lang, '/about/'), site).href },
+    mainEntityOfPage: new URL(localePath(lang, path), site).href,
+    ...(d.cover ? { image: new URL(d.cover, site).href } : {}),
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={`${d.title} · POLYUS JOURNAL`}
+  description={d.description}
+  image={d.cover}
+  imageAlt={d.coverAlt}
+  type="article"
+  nav="journal"
+  jsonLd={jsonLd}
+  hasAlternate={Boolean(translation)}
+  alternatePath={translation ? localePath(translation.data.lang, `/journal/${translation.data.slug}/`) : undefined}
+  noindex={d.status === 'draft'}
+>
+  <article class="shell" data-journal-article={d.slug} data-rubric={d.rubric}>
+    <header class="article-head">
+      <nav class="breadcrumbs" aria-label={copy.breadcrumbs}>
+        <ol>
+          <li><a href={localePath(lang, '/')}>POLYUS</a></li>
+          <li><a href={localePath(lang, '/journal/')}>Journal</a></li>
+          <li><a href={localePath(lang, `/journal/rubric/${d.rubric}/`)}>{rubricName(d.rubric, lang)}</a></li>
+        </ol>
+      </nav>
+      {d.status === 'draft' && <p class="draft-note">DRAFT · {copy.draftNote}</p>}
+      <p class="eyebrow">{formatDate(d.date, lang)} · {readingMinutes(article.body)} {copy.readingTime}</p>
+      <h1>{d.title}</h1>
+      <p class="lead-text">{d.description}</p>
+      {d.tags.length > 0 && <ul class="tags">{d.tags.map((tag) => <li><span>#{tag}</span></li>)}</ul>}
+    </header>
+    <div class="prose">
+      <Content components={{ PlayableStage, VideoEmbed }} />
+      {translation && (
+        <p><a class="text-link" hreflang={translation.data.lang} href={localePath(translation.data.lang, `/journal/${translation.data.slug}/`)}>{copy.translation} →</a></p>
+      )}
+      {
+        related.length > 0 && (
+          <aside class="related">
+            <p class="eyebrow">{copy.related}</p>
+            <ul>
+              {related.map((r) => (
+                <li><a href={r.href}>{r.title}</a></li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

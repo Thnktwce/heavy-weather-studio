@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import EngineDeck from '../components/EngineDeck.astro';
+import ContactCards from '../components/ContactCards.astro';
+import { localePath, t, formatDate, rubricName, type Lang } from '../lib/i18n';
+import { getGames, engine, pageCopy, design } from '../lib/data';
+import { safeImage } from '../lib/media';
+import { getArticles } from '../lib/journal';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t(lang);
+const page = pageCopy(lang).home;
+const games = getGames(lang);
+const eng = engine[lang];
+const articles = (await getArticles(lang)).slice(0, 3);
+const site = Astro.site!;
+
+let n = 0;
+const num = () => String(++n).padStart(2, '0');
+const labels = {
+  work: `${num()} / WORK`,
+  engineering: `${num()} / ENGINEERING`,
+  systems: `${num()} / SYSTEMS`,
+  creative: `${num()} / CREATIVE DEVELOPMENT`,
+  journal: articles.length ? `${num()} / JOURNAL` : '',
+  method: `${num()} / METHOD`,
+  contact: `${num()} / CONTACT`,
+};
+
+const heroImage = safeImage(design.heroImage);
+const heroPos = typeof design.heroPosition === 'string' && /^(?:left|center|right|\d{1,3}%) (?:top|center|bottom|\d{1,3}%)$/.test(design.heroPosition) ? design.heroPosition : null;
+const heroShade = typeof design.heroShade === 'number' && design.heroShade >= 0 && design.heroShade <= 1 ? design.heroShade : null;
+const heroStyle = [heroImage && `--hero-image:url("${heroImage}")`, heroPos && `--hero-position:${heroPos}`, heroShade !== null && `--hero-shade:${heroShade}`].filter(Boolean).join(';');
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'POLYUS', url: new URL(localePath(lang, '/'), site).href, inLanguage: lang },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'POLYUS',
+    jobTitle: 'Technical Game Designer',
+    url: new URL(localePath(lang, '/'), site).href,
+    sameAs: [design.githubUrl, design.threadsUrl].filter(Boolean),
+  },
+];
+---
+
+<BaseLayout lang={lang} path="/" title={copy.title} description={copy.description} nav="home" jsonLd={jsonLd}>
+  <script slot="head" is:inline>
+    // Old single-page links: /?lang=en and /#how-high style case anchors.
+    (function () {
+      var q = new URLSearchParams(location.search), h = location.hash.slice(1);
+      var en = q.get('lang') === 'en' || location.pathname.indexOf('/en/') === 0;
+      var cases = { 'how-high': 1, puzzle: 1, 'blood-rave': 1 };
+      var base = en ? '/en/' : '/';
+      if (cases[h]) { location.replace(base + 'games/' + h + '/'); return; }
+      if (q.get('lang') === 'en' && location.pathname === '/') location.replace('/en/' + (h ? '#' + h : ''));
+      else if (q.get('lang') === 'ru' && location.pathname.indexOf('/en/') === 0) location.replace('/' + (h ? '#' + h : ''));
+    })();
+  </script>
+
+  <section class="hero shell" aria-labelledby="hero-title" style={heroStyle || undefined}>
+    <div class="hero-topline"><span>{copy.heroKicker}</span><span>{copy.heroIndex}</span></div>
+    <div class="hero-main">
+      <div>
+        <p class="eyebrow">{page.role}</p>
+        <h1 id="hero-title"><span>{copy.heroTitleA}</span><span>{copy.heroTitleB}</span><em>{copy.heroTitleC}</em></h1>
+      </div>
+      <div class="hero-aside">
+        <p>{page.positioning}</p>
+        <div class="hero-actions">
+          <a class="arrow-link" href="#projects"><span>{page.ctaWork}</span> <span aria-hidden="true">↘</span></a>
+          <a class="arrow-link" href={localePath(lang, '/creative/')}><span>{page.ctaBusiness}</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom"><span>GAMEPLAY DESIGN</span><span>TECHNICAL DESIGN</span><span>PROTOTYPING</span><span>DEVLOGS FROM THE EDGE</span></div>
+  </section>
+
+  <section class="projects section-block" id="projects" aria-labelledby="projects-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">{labels.work}</p>
+        <h2 id="projects-title">{copy.projectsTitle}</h2>
+        <p>{copy.projectsIntro}</p>
+      </div>
+      <div class="project-overview-grid">
+        {games.map((g, i) => <ProjectCard game={g} index={i} featured={i === 0 && Boolean(g.image)} lang={lang} />)}
+      </div>
+      <p class="project-note"><a class="text-link" href={localePath(lang, '/games/')}>{copy.allGames} →</a></p>
+    </div>
+  </section>
+
+  <section class="expertise section-block" id="expertise" aria-labelledby="expertise-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">{labels.engineering}</p>
+        <h2 id="expertise-title">{page.expertiseTitle}</h2>
+        <p>{page.expertiseIntro}</p>
+      </div>
+      <div class="expertise-grid">
+        {
+          page.expertise.map((item) => (
+            <div class="expertise-item">
+              <p class="eyebrow">{item.tag}</p>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="engine section-block" id="engine" aria-labelledby="engine-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">{labels.systems}</p>
+        <h2 id="engine-title">Enterprise<br />Engine</h2>
+        <p>{eng.intro}</p>
+      </div>
+      <div class="engine-summary">
+        <p class="engine-lead">{eng.lead}</p>
+        <div><p>{eng.summary}</p><span class="engine-status">{eng.status}</span></div>
+      </div>
+      <EngineDeck lang={lang} />
+      <div class="section-links" style="margin-top:-40px">
+        <a class="arrow-link" href={localePath(lang, '/engineering/enterprise-engine/')}><span>{page.engineLink}</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="creative section-block" id="creative" aria-labelledby="creative-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">{labels.creative}</p>
+        <h2 id="creative-title"><span>{copy.creativeTitleA}</span><span>{copy.creativeTitleB}</span></h2>
+        <p>{copy.creativeIntro}</p>
+      </div>
+      <div class="creative-overview">
+        <p class="creative-lead">{copy.creativeLead}</p>
+        <div class="creative-capabilities">
+          <div><span class="eyebrow">01 / UNITY</span><h3>{copy.creativeOne}</h3><p>{copy.creativeOneText}</p></div>
+          <div><span class="eyebrow">02 / VIDEO</span><h3>{copy.creativeTwo}</h3><p>{copy.creativeTwoText}</p></div>
+        </div>
+      </div>
+      <div class="section-links">
+        <a class="arrow-link" href={localePath(lang, '/creative/')}><span>{page.creativeLink}</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  {
+    articles.length > 0 && (
+      <section class="section-block" id="journal" aria-labelledby="journal-title">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">{labels.journal}</p>
+            <h2 id="journal-title">{page.journalTitle}</h2>
+            <p><a class="text-link" href={localePath(lang, '/journal/')}>{page.journalAll} →</a></p>
+          </div>
+          <ul class="journal-list">
+            {articles.map((a) => (
+              <li>
+                <a href={localePath(lang, `/journal/${a.data.slug}/`)}>
+                  <span class="journal-meta">{formatDate(a.data.date, lang)}<br />{rubricName(a.data.rubric, lang)}</span>
+                  <span>
+                    <h3>{a.data.title}</h3>
+                    <p>{a.data.description}</p>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="practice section-block" id="practice" aria-labelledby="practice-title">
+    <div class="shell practice-grid">
+      <div><p class="eyebrow">{labels.method}</p><h2 id="practice-title"><span>{copy.practiceTitleA}</span> <span>{copy.practiceTitleB}</span></h2></div>
+      <div>
+        <p class="lead">{copy.practiceIntro}</p>
+        <ol class="method-list">
+          <li><span>01</span><div><h3>{copy.methodOne}</h3><p>{copy.methodOneText}</p></div></li>
+          <li><span>02</span><div><h3>{copy.methodTwo}</h3><p>{copy.methodTwoText}</p></div></li>
+          <li><span>03</span><div><h3>{copy.methodThree}</h3><p>{copy.methodThreeText}</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact section-block home-contact" id="contact" aria-labelledby="contact-title">
+    <div class="shell contact-grid">
+      <div>
+        <p class="eyebrow">{labels.contact}</p>
+        <h2 id="contact-title"><span>{copy.contactTitleA}</span><span>{copy.contactTitleB}</span><em>{copy.contactTitleC}</em></h2>
+      </div>
+      <div class="contact-detail">
+        <p>{copy.contactIntro}</p>
+        <ContactCards lang={lang} source="home" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

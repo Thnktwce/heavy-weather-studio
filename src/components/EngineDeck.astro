@@ -1,0 +1,66 @@
+---
+// Four explanatory slides. Without JavaScript all slides are shown one after another.
+import { engine } from '../lib/data';
+import type { Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = engine[lang];
+const slides = copy.slides ?? [];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<div class="engine-deck" aria-label={copy.deckLabel} data-engine-deck>
+  <div class="engine-deck-top">
+    <span class="eyebrow">{copy.deckLabel}</span>
+    <div class="engine-controls">
+      <span aria-live="polite" data-progress>{`01 / ${pad(slides.length)}`}</span>
+      <button type="button" data-prev aria-label={copy.previous}>←</button>
+      <button type="button" data-next aria-label={copy.next}>→</button>
+    </div>
+  </div>
+  <div class="engine-slide" aria-live="polite">
+    <div>
+      {
+        slides.map((s, i) => (
+          <div class="engine-slide-inner" data-slide={i}>
+            <p class="eyebrow">{s.eyebrow}</p>
+            <h3>{s.title}</h3>
+            <p class="engine-slide-copy">{s.text}</p>
+            <p class="engine-slide-note">{s.note}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="engine-dots" role="group" aria-label={lang === 'ru' ? 'Выбор слайда' : 'Choose a slide'}>
+    {slides.map((s, i) => <button type="button" class="engine-dot" data-dot={i} aria-label={`${copy.chooseSlide} ${i + 1}: ${s.title}`} aria-pressed={i === 0 ? 'true' : 'false'} />)}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-engine-deck]').forEach((deck) => {
+    const slides = [...deck.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...deck.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const progress = deck.querySelector('[data-progress]');
+    let active = 0;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const show = (index: number) => {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => (s.hidden = i !== active));
+      dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === active)));
+      if (progress) progress.textContent = `${pad(active + 1)} / ${pad(slides.length)}`;
+    };
+    deck.querySelector('[data-prev]')?.addEventListener('click', () => show(active - 1));
+    deck.querySelector('[data-next]')?.addEventListener('click', () => show(active + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    deck.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        show(active + (e.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    show(0);
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { t, type Lang } from '../lib/i18n';
+import { getGames, pageCopy } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t(lang);
+const page = pageCopy(lang).games;
+const games = getGames(lang);
+---
+
+<BaseLayout lang={lang} path="/games/" title={`${page.title} · POLYUS`} description={page.description} nav="games">
+  <PageHead lang={lang} eyebrow="POLYUS / GAME DESIGN" title={page.title} lead={page.intro} crumbs={[{ label: 'Game Design' }]} />
+  <section class="projects section-block" aria-label={copy.projectsTitle}>
+    <div class="shell">
+      <div class="project-overview-grid">
+        {games.map((g, i) => <ProjectCard game={g} index={i} featured={i === 0 && Boolean(g.image)} lang={lang} />)}
+      </div>
+      <p class="project-note">{copy.projectNote}</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import PlayableStage from '../components/PlayableStage.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import ContactCards from '../components/ContactCards.astro';
+import { t, type Lang } from '../lib/i18n';
+import { getCreatives, getPlayables, pageCopy, PLAYABLES_ORIGIN } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t(lang);
+const page = pageCopy(lang).creative;
+const playables = getPlayables(lang);
+const creatives = getCreatives(lang);
+const buildUrl = (src: string) => (/^https:\/\//.test(src) ? src : `${PLAYABLES_ORIGIN}${src.startsWith('/') ? '' : '/'}${src}`);
+---
+
+<BaseLayout lang={lang} path="/creative/" title={`${page.title} · Playable Ads · POLYUS`} description={page.description} nav="creative">
+  <PageHead lang={lang} eyebrow="POLYUS / CREATIVE DEVELOPMENT" title={page.title} lead={page.intro} crumbs={[{ label: 'Creative Development' }]} draft />
+
+  <section class="creative section-block" id="playable-ads" aria-labelledby="playable-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">01 / PLAYABLE ADS</p>
+        <h2 id="playable-title">{page.playableTitle}</h2>
+        <p>{page.playableIntro}</p>
+      </div>
+      {
+        playables.length > 0 ? (
+          <div class="playable-grid">
+            {playables.map((p) => {
+              const c = p[lang]!;
+              return (
+                <article class="playable-card" id={`playable-${p.slug}`}>
+                  <PlayableStage lang={lang} slug={p.slug} title={c.title} src={buildUrl(p.src)} poster={p.poster} orientation={p.orientation} sameOrigin={p.sameOrigin !== false} />
+                  <div class="playable-card-copy">
+                    <h3>{c.title}</h3>
+                    <p>{c.mechanic}</p>
+                    <ul class="playable-specs">
+                      {p.tech && <li>{p.tech}</li>}
+                      {p.sizeKb && <li>{p.sizeKb} KB</li>}
+                      {p.files && <li>{p.files} {lang === 'ru' ? 'файлов' : 'files'}</li>}
+                      {p.orientation && <li>{p.orientation === 'portrait' ? '9:16' : '16:9'}</li>}
+                      {p.devices?.map((d) => <li>{d}</li>)}
+                    </ul>
+                    {c.production && <p>{c.production}</p>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p class="creative-empty">{page.playableEmpty}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section-block" id="video" aria-labelledby="video-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">02 / VIDEO CREATIVES</p>
+        <h2 id="video-title">{page.videoTitle}</h2>
+        <p>{copy.creativeIntro}</p>
+      </div>
+      <div class="creative-overview">
+        <p class="creative-lead">{copy.creativeLead}</p>
+        <div class="creative-capabilities">
+          <div><span class="eyebrow">01 / UNITY</span><h3>{copy.creativeOne}</h3><p>{copy.creativeOneText}</p></div>
+          <div><span class="eyebrow">02 / VIDEO</span><h3>{copy.creativeTwo}</h3><p>{copy.creativeTwoText}</p></div>
+        </div>
+      </div>
+      {
+        creatives.length > 0 ? (
+          <div class="creative-list">
+            {creatives.map((item, i) => {
+              const c = item[lang]!;
+              return (
+                <article class="creative-card" id={`creative-${item.slug}`} data-aspect={item.aspect ?? 'portrait'}>
+                  <div class="creative-card-media"><VideoEmbed url={item.videoUrl} poster={item.image} title={item.name} lang={lang} kind="creative" /></div>
+                  <div class="creative-card-details">
+                    <p class="eyebrow">{`${String(i + 1).padStart(2, '0')} / ${c.role || 'CREATIVE'}`}</p>
+                    <h3>{item.name}</h3>
+                    {c.description && <p class="creative-description">{c.description}</p>}
+                    {c.contribution && (
+                      <div class="creative-contribution">
+                        <span class="eyebrow">{lang === 'ru' ? 'МОЯ РАБОТА' : 'MY WORK'}</span>
+                        <p>{c.contribution}</p>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p class="creative-empty">{copy.creativeEmpty}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section-block" id="services" aria-labelledby="services-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">03 / SERVICES</p>
+        <h2 id="services-title">{page.servicesTitle}</h2>
+        <p>{page.ctaText}</p>
+      </div>
+      <ul class="services">
+        {
+          page.services.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="services-note">{page.servicesNote}</p>
+    </div>
+  </section>
+
+  <section class="contact section-block" aria-labelledby="creative-contact">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">04 / CONTACT</p>
+        <h2 id="creative-contact">{page.ctaTitle}</h2>
+        <p>{page.ctaText}</p>
+      </div>
+      <ContactCards lang={lang} source="creative" />
+    </div>
+  </section>
+</BaseLayout>

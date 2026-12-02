@@ -1,0 +1,39 @@
+---
+import Picture from './Picture.astro';
+import { localePath, t, type Lang } from '../lib/i18n';
+import { safeImage } from '../lib/media';
+import type { Game } from '../lib/data';
+
+interface Props {
+  game: Game;
+  index: number;
+  featured: boolean;
+  lang: Lang;
+}
+const { game, index, featured, lang } = Astro.props;
+const copy = game[lang]!;
+const ui = t(lang);
+const image = safeImage(game.image);
+const number = `${String(index + 1).padStart(2, '0')} / ${game.category || 'GAME'}`;
+const headingId = `card-heading-${game.slug}`;
+---
+
+<article class:list={['project-card', featured ? 'card-featured' : 'card-compact']} aria-labelledby={headingId}>
+  <a class="project-card-link" href={localePath(lang, `/games/${game.slug}/`)}>
+    <div class:list={['project-card-media', image ? (game.imageFit === 'cover' ? 'is-cover' : '') : 'card-type-media']}>
+      {image ? <Picture src={image} alt="" /> : <h3 class="card-art-mark" id={headingId}>{game.name}</h3>}
+    </div>
+    <div class="project-card-copy">
+      <div class="project-card-topline"><span>{number}</span><span>{copy.status}</span></div>
+      {image && <h3 id={headingId}>{game.name}</h3>}
+      <p class="project-card-description">{copy.cardSummary || copy.description || copy.subtitle}</p>
+      {(copy.cardRole || copy.cardPlatform) && (
+        <div class="project-card-meta">
+          {copy.cardRole && <span>{copy.cardRole}</span>}
+          {copy.cardPlatform && <span>{copy.cardPlatform}</span>}
+        </div>
+      )}
+      <span class="project-card-cta">{ui.openCase}</span>
+    </div>
+  </a>
+</article>
