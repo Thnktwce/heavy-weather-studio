@@ -50,14 +50,16 @@ const jsonLd = [
 ---
 
 <BaseLayout lang={lang} path="/" title={copy.title} description={copy.description} nav="home" jsonLd={jsonLd}>
-  <script slot="head" is:inline>
+  <script slot="head" is:inline define:vars={{ caseSlugs: games.map((g) => g.slug) }}>
     // Old single-page links: /?lang=en and /#how-high style case anchors.
+    // A case that is no longer published (#puzzle) leads to the games section instead of a 404.
     (function () {
       var q = new URLSearchParams(location.search), h = location.hash.slice(1);
       var en = q.get('lang') === 'en' || location.pathname.indexOf('/en/') === 0;
-      var cases = { 'how-high': 1, puzzle: 1, 'blood-rave': 1 };
+      var retired = { puzzle: 1 };
       var base = en ? '/en/' : '/';
-      if (cases[h]) { location.replace(base + 'games/' + h + '/'); return; }
+      if (caseSlugs.indexOf(h) !== -1) { location.replace(base + 'games/' + h + '/'); return; }
+      if (retired[h]) { location.replace(base + 'games/'); return; }
       if (q.get('lang') === 'en' && location.pathname === '/') location.replace('/en/' + (h ? '#' + h : ''));
       else if (q.get('lang') === 'ru' && location.pathname.indexOf('/en/') === 0) location.replace('/' + (h ? '#' + h : ''));
     })();
