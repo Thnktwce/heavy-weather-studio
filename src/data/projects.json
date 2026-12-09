@@ -8,9 +8,14 @@
     "image": "/media/HowHigh_PlayStore_feature_1024x500.png",
     "imageFit": "cover",
     "videoUrl": "",
-    "stores": [],
+    "stores": [
+      {
+        "platform": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.MoonRocks.HowHigh"
+      }
+    ],
     "ru": {
-      "status": "Закрытое тестирование · Google Play",
+      "status": "Релиз · Google Play",
       "genre": "Бесконечный вертикальный платформер · Android · Unity",
       "subtitle": "Выше облаков. Выше собственного рекорда.",
       "description": "Аркадный платформер в рисованном чёрно-белом мире. Поднимайся по облакам, избегай молний и собирай серии точных приземлений, чтобы взлететь на ракете и побить собственный рекорд.",
@@ -29,7 +34,7 @@
         },
         {
           "label": "Платформа",
-          "value": "Android · Google Play (закрытый тест)"
+          "value": "Android · Google Play"
         }
       ],
       "cases": [],
@@ -53,14 +58,14 @@
           "text": "Метка высоты предыдущей попытки остаётся в небе и превращает абстрактный счёт в видимый ориентир, до которого хочется добраться."
         }
       ],
-      "currentState": "Игра проходит закрытое тестирование в Google Play. Реализованы два режима управления, сохранение рекорда, процедурная генерация уровня, игровые усиления и рекламный второй шанс. Основной игровой процесс доступен без подключения к интернету.",
+      "currentState": "Игра вышла и доступна в Google Play. Реализованы два режима управления, сохранение рекорда, процедурная генерация уровня, игровые усиления и рекламный второй шанс. Основной игровой процесс доступен без подключения к интернету.",
       "imageAlt": "Обложка How High: герой взлетает над городом среди облаков",
       "cardRole": "Геймдизайн · разработка",
       "cardPlatform": "Android · Unity",
       "cardSummary": "Вертикальный платформер: точные приземления, ракета и личный рекорд."
     },
     "en": {
-      "status": "Closed testing · Google Play",
+      "status": "Released · Google Play",
       "genre": "Endless vertical platformer · Android · Unity",
       "subtitle": "Above the clouds. Beyond your last record.",
       "description": "An arcade platformer set in a hand-drawn black-and-white world. Climb from cloud to cloud, dodge lightning, and chain precise landings to launch a rocket and beat your own record.",
@@ -79,7 +84,7 @@
         },
         {
           "label": "Platform",
-          "value": "Android · Google Play (closed test)"
+          "value": "Android · Google Play"
         }
       ],
       "cases": [],
@@ -103,7 +108,7 @@
           "text": "A marker for the previous run’s height stays in the sky, turning an abstract score into a visible target to reach."
         }
       ],
-      "currentState": "The game is in closed testing on Google Play. Two control modes, saved high scores, procedural level generation, power-ups, and an ad-based second chance are implemented. The core game can be played offline.",
+      "currentState": "The game is released and available on Google Play. Two control modes, saved high scores, procedural level generation, power-ups, and an ad-based second chance are implemented. The core game can be played offline.",
       "imageAlt": "How High cover: the character rises above the city among clouds",
       "cardRole": "Game design · development",
       "cardPlatform": "Android · Unity",
