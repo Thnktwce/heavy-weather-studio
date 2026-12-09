@@ -45,6 +45,8 @@ export type Game = {
   published?: boolean;
   image?: string;
   imageFit?: string;
+  /** object-position of the cover inside a cropped card frame, e.g. "center top". */
+  imagePosition?: string;
   icon?: string;
   videoUrl?: string;
   stores?: { platform: string; url: string }[];

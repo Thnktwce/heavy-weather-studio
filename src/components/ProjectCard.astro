@@ -16,11 +16,13 @@ const ui = t(lang);
 const image = safeImage(game.image);
 const number = `${String(index + 1).padStart(2, '0')} / ${game.category || 'GAME'}`;
 const headingId = `card-heading-${game.slug}`;
+// Which part of a cropped cover stays in the card frame ("center top", "50% 30%"…).
+const position = typeof game.imagePosition === 'string' && /^(?:left|center|right|\d{1,3}%) (?:top|center|bottom|\d{1,3}%)$/.test(game.imagePosition) ? game.imagePosition : null;
 ---
 
 <article class:list={['project-card', featured ? 'card-featured' : 'card-compact']} aria-labelledby={headingId}>
   <a class="project-card-link" href={localePath(lang, `/games/${game.slug}/`)}>
-    <div class:list={['project-card-media', image ? (game.imageFit === 'cover' ? 'is-cover' : '') : 'card-type-media']}>
+    <div class:list={['project-card-media', image ? (game.imageFit === 'cover' ? 'is-cover' : '') : 'card-type-media']} style={position ? `--card-image-position:${position}` : undefined}>
       {image ? <Picture src={image} alt="" /> : <h3 class="card-art-mark" id={headingId}>{game.name}</h3>}
     </div>
     <div class="project-card-copy">

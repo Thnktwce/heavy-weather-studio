@@ -156,6 +156,7 @@
     "published": true,
     "image": "/media/Depth_cover_630x500.png",
     "imageFit": "cover",
+    "imagePosition": "center top",
     "videoUrl": "",
     "stores": [
       { "platform": "itch.io", "url": "https://polyshw.itch.io/depth" },
@@ -358,7 +359,9 @@
     "category": "ACTION",
     "featured": false,
     "published": true,
-    "image": "",
+    "image": "/media/BloodRave_cover.webp",
+    "imageFit": "cover",
+    "imagePosition": "center top",
     "videoUrl": "",
     "stores": [],
     "ru": {
@@ -386,7 +389,8 @@
       ],
       "cases": [],
       "cardRole": "Геймдизайн · игровые системы",
-      "cardSummary": "Системный экшен о выборе: рискнуть в толпе или вовремя выйти."
+      "cardSummary": "Системный экшен о выборе: рискнуть в толпе или вовремя выйти.",
+      "imageAlt": "Обложка Blood Rave: четыре персонажа на фоне красной луны и толпы рейва"
     },
     "en": {
       "status": "In development",
@@ -413,7 +417,8 @@
       ],
       "cases": [],
       "cardRole": "Game design · game systems",
-      "cardSummary": "A systems-driven action game about staying in the crowd or getting out in time."
+      "cardSummary": "A systems-driven action game about staying in the crowd or getting out in time.",
+      "imageAlt": "Blood Rave cover: four characters against a red moon and a rave crowd"
     }
   }
 ]

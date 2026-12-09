@@ -2,6 +2,7 @@
    Same tokens, same mono labels, same red signal; no new palette. */
 
 picture{display:contents}
+.project-card-media.is-cover img{object-position:var(--card-image-position,center)}
 
 /* Header: language switch is now a pair of links, nav marks the current section. */
 .language-switch a{color:var(--muted);text-decoration:none;padding:8px 2px;transition:color .2s}
