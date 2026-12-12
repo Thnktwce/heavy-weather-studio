@@ -55,7 +55,7 @@
       }
     ],
     "ru": {
-      "status": "Джем-версия доступна, разработка продолжается",
+      "status": "Доступна в браузере, разработка продолжается",
       "genre": "Однокнопочная рыбалка · браузер · HTML5 Canvas",
       "subtitle": "Одна кнопка. Одна леска. Одно чудовище на глубине 1075 м.",
       "description": "Старый рыбак сорок лет на воде однажды подцепляет то, чего не должно существовать: оно ломает его лодку и уходит спать на 1075 метров. Каждый день игрок опускает леску старика всё глубже, чтобы однажды вытащить Левиафана.",
@@ -66,7 +66,7 @@
         },
         {
           "label": "Итог",
-          "value": "25-е место из 387 оценённых игр"
+          "value": "25-е место из 387 оценённых игр. Тема — 11-е, визуал — 24-е"
         },
         {
           "label": "Моя роль",
@@ -159,8 +159,8 @@
       ],
       "implementation": "Игра — один canvas-файл без фреймворков и сборки: Canvas 2D и Web Audio, около 2 950 строк кода, логический экран 720×1280 в портрете, прогресс сохраняется в localStorage. Арт сгенерирован в стиле гуаши, затем нарезан и вырезан скриптами и собран в слои с параллаксом. Звуки и голос рассказчика прошли через собственную обработку и выравнивание громкости.",
       "testing": "Проверкой стал сам джем: оценки участников и комментарии на itch.io. Игрокам понравилось вытаскивать полный крючок. Улов, упущенный мимо лодки, злил, но учил. Один игрок дошёл до Левиафана на шестой день. Главная проблема: не всем сразу понятно, что траекторией крючка можно управлять, и игра должна учить этому сама. Почти все комментаторы участвовали в джеме, это тёплая аудитория.",
-      "results": "25-е место из 387 оценённых игр в общем зачёте (3,80); всего на джем подали 390. По критериям: соответствие теме — 11-е место (4,60), визуал — 24-е (3,60), Fun — 58-е (3,20). Место рассчитано по 5 оценкам. Это результат конкурса: удержание игроков он не показывает.",
-      "currentState": "Джем-версия остаётся на itch.io без изменений, как зафиксированный результат джема. После итогов игра продолжена как отдельный проект: первая задача — первые минуты игры и обучение, чтобы подтянуть самую слабую оценку (Fun).",
+      "results": "25-е место из 387 оценённых игр в общем зачёте (3,80), это верхние 7%; всего на джем подали 390. По критериям: соответствие теме — 11-е место (4,60), визуал — 24-е (3,60), Fun — 58-е (3,20). Анонимный отзыв судьи: «pretty good game!». Место рассчитано по 5 оценкам. Это результат конкурса: удержание игроков он не показывает.",
+      "currentState": "После джема я продолжил игру отдельным проектом. С 30 ноября по 12 декабря 2026 года страницу на itch.io открыли 211 раз, игру запустили в браузере 122 раза. Сейчас на itch.io версия 1.0.1: геймплей и арт те же, что на джеме, добавлена анонимная телеметрия, чтобы видеть, как играют. Дальше — первые минуты игры и обучение: Fun — самая слабая оценка джема.",
       "imageAlt": "Старый рыбак в лодке на закате и надпись DEPTH над водой",
       "cardRole": "Автор · геймдизайн · разработка",
       "cardPlatform": "Web · itch.io",
@@ -169,7 +169,7 @@
       "resultText": "25-е место из 387 оценённых игр, Slapjam #3"
     },
     "en": {
-      "status": "Jam version is live, development continues",
+      "status": "Playable in the browser, development continues",
       "genre": "One-button fishing · browser · HTML5 Canvas",
       "subtitle": "One button. One line. One monster sleeping at 1075 m.",
       "description": "After forty years on the water, an old fisherman hooks something that should not exist: it breaks his boat and goes to sleep at 1075 metres. Every day the player takes the old man's line deeper, until one day they can pull the Leviathan up.",
@@ -180,7 +180,7 @@
         },
         {
           "label": "Result",
-          "value": "25th of 387 rated games"
+          "value": "25th of 387 rated games. Theme 11th, visuals 24th"
         },
         {
           "label": "My role",
@@ -273,8 +273,8 @@
       ],
       "implementation": "The game is a single canvas file with no framework or build step: Canvas 2D and Web Audio, about 2,950 lines of code, a 720×1280 portrait logical screen, progress saved in localStorage. The art was generated in a gouache style, then sliced and cut out with scripts and assembled into parallax layers. Sound effects and the narrator's voice went through my own processing and loudness levelling.",
       "testing": "The jam itself was the test: ratings from participants and comments on itch.io. Players enjoyed pulling up a full hook. A catch lost past the boat annoyed them but taught them. One player reached the Leviathan on day six. The main problem: not everyone saw at once that the hook’s path can be steered, and the game should teach it by itself. Almost all commenters took part in the jam, so this is a warm audience.",
-      "results": "25th of 387 rated games overall (3.80); 390 were submitted. By criteria: Theme Following 11th (4.60), Visual Appeal 24th (3.60), Fun 58th (3.20). The rank is based on 5 ratings. This is a contest result and says nothing about player retention.",
-      "currentState": "The jam build stays on itch.io unchanged, as the jam's recorded result. After the results the game continues as a separate project: the first task is the opening minutes and the tutorial, to lift the weakest score (Fun).",
+      "results": "25th of 387 rated games overall (3.80), the top 7%; 390 were submitted. By criteria: Theme Following 11th (4.60), Visual Appeal 24th (3.60), Fun 58th (3.20). Anonymous judge feedback: “pretty good game!”. The rank is based on 5 ratings. This is a contest result and says nothing about player retention.",
+      "currentState": "After the jam I continued the game as a separate project. From 30 November to 12 December 2026 the itch.io page was viewed 211 times and the game was launched in the browser 122 times. Version 1.0.1 is now on itch.io: the gameplay and art are the same as in the jam, with anonymous telemetry added to see how people play. Next come the opening minutes and the tutorial: Fun was the weakest jam score.",
       "imageAlt": "The old fisherman in his boat at sunset and the DEPTH title above the water",
       "cardRole": "Author · game design · development",
       "cardPlatform": "Web · itch.io",
