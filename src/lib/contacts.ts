@@ -14,7 +14,7 @@ export const networks: Network[] = (
     ['github', 'GitHub', design.githubUrl, (u: string) => slug(u)],
     ['itch', 'itch.io', design.itchUrl, (u: string) => new URL(u).hostname],
     ['x', 'X', design.xUrl, (u: string) => `@${slug(u)}`],
-    ['linkedin', 'LinkedIn', design.linkedinUrl, (u: string) => `in/${decodeURIComponent(slug(u))}`],
+    ['linkedin', 'LinkedIn', design.linkedinUrl, (u: string) => decodeURIComponent(slug(u)).replace(/-[\da-f]{6,}$/, '')], // without LinkedIn's id tail
   ] as const
 ).flatMap(([id, name, value, handle]) => {
   const url = safeLink(value);
