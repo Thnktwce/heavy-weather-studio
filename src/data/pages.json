@@ -1,6 +1,6 @@
 {
   "site": {
-    "email": "",
+    "email": "hello@polyus.dev",
     "cv": { "ru": "", "en": "" },
     "analytics": { "provider": "none" }
   },
@@ -83,12 +83,11 @@
     "contact": {
       "title": "Контакт",
       "description": "Связаться с POLYUS: работа и сотрудничество, коммерческие запросы на Playable Ads и креативы.",
-      "intro": "Два направления — два способа связаться. Так я быстрее пойму, о чём разговор.",
+      "intro": "Пишите на почту. Если выбрать тему ниже, она сама подставится в письмо.",
       "careerTitle": "Работа и сотрудничество",
       "careerText": "Позиции Technical Game Designer, геймдизайн, прототипирование, совместные проекты.",
       "businessTitle": "Коммерческий запрос",
-      "businessText": "Playable Ads, видеокреативы, прототип механики для теста.",
-      "emailPending": "Адрес для писем появится после согласования. Пока доступны каналы выше."
+      "businessText": "Playable Ads, видеокреативы, прототип механики для теста."
     },
     "privacy": {
       "title": "Конфиденциальность",
@@ -96,7 +95,7 @@
         "Сайт статический и не использует cookies.",
         "Счётчик посещаемости пока не подключён. Если он появится, это будет сервис без cookies и без сбора личных данных, а эта страница будет обновлена.",
         "Видео YouTube и Vimeo загружаются только после нажатия на кнопку воспроизведения: до этого запросы к их серверам не отправляются.",
-        "Связь — через внешние сервисы (GitHub, Threads), на которые распространяются их собственные правила."
+        "Написать можно на почту или через внешние сервисы по ссылкам. На них распространяются их собственные правила."
       ]
     }
   },
@@ -179,12 +178,11 @@
     "contact": {
       "title": "Contact",
       "description": "Contact POLYUS: work and collaboration, business enquiries for Playable Ads and creatives.",
-      "intro": "Two directions, two ways to get in touch. It helps me understand the conversation faster.",
+      "intro": "Email works best. Pick a topic below and the subject line is filled in for you.",
       "careerTitle": "Work and collaboration",
       "careerText": "Technical Game Designer roles, game design, prototyping, joint projects.",
       "businessTitle": "Business enquiry",
-      "businessText": "Playable Ads, video creatives, a mechanic prototype for a test.",
-      "emailPending": "An email address will be added after approval. For now, use the channels above."
+      "businessText": "Playable Ads, video creatives, a mechanic prototype for a test."
     },
     "privacy": {
       "title": "Privacy",
@@ -192,7 +190,7 @@
         "This is a static site and it does not use cookies.",
         "No visitor analytics is connected yet. If one is added, it will be a cookie-free service that collects no personal data, and this page will be updated.",
         "YouTube and Vimeo videos load only after you press play: no requests reach their servers before that.",
-        "Contact happens through external services (GitHub, Threads), which apply their own policies."
+        "You can write by email or through the linked external services, which apply their own policies."
       ]
     }
   }

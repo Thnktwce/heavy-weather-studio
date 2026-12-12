@@ -110,7 +110,9 @@ export const design = designJson as {
   heroImage?: string;
   headlineScale?: string;
   githubUrl?: string;
-  threadsUrl?: string;
+  itchUrl?: string;
+  xUrl?: string;
+  linkedinUrl?: string;
 };
 
 export const engine = enterpriseJson;

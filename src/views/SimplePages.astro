@@ -2,7 +2,7 @@
 // Contact and privacy pages share one small template.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
-import ContactCards from '../components/ContactCards.astro';
+import ContactPanel from '../components/ContactPanel.astro';
 import type { Lang } from '../lib/i18n';
 import { pageCopy } from '../lib/data';
 
@@ -20,7 +20,7 @@ const p = pageCopy(lang);
       <PageHead lang={lang} eyebrow="POLYUS / CONTACT" title={p.contact.title} lead={p.contact.intro} crumbs={[{ label: p.contact.title }]} />
       <section class="section-block flush-top">
         <div class="shell">
-          <ContactCards lang={lang} heading="h2" source="contact" />
+          <ContactPanel lang={lang} source="contact" topics />
         </div>
       </section>
     </BaseLayout>

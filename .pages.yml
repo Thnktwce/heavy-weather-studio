@@ -799,9 +799,16 @@ content:
   - name: githubUrl
     label: Ссылка GitHub
     type: string
-  - name: threadsUrl
-    label: Ссылка Threads
+  - name: itchUrl
+    label: Ссылка itch.io
     type: string
+  - name: xUrl
+    label: Ссылка X
+    type: string
+  - name: linkedinUrl
+    label: Ссылка LinkedIn
+    type: string
+    description: Пустое поле скрывает LinkedIn на сайте.
 - name: enterprise
   label: Enterprise Engine · слайды и архитектура
   type: file

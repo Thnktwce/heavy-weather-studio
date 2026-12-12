@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AtlasPlate from '../components/AtlasPlate.astro';
 import Arrow from '../components/Arrow.astro';
-import ContactLinks from '../components/ContactLinks.astro';
+import { email, networks } from '../lib/contacts';
+import ContactPanel from '../components/ContactPanel.astro';
 import EngineScheme from '../components/EngineScheme.astro';
 import Method from '../components/Method.astro';
 import Picture from '../components/Picture.astro';
@@ -34,7 +35,8 @@ const jsonLd = [
     alternateName: 'POLYUS',
     jobTitle: 'Technical Game Designer',
     url: new URL(localePath(lang, '/'), site).href,
-    sameAs: [design.githubUrl, design.threadsUrl].filter(Boolean),
+    ...(email && { email }),
+    sameAs: networks.map((n) => n.url),
   },
 ];
 ---
@@ -173,7 +175,7 @@ const jsonLd = [
         <h2 id="contact-title">{copy.contactTitle}</h2>{' '}
         <p>{copy.contactIntro}</p>
       </div>
-      <ContactLinks lang={lang} source="home" />
+      <ContactPanel lang={lang} source="home" />
     </div>
   </section>
 </BaseLayout>

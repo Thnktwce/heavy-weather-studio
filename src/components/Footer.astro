@@ -1,13 +1,24 @@
 ---
+import { email, networks } from '../lib/contacts';
 import { localePath, t, type Lang } from '../lib/i18n';
 interface Props {
   lang: Lang;
+  /** Off on pages that already end with the contact block. */
+  contacts?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, contacts = true } = Astro.props;
 const copy = t(lang);
 ---
 
 <footer class="site-footer">
+  {
+    contacts && (
+      <div class="shell footer-contacts">
+        {email && <a href={`mailto:${email}`} data-track="career_contact_click" data-track-param-channel="email" data-track-param-page="footer">{email}</a>}
+        {networks.map((n) => <a href={n.url} target="_blank" rel="me noopener noreferrer" data-track="career_contact_click" data-track-param-channel={n.id} data-track-param-page="footer">{n.name}</a>)}
+      </div>
+    )
+  }
   <div class="shell footer-inner">
     <span>POLYUS / Technical Game Designer</span>
     <a href={localePath(lang, '/privacy/')}>{copy.privacy}</a>

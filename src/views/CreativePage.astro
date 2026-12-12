@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import PlayableStage from '../components/PlayableStage.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
-import ContactCards from '../components/ContactCards.astro';
+import ContactPanel from '../components/ContactPanel.astro';
 import { t, type Lang } from '../lib/i18n';
 import { getCreatives, getPlayables, pageCopy, PLAYABLES_ORIGIN } from '../lib/data';
 
@@ -126,7 +126,7 @@ const buildUrl = (src: string) => (/^https:\/\//.test(src) ? src : `${PLAYABLES_
         <h2 id="creative-contact">{page.ctaTitle}</h2>
         <p>{page.ctaText}</p>
       </div>
-      <ContactCards lang={lang} source="creative" />
+      <ContactPanel lang={lang} source="creative" topic="business" />
     </div>
   </section>
 </BaseLayout>

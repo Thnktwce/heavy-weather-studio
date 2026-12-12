@@ -1,0 +1,82 @@
+---
+// One contact block for the whole site: the address first, then the profiles.
+// Clicks are tracked as *_contact_click, never as submitted requests.
+import Arrow from './Arrow.astro';
+import NetworkIcon from './NetworkIcon.astro';
+import { email, networks } from '../lib/contacts';
+import { pageCopy } from '../lib/data';
+import { t, type Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+  source: string;
+  /** Which conversation a click belongs to. */
+  topic?: 'career' | 'business';
+  /** Lists both topics with a ready subject line (contact page). */
+  topics?: boolean;
+}
+const { lang, source, topic = 'career', topics = false } = Astro.props;
+const copy = t(lang);
+const c = pageCopy(lang).contact;
+const event = `${topic}_contact_click`;
+const mail = (subject?: string) => `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+---
+
+<div class="contact-panel">
+  {
+    email && (
+      <div class="contact-mail">
+        <a class="contact-address" href={mail(topic === 'business' ? c.businessTitle : undefined)} data-track={event} data-track-param-channel="email" data-track-param-page={source}>{email.split('@')[0]}<wbr />@{email.split('@')[1]}</a>
+        <button class="contact-copy" type="button" data-copy={email} data-done={copy.copied}><span aria-live="polite">{copy.copyEmail}</span></button>
+      </div>
+    )
+  }
+  {
+    email && topics && (
+      <ul class="contact-topics">
+        {([['career', c.careerTitle, c.careerText], ['business', c.businessTitle, c.businessText]] as const).map(([kind, title, text]) => (
+          <li>
+            <h2>{title}</h2>
+            <p>{text}</p>
+            <a class="arrow-link" href={mail(title)} data-track={`${kind}_contact_click`} data-track-param-channel="email" data-track-param-page={source} aria-label={`${copy.writeEmail}: ${title}`}>{copy.writeEmail} <Arrow to="right" /></a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <ul class="contact-networks">
+    {networks.map((n) => (
+      <li>
+        <a href={n.url} target="_blank" rel="me noopener noreferrer" data-track={event} data-track-param-channel={n.id} data-track-param-page={source}>
+          <NetworkIcon id={n.id} />
+          <span><b>{n.name}</b> <small>{n.handle}</small></span>
+          <Arrow />
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const label = button.querySelector('span')!;
+    const idle = label.textContent;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+      } catch {
+        // No clipboard access: select the address so it can be copied by hand.
+        const address = button.parentElement!.querySelector('.contact-address')!;
+        getSelection()?.selectAllChildren(address);
+        return;
+      }
+      label.textContent = button.dataset.done!;
+      button.classList.add('is-done');
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = idle;
+        button.classList.remove('is-done');
+      }, 2400);
+    });
+  }
+</script>

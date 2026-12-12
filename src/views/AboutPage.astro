@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Method from '../components/Method.astro';
 import PageHead from '../components/PageHead.astro';
 import Arrow from '../components/Arrow.astro';
-import ContactCards from '../components/ContactCards.astro';
+import ContactPanel from '../components/ContactPanel.astro';
 import { t, type Lang } from '../lib/i18n';
 import { pageCopy, pages } from '../lib/data';
 
@@ -65,7 +65,15 @@ const cvUrl = typeof cv === 'string' && /^\/[\w./-]+\.pdf$/i.test(cv) ? cv : nul
           )
         }
       </div>
-      <ContactCards lang={lang} source="about" />
+    </div>
+  </section>
+
+  <section class="section-block" id="contact" aria-labelledby="contact-title">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="contact-title">{pageCopy(lang).contact.title}</h2>
+      </div>
+      <ContactPanel lang={lang} source="about" />
     </div>
   </section>
 </BaseLayout>

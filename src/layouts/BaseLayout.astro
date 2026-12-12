@@ -107,7 +107,7 @@ const headlineScale = ['compact', 'standard', 'large'].includes(design.headlineS
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} contacts={!['home', 'creative', 'about', 'contact'].includes(nav)} />
     <script>
       import { initAnalytics } from '../scripts/analytics';
       initAnalytics();
