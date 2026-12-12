@@ -84,8 +84,8 @@ const headlineScale = ['compact', 'standard', 'large'].includes(design.headlineS
     {hasAlternate && <link rel="alternate" hreflang="en" href={enHref} />}
     {hasAlternate && <link rel="alternate" hreflang="x-default" href={ruHref} />}
     <meta name="theme-color" content={hex(design.background) ?? '#F7F2E8'} />
-    <link rel="preload" href={`/fonts/brygada-1918-${script}-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={`/fonts/onest-${script}-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`/fonts/golos-text-${script}-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`/fonts/polyus-serif-${script}-400.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="POLYUS JOURNAL" href={localePath(lang, '/journal/rss.xml')} />
     <meta property="og:type" content={type} />

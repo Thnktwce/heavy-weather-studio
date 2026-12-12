@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AtlasPlate from '../components/AtlasPlate.astro';
 import Arrow from '../components/Arrow.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import EngineScheme from '../components/EngineScheme.astro';
@@ -55,18 +56,23 @@ const jsonLd = [
   </script>
 
   <section class="hero shell" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="hero-role">{copy.heroName} <span>{copy.heroRole}</span></p>
-      <h1 id="hero-title">{copy.heroTitle}</h1>
-      <p class="hero-intro">{copy.heroIntro}</p>
-      <a class="button" href="#projects">{copy.viewProjects} <Arrow to="down" /></a>
+    <p class="hero-role">{copy.heroName} <span>{copy.heroRole}</span></p>
+    <div class="statement">
+      <h1 id="hero-title">{copy.heroTitle}</h1>{' '}
+      <p>{copy.heroIntro}</p>
     </div>
+    <a class="button" href="#projects">{copy.viewProjects} <Arrow to="down" /></a>
     {
-      heroImage && (
-        <figure class="hero-plate">
-          <Picture src={heroImage} alt="" loading="eager" fetchpriority="high" sizes="(max-width: 860px) 100vw, (max-width: 1300px) 58vw, 760px" />
-          <figcaption class="caption">{copy.heroPlate}</figcaption>
-        </figure>
+      // The living plate is cut from this very drawing; another illustration from the CMS is shown as a still.
+      heroImage === '/media/polyus-hero-atlas.webp' ? (
+        <AtlasPlate lang={lang} />
+      ) : (
+        heroImage && (
+          <figure class="plate">
+            <div class="plate-stage is-still"><Picture src={heroImage} alt="" loading="eager" fetchpriority="high" sizes="(max-width: 1300px) 96vw, 1200px" /></div>
+            <figcaption><span class="caption">{copy.heroPlate}</span></figcaption>
+          </figure>
+        )
       )
     }
   </section>
@@ -163,11 +169,11 @@ const jsonLd = [
 
   <section class="section-block home-contact" id="contact" aria-labelledby="contact-title">
     <div class="shell">
-      <h2 id="contact-title">{copy.contactTitle}</h2>
-      <div class="contact-detail">
+      <div class="statement">
+        <h2 id="contact-title">{copy.contactTitle}</h2>{' '}
         <p>{copy.contactIntro}</p>
-        <ContactLinks lang={lang} source="home" />
       </div>
+      <ContactLinks lang={lang} source="home" />
     </div>
   </section>
 </BaseLayout>

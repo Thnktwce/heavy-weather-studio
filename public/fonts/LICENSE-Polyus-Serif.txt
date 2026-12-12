@@ -1,4 +1,6 @@
-Copyright 2021 The Onest Project Authors (https://github.com/simpals/onest)
+Polyus Serif is a modified build of Source Serif 4 (one optical size, one weight), renamed because "Source" is a reserved font name.
+
+Google Inc.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

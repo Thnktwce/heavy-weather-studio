@@ -8,8 +8,8 @@
     "image": "/media/Depth_cover_630x500.png",
     "imageFit": "cover",
     "imagePosition": "center top",
-    "cardImage": "/media/Depth_shot5_deep.jpg",
-    "cardImagePosition": "center bottom",
+    "cardImage": "/media/Depth_shot4_surface.jpg",
+    "cardImagePosition": "center top",
     "resultUrl": "https://itch.io/jam/slapjam-ai-3/rate/5484466#results",
     "videoUrl": "",
     "stores": [

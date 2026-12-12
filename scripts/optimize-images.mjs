@@ -26,11 +26,13 @@ for (const name of await readdir(mediaDir)) {
 // Keep the widths in step with VARIANT_WIDTHS in src/lib/media.ts.
 const { heroImage, background } = JSON.parse(await readFile(path.join(root, 'src', 'data', 'design.json'), 'utf8'));
 const heroSrc = /^\/media\/[^/]+\.(png|jpe?g|webp)$/i.test(heroImage ?? '') ? path.join(root, 'public', heroImage) : null;
-if (heroSrc && existsSync(heroSrc)) {
+// The living plate uses the same engraving without the baked copper line.
+const plates = [heroSrc, path.join(root, 'public', 'media', 'polyus-hero-atlas-live.webp')].filter((f) => f && existsSync(f));
+for (const plate of plates) {
   for (const width of [480, 800]) {
-    const out = heroSrc.replace(/\.(png|jpe?g|webp)$/i, `-${width}.webp`);
-    if (!(await newer(heroSrc, out))) continue;
-    await sharp(heroSrc).resize({ width, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out);
+    const out = plate.replace(/\.(png|jpe?g|webp)$/i, `-${width}.webp`);
+    if (!(await newer(plate, out))) continue;
+    await sharp(plate).resize({ width, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out);
     made++;
   }
 }

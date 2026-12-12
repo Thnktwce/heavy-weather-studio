@@ -1,0 +1,50 @@
+---
+// Plate 01: the engraving alive in an endless grid space (src/scripts/atlas.ts).
+// Without WebGL or JavaScript it stays a finished still: land, flat grid and the whole route.
+import Picture from './Picture.astro';
+import { t, type Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+}
+const ui = t(Astro.props.lang);
+// Image space, 1200×800: the flat tops of the drawn islands.
+const stops = [[324, 465], [541, 425], [795, 444], [975, 458]];
+const arcs = stops.slice(1).map(([bx, by], i) => {
+  const [ax, ay] = stops[i];
+  return `M${ax} ${ay}Q${(ax + bx) / 2} ${(ay + by) / 2 - 46 - Math.hypot(bx - ax, by - ay) * 0.62} ${bx} ${by}`;
+});
+---
+
+<figure class="plate">
+  <polyus-atlas
+    data-stops={JSON.stringify(stops)}
+    data-islands="/media/polyus-atlas-islands.webp"
+    data-sea="/media/polyus-atlas-sea.webp"
+    data-pause={ui.platePause}
+    data-play={ui.platePlay}
+  >
+    <div class="plate-stage">
+      <svg class="plate-flat" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {[...Array(13)].map((_, i) => <path d={`M${i * 100} 0V600`} />)}
+        {[...Array(6)].map((_, i) => <path d={`M0 ${50 + i * 100}H1200`} />)}
+      </svg>
+      <canvas aria-hidden="true"></canvas>
+      <div class="plate-scene">
+        <Picture src="/media/polyus-hero-atlas-live.webp" alt="" loading="eager" fetchpriority="high" sizes="(max-width: 680px) 112vw, (max-width: 1300px) 74vw, 920px" />
+        <svg class="plate-route" viewBox="0 0 1200 800" aria-hidden="true">
+          {arcs.map((d) => <path pathLength="1" d={d} />)}
+          {stops.map(([x, y], i) => <circle class={i === 3 ? 'goal' : undefined} cx={x} cy={y} r={i === 3 ? 10 : 6.5} />)}
+          <circle class="plate-dot" r="10" cx={stops[0][0]} cy={stops[0][1]} />
+        </svg>
+      </div>
+      <button class="plate-toggle" type="button" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3v10M11 3v10" /><path class="play" d="M5 2.5v11l8-5.5z" /></svg>
+      </button>
+    </div>
+    <figcaption class="caption">{ui.heroPlate}</figcaption>
+  </polyus-atlas>
+</figure>
+
+<script>
+  import '../scripts/atlas';
+</script>

@@ -35,7 +35,7 @@ const contribution = copy.cardContribution || copy.cardRole;
 <article class:list={['entry', `entry-${variant}`]} aria-labelledby={`entry-${game.slug}`}>
   {
     image ? (
-      <a class="entry-media" href={href} tabindex="-1" style={position ? `--position:${position}` : undefined}>
+      <a class:list={['entry-media', variant === 'lead' && frame && 'has-descent']} href={href} tabindex="-1" style={position ? `--position:${position}` : undefined}>
         <Picture src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} />
       </a>
     ) : (
