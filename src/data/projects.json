@@ -1,9 +1,293 @@
 [
   {
+    "slug": "depth",
+    "name": "DEPTH",
+    "category": "ONE-BUTTON · JAM",
+    "featured": true,
+    "published": true,
+    "image": "/media/Depth_cover_630x500.png",
+    "imageFit": "cover",
+    "imagePosition": "center top",
+    "cardImage": "/media/Depth_shot5_deep.jpg",
+    "cardImagePosition": "center bottom",
+    "resultUrl": "https://itch.io/jam/slapjam-ai-3/rate/5484466#results",
+    "videoUrl": "",
+    "stores": [
+      {
+        "platform": "itch.io",
+        "url": "https://polyshw.itch.io/depth"
+      },
+      {
+        "platform": "Slapjam #3",
+        "url": "https://itch.io/jam/slapjam-ai-3/rate/5484466#results"
+      }
+    ],
+    "screenshots": [
+      {
+        "image": "/media/Depth_shot4_surface.jpg",
+        "ruAlt": "Лодка старика на закате, под водой косяки рыб и крючок на 17 м",
+        "enAlt": "The old man's boat at sunset, schools of fish below and the hook at 17 m"
+      },
+      {
+        "image": "/media/Depth_shot5_deep.jpg",
+        "ruAlt": "Зона THE TWILIGHT на 150 м, внизу проплывает тень Левиафана",
+        "enAlt": "THE TWILIGHT zone at 150 m, the Leviathan's shadow passing below"
+      },
+      {
+        "image": "/media/Depth_shot6_trophy.jpg",
+        "ruAlt": "Бой с трофейной рыбой: подсказка HOLD и реплика рассказчика",
+        "enAlt": "A trophy fish fight: the HOLD prompt and a line from the narrator"
+      },
+      {
+        "image": "/media/Depth_shot7_harbor.jpg",
+        "ruAlt": "Гавань: доска WANTED, рекорды и апгрейды лески, крючка и лампы",
+        "enAlt": "The harbor: a WANTED board, records and line, hook and lamp upgrades"
+      },
+      {
+        "image": "/media/Depth_shot3_leviathan_rise.jpg",
+        "ruAlt": "Левиафан поднимается из глубины",
+        "enAlt": "The Leviathan rising from the deep"
+      },
+      {
+        "image": "/media/Depth_shot2_boss_hold.jpg",
+        "ruAlt": "Финальный бой с Левиафаном в темноте: HOLD и шкала натяжения лески",
+        "enAlt": "The final Leviathan fight in the dark: HOLD and the line tension bar"
+      }
+    ],
+    "ru": {
+      "status": "Джем-версия доступна, разработка продолжается",
+      "genre": "Однокнопочная рыбалка · браузер · HTML5 Canvas",
+      "subtitle": "Одна кнопка. Одна леска. Одно чудовище на глубине 1075 м.",
+      "description": "Старый рыбак сорок лет на воде однажды подцепляет то, чего не должно существовать: оно ломает его лодку и уходит спать на 1075 метров. Каждый день игрок опускает леску старика всё глубже, чтобы однажды вытащить Левиафана.",
+      "facts": [
+        {
+          "label": "Джем",
+          "value": "Slapjam #3 · тема «One Button»"
+        },
+        {
+          "label": "Итог",
+          "value": "25-е место из 387 оценённых игр"
+        },
+        {
+          "label": "Моя роль",
+          "value": "Автор: геймдизайн и разработка"
+        },
+        {
+          "label": "Платформа",
+          "value": "Браузер · телефон в портрете, мышь и клавиатура"
+        }
+      ],
+      "about": "DEPTH сделан для джема Slapjam #3 на itch.io. Тема — «One Button», а использование ИИ было обязательным условием. Игра подана 30.11.2026, примерно за 40 минут до дедлайна, и бесплатно доступна в браузере.",
+      "contribution": "Я автор игры и единственный разработчик: идея, геймдизайн, баланс, постановка задач для ИИ-инструментов и приёмка результата в игре. Код написан вместе с Claude, арт сгенерирован ChatGPT по моим брифам, голос рассказчика и большинство звуков сделаны в ElevenLabs, музыку и эмбиент я синтезировал своим инструментом.",
+      "collaborators": [
+        {
+          "role": "Код",
+          "name": "Claude — в паре со мной"
+        },
+        {
+          "role": "Арт",
+          "name": "ChatGPT — генерация по моим брифам; нарезка, слои и анимация — в коде"
+        },
+        {
+          "role": "Голос и звуки",
+          "name": "ElevenLabs"
+        },
+        {
+          "role": "Музыка",
+          "name": "Собственный синтезатор"
+        }
+      ],
+      "aiNote": "ИИ был обязательным условием джема. Решения о механиках, балансе и подаче — мои; ИИ-инструменты выполняли реализацию, которую я проверял в игре.",
+      "concept": "Держишь кнопку — леска тонет, отпускаешь — поднимается, нажимаешь снова — крючок разворачивается. Рыба клюёт только на подъёме: нужно почувствовать поклёвку, дождаться рывка и подсечь любым изменением кнопки. Пойманную рыбу надо добросить до лодки, иначе улов потерян.",
+      "challenges": [
+        {
+          "title": "Одна кнопка без потери глубины",
+          "text": "Тема джема требовала одной кнопки. Задача — дать ей несколько значений, которые читаются по ситуации: погружение, подъём, разворот крючка, подсечка, бой."
+        },
+        {
+          "title": "Напряжение в каждом заплыве",
+          "text": "Короткий заплыв должен заканчиваться риском, а не рутиной. Отсюда бросок улова в лодку и рыба, которая может уйти в последний момент."
+        },
+        {
+          "title": "Далёкая цель в короткой игре",
+          "text": "Левиафан виден тенью задолго до того, как до него можно добраться. Апгрейды в гавани превращают эту цель в маршрут вниз."
+        }
+      ],
+      "systems": [
+        {
+          "title": "Цикл дня",
+          "text": "День длится 150 секунд, у игрока три крючка. Затем взвешивание улова, рекорды и комбо."
+        },
+        {
+          "title": "Глубина и зоны",
+          "text": "Пять зон от отмели до логова: 0, 150, 400, 750 и 1000 м. Дно — 1100 м, Левиафан спит на 1075 м."
+        },
+        {
+          "title": "Гавань и апгрейды",
+          "text": "Длиннее леска (300 → 1100 м), больше крючок (4 → 8 рыб за заплыв), ярче лампа. Каждый апгрейд открывает новую воду и новых рыб."
+        },
+        {
+          "title": "Рыбы и мусор",
+          "text": "12 видов рыб со своим поведением клёва, трофеи и редкие экземпляры. Ботинок тянет вниз и занимает слот, утка тянет вверх."
+        },
+        {
+          "title": "Немезида",
+          "text": "Сорвавшийся трофей возвращается со шрамами и именем — рыба, которая ушла, помнит игрока."
+        },
+        {
+          "title": "Море дня",
+          "text": "Все, кто играет в одну дату по UTC, ловят в одном и том же море."
+        }
+      ],
+      "designDecisions": [
+        {
+          "title": "Бой — только HOLD и RELEASE",
+          "text": "В схватке с трофеем и Левиафаном два состояния: держать, когда рыба тянет, отпускать, чтобы подматывать. Других вариантов нет — так бой остаётся читаемым на одной кнопке."
+        },
+        {
+          "title": "Засчитывается только то, что упало в лодку",
+          "text": "Улов надо добросить до лодки. Промах стоит рыбы — и именно этот момент игроки запомнили сильнее всего."
+        },
+        {
+          "title": "Подъём Левиафана — одна поза",
+          "text": "Монстр поднимается одной позой через прозрачность, а не сменой кадров: переходы между позами выглядели дёшево, одна поза держит масштаб."
+        },
+        {
+          "title": "Надписи вписаны в картинку",
+          "text": "Подсказки и всплывающие надписи сделаны полупрозрачными и вписаны в сцену, чтобы не перебивать живопись."
+        }
+      ],
+      "implementation": "Игра — один canvas-файл без фреймворков и сборки: Canvas 2D и Web Audio, около 2 950 строк кода, логический экран 720×1280 в портрете, прогресс сохраняется в localStorage. Арт сгенерирован в стиле гуаши, затем нарезан и вырезан скриптами и собран в слои с параллаксом. Звуки и голос рассказчика прошли через собственную обработку и выравнивание громкости.",
+      "testing": "Проверкой стал сам джем: оценки участников и комментарии на itch.io. Игрокам понравилось вытаскивать полный крючок. Улов, упущенный мимо лодки, злил, но учил. Один игрок дошёл до Левиафана на шестой день. Главная проблема: не всем сразу понятно, что траекторией крючка можно управлять, и игра должна учить этому сама. Почти все комментаторы участвовали в джеме, это тёплая аудитория.",
+      "results": "25-е место из 387 оценённых игр в общем зачёте (3,80); всего на джем подали 390. По критериям: соответствие теме — 11-е место (4,60), визуал — 24-е (3,60), Fun — 58-е (3,20). Место рассчитано по 5 оценкам. Это результат конкурса: удержание игроков он не показывает.",
+      "currentState": "Джем-версия остаётся на itch.io без изменений, как зафиксированный результат джема. После итогов игра продолжена как отдельный проект: первая задача — первые минуты игры и обучение, чтобы подтянуть самую слабую оценку (Fun).",
+      "imageAlt": "Старый рыбак в лодке на закате и надпись DEPTH над водой",
+      "cardRole": "Автор · геймдизайн · разработка",
+      "cardPlatform": "Web · itch.io",
+      "cardSummary": "Браузерная рыбалка на одной кнопке: с каждым днём леска уходит глубже, к Левиафану на 1075 метрах.",
+      "cardContribution": "Придумал и собрал игру один: управление одной кнопкой, баланс, путь вглубь. Код, арт и звук сделаны с ИИ-инструментами, этого требовал джем.",
+      "resultText": "25-е место из 387 оценённых игр, Slapjam #3"
+    },
+    "en": {
+      "status": "Jam version is live, development continues",
+      "genre": "One-button fishing · browser · HTML5 Canvas",
+      "subtitle": "One button. One line. One monster sleeping at 1075 m.",
+      "description": "After forty years on the water, an old fisherman hooks something that should not exist: it breaks his boat and goes to sleep at 1075 metres. Every day the player takes the old man's line deeper, until one day they can pull the Leviathan up.",
+      "facts": [
+        {
+          "label": "Jam",
+          "value": "Slapjam #3 · theme “One Button”"
+        },
+        {
+          "label": "Result",
+          "value": "25th of 387 rated games"
+        },
+        {
+          "label": "My role",
+          "value": "Author: game design and development"
+        },
+        {
+          "label": "Platform",
+          "value": "Browser · phone in portrait, mouse and keyboard"
+        }
+      ],
+      "about": "DEPTH was made for the Slapjam #3 jam on itch.io. The theme was “One Button”, and using AI was a jam requirement. The game was submitted on 30 Nov 2026, about 40 minutes before the deadline, and is free to play in the browser.",
+      "contribution": "I am the author and the only developer: idea, game design, balance, briefs for the AI tools and acceptance of the result in the game. The code was written together with Claude, the art was generated by ChatGPT from my briefs, the narrator's voice and most sound effects were made in ElevenLabs, and I synthesized the music and ambience with my own tool.",
+      "collaborators": [
+        {
+          "role": "Code",
+          "name": "Claude — paired with me"
+        },
+        {
+          "role": "Art",
+          "name": "ChatGPT — generated from my briefs; cutting, layering and animation in code"
+        },
+        {
+          "role": "Voice and sound",
+          "name": "ElevenLabs"
+        },
+        {
+          "role": "Music",
+          "name": "My own synthesizer"
+        }
+      ],
+      "aiNote": "AI was a jam requirement. Decisions on mechanics, balance and presentation are mine; the AI tools carried out the implementation, which I checked in the game.",
+      "concept": "Hold the button and the line sinks, let go and it rises, press again and the hook turns. Fish bite only on the way up: feel the nibble, wait for the tug and strike with any change of the button. A catch has to be thrown into the boat, or it is lost.",
+      "challenges": [
+        {
+          "title": "One button without losing depth",
+          "text": "The jam theme demanded a single button. The task was to give it several meanings that read from the situation: sink, rise, turn the hook, strike, fight."
+        },
+        {
+          "title": "Tension in every dive",
+          "text": "A short dive should end in risk, not routine. Hence throwing the catch into the boat, and a fish that can still get away at the last moment."
+        },
+        {
+          "title": "A distant goal in a short game",
+          "text": "The Leviathan shows as a shadow long before it can be reached. Harbor upgrades turn that goal into a route downwards."
+        }
+      ],
+      "systems": [
+        {
+          "title": "Day cycle",
+          "text": "A day lasts 150 seconds with three hooks. Then the catch is weighed, with records and combos."
+        },
+        {
+          "title": "Depth and zones",
+          "text": "Five zones from the shallows to the lair: 0, 150, 400, 750 and 1000 m. The bottom is at 1100 m; the Leviathan sleeps at 1075 m."
+        },
+        {
+          "title": "Harbor and upgrades",
+          "text": "A longer line (300 → 1100 m), a bigger hook (4 → 8 fish per dive), a brighter lamp. Each upgrade opens new water and new fish."
+        },
+        {
+          "title": "Fish and junk",
+          "text": "12 fish species with their own biting behaviour, trophies and rare catches. A boot drags the line down and takes a slot; a duck pulls it up."
+        },
+        {
+          "title": "Nemesis",
+          "text": "A trophy that gets away comes back with scars and a name — the fish that got away remembers the player."
+        },
+        {
+          "title": "Sea of the day",
+          "text": "Everyone playing on the same UTC date fishes in the same sea."
+        }
+      ],
+      "designDecisions": [
+        {
+          "title": "The fight is only HOLD and RELEASE",
+          "text": "Fighting a trophy or the Leviathan has two states: hold when it pulls, release to reel in. Nothing else — so the fight stays readable on one button."
+        },
+        {
+          "title": "Only what lands in the boat counts",
+          "text": "The catch has to be thrown into the boat. A miss costs the fish — and players remembered that moment most."
+        },
+        {
+          "title": "The Leviathan rises in a single pose",
+          "text": "The monster rises in one pose through transparency rather than a change of frames: transitions between poses looked cheap, one pose keeps the scale."
+        },
+        {
+          "title": "Labels belong to the picture",
+          "text": "Prompts and pop-up labels are translucent and set into the scene so they do not fight the painting."
+        }
+      ],
+      "implementation": "The game is a single canvas file with no framework or build step: Canvas 2D and Web Audio, about 2,950 lines of code, a 720×1280 portrait logical screen, progress saved in localStorage. The art was generated in a gouache style, then sliced and cut out with scripts and assembled into parallax layers. Sound effects and the narrator's voice went through my own processing and loudness levelling.",
+      "testing": "The jam itself was the test: ratings from participants and comments on itch.io. Players enjoyed pulling up a full hook. A catch lost past the boat annoyed them but taught them. One player reached the Leviathan on day six. The main problem: not everyone saw at once that the hook’s path can be steered, and the game should teach it by itself. Almost all commenters took part in the jam, so this is a warm audience.",
+      "results": "25th of 387 rated games overall (3.80); 390 were submitted. By criteria: Theme Following 11th (4.60), Visual Appeal 24th (3.60), Fun 58th (3.20). The rank is based on 5 ratings. This is a contest result and says nothing about player retention.",
+      "currentState": "The jam build stays on itch.io unchanged, as the jam's recorded result. After the results the game continues as a separate project: the first task is the opening minutes and the tutorial, to lift the weakest score (Fun).",
+      "imageAlt": "The old fisherman in his boat at sunset and the DEPTH title above the water",
+      "cardRole": "Author · game design · development",
+      "cardPlatform": "Web · itch.io",
+      "cardSummary": "One-button fishing in the browser: each day the line goes deeper, towards the Leviathan at 1075 metres.",
+      "cardContribution": "I designed and built the game alone: one-button controls, balance, the way down. Code, art and sound were made with AI tools, as the jam required.",
+      "resultText": "25th of 387 rated games, Slapjam #3"
+    }
+  },
+  {
     "slug": "how-high",
     "name": "How High",
     "category": "PLATFORMER",
-    "featured": true,
+    "featured": false,
     "published": true,
     "image": "/media/HowHigh_PlayStore_feature_1024x500.png",
     "imageFit": "cover",
@@ -15,14 +299,14 @@
       }
     ],
     "ru": {
-      "status": "Релиз · Google Play",
+      "status": "Вышла в Google Play",
       "genre": "Бесконечный вертикальный платформер · Android · Unity",
       "subtitle": "Выше облаков. Выше собственного рекорда.",
       "description": "Аркадный платформер в рисованном чёрно-белом мире. Поднимайся по облакам, избегай молний и собирай серии точных приземлений, чтобы взлететь на ракете и побить собственный рекорд.",
       "facts": [
         {
           "label": "Разработчик",
-          "value": "Moon Rocks"
+          "value": "MoonRocks"
         },
         {
           "label": "Моя роль",
@@ -40,6 +324,17 @@
       "cases": [],
       "about": "How High — мобильная игра о непрерывном подъёме над городом. Герой прыгает автоматически, а игрок направляет его наклоном телефона или касаниями экрана. По мере набора высоты обычные облака уступают место более сложным сочетаниям: платформы двигаются, рассыпаются и создают опасные зоны с молниями. Короткие забеги строятся вокруг точности движения и восстановления после ошибок. Приземление в центр облака усиливает следующий прыжок, три точных попадания подряд запускают ракету, а пойманное у нижнего края экрана облако может спасти почти проигранную попытку.",
       "contribution": "Я отвечал за геймдизайн, разработку и интеграцию игровых систем, управление, генерацию уровня, баланс сложности, интерфейсное поведение, эффекты, звуковую и тактильную обратную связь, рекламную монетизацию и подготовку Android-сборки к Google Play. Художественный стиль и визуальную подачу создал CheCho (Art & Visual Direction). В разработке я использовал AI-инструменты, сохраняя за собой постановку задач, дизайнерские решения, настройку и проверку результата.",
+      "challenges": [
+        {
+          "title": "Понять с первого прыжка",
+          "text": "Герой прыгает сам, игрок только направляет его. Глубину при таком простом управлении должна дать точность приземления."
+        },
+        {
+          "title": "Сложность, которая даёт передышку",
+          "text": "С высотой растут расстояния и число опасных облаков. Забегу нужны спады напряжения и шанс спасти почти проигранную попытку."
+        }
+      ],
+      "testing": "Перед релизом сборка прошла закрытое тестирование в Google Play. Показатели игроков после релиза в кейсе не приведены.",
       "designDecisions": [
         {
           "title": "Простое управление с возможностью совершенствоваться",
@@ -62,17 +357,18 @@
       "imageAlt": "Обложка How High: герой взлетает над городом среди облаков",
       "cardRole": "Геймдизайн · разработка",
       "cardPlatform": "Android · Unity",
-      "cardSummary": "Вертикальный платформер: точные приземления, ракета и личный рекорд."
+      "cardSummary": "Вертикальный платформер, где три точных приземления на облака запускают ракету.",
+      "cardContribution": "Геймдизайн, разработка и релиз. Арт нарисовал CheCho."
     },
     "en": {
-      "status": "Released · Google Play",
+      "status": "Released on Google Play",
       "genre": "Endless vertical platformer · Android · Unity",
       "subtitle": "Above the clouds. Beyond your last record.",
       "description": "An arcade platformer set in a hand-drawn black-and-white world. Climb from cloud to cloud, dodge lightning, and chain precise landings to launch a rocket and beat your own record.",
       "facts": [
         {
           "label": "Developer",
-          "value": "Moon Rocks"
+          "value": "MoonRocks"
         },
         {
           "label": "My role",
@@ -90,6 +386,17 @@
       "cases": [],
       "about": "How High is a mobile game about climbing endlessly above a city. The character jumps automatically, while players steer by tilting the phone or touching the screen. As altitude increases, ordinary clouds give way to moving and crumbling platforms and hazardous areas with lightning. Short runs focus on precise movement and recovering from mistakes. Landing in the center of a cloud boosts the next jump; three precise landings in a row trigger a rocket. Catching a cloud near the bottom of the screen can save an almost-lost run.",
       "contribution": "I handled game design, development and integration of the game systems, controls, level generation, difficulty balance, UI behavior, effects, audio and haptic feedback, ad monetization, and preparation of the Android build for Google Play. CheCho created the art and visual direction. I used AI tools during development while retaining responsibility for the briefs, design decisions, tuning, and validation of the results.",
+      "challenges": [
+        {
+          "title": "Clear from the first jump",
+          "text": "The character jumps automatically and the player only steers. With controls this simple, depth has to come from landing precision."
+        },
+        {
+          "title": "Difficulty that leaves room to breathe",
+          "text": "Distances and hazardous clouds grow with altitude. A run needs dips in tension and a chance to save an almost-lost attempt."
+        }
+      ],
+      "testing": "Before release the build went through closed testing on Google Play. Player metrics after release are not included in this case.",
       "designDecisions": [
         {
           "title": "Simple controls with room to improve",
@@ -112,7 +419,8 @@
       "imageAlt": "How High cover: the character rises above the city among clouds",
       "cardRole": "Game design · development",
       "cardPlatform": "Android · Unity",
-      "cardSummary": "A vertical platformer about precise landings, rocket boosts, and beating your record."
+      "cardSummary": "A vertical platformer where three precise landings on clouds launch a rocket.",
+      "cardContribution": "Game design, development and release. Art by CheCho."
     },
     "icon": "/media/HowHigh_PlayStore_icon_512.png",
     "screenshots": [
@@ -147,211 +455,6 @@
         "enAlt": "The previous run height marker among the clouds"
       }
     ]
-  },
-  {
-    "slug": "depth",
-    "name": "DEPTH",
-    "category": "ONE-BUTTON · JAM",
-    "featured": false,
-    "published": true,
-    "image": "/media/Depth_cover_630x500.png",
-    "imageFit": "cover",
-    "imagePosition": "center top",
-    "videoUrl": "",
-    "stores": [
-      { "platform": "itch.io", "url": "https://polyshw.itch.io/depth" },
-      { "platform": "Slapjam AI #3", "url": "https://itch.io/jam/slapjam-ai-3/rate/5484466" }
-    ],
-    "screenshots": [
-      { "image": "/media/Depth_shot4_surface.jpg", "ruAlt": "Лодка старика на закате, под водой косяки рыб и крючок на 17 м", "enAlt": "The old man's boat at sunset, schools of fish below and the hook at 17 m" },
-      { "image": "/media/Depth_shot5_deep.jpg", "ruAlt": "Зона THE TWILIGHT на 150 м, внизу проплывает тень Левиафана", "enAlt": "THE TWILIGHT zone at 150 m, the Leviathan's shadow passing below" },
-      { "image": "/media/Depth_shot6_trophy.jpg", "ruAlt": "Бой с трофейной рыбой: подсказка HOLD и реплика рассказчика", "enAlt": "A trophy fish fight: the HOLD prompt and a line from the narrator" },
-      { "image": "/media/Depth_shot7_harbor.jpg", "ruAlt": "Гавань: доска WANTED, рекорды и апгрейды лески, крючка и лампы", "enAlt": "The harbor: a WANTED board, records and line, hook and lamp upgrades" },
-      { "image": "/media/Depth_shot3_leviathan_rise.jpg", "ruAlt": "Левиафан поднимается из глубины", "enAlt": "The Leviathan rising from the deep" },
-      { "image": "/media/Depth_shot2_boss_hold.jpg", "ruAlt": "Финальный бой с Левиафаном в темноте: HOLD и шкала натяжения лески", "enAlt": "The final Leviathan fight in the dark: HOLD and the line tension bar" }
-    ],
-    "ru": {
-      "status": "Slapjam #3 · 25 место из 390",
-      "genre": "Однокнопочная рыбалка · браузер · HTML5 Canvas",
-      "subtitle": "Одна кнопка. Одна леска. Одно чудовище на глубине 1075 м.",
-      "description": "Старый рыбак сорок лет на воде однажды подцепляет то, чего не должно существовать: оно ломает его лодку и уходит спать на 1075 метров. Каждый день игрок опускает леску старика всё глубже, чтобы однажды вытащить Левиафана.",
-      "facts": [
-        { "label": "Джем", "value": "Slapjam AI #3 · тема «One Button»" },
-        { "label": "Итог", "value": "25 место из 390 (Overall)" },
-        { "label": "Моя роль", "value": "Автор: геймдизайн и разработка" },
-        { "label": "Платформа", "value": "Браузер · телефон в портрете, мышь и клавиатура" }
-      ],
-      "about": "DEPTH сделан для джема Slapjam AI #3 на itch.io. Тема — «One Button», а использование ИИ было обязательным условием. Игра подана 30.11.2026, примерно за 40 минут до дедлайна, и бесплатно доступна в браузере.",
-      "contribution": "Я автор игры и единственный разработчик: идея, геймдизайн, баланс, постановка задач для ИИ-инструментов и приёмка результата в игре. Код написан вместе с Claude, арт сгенерирован ChatGPT по моим брифам, голос рассказчика и большинство звуков сделаны в ElevenLabs, музыку и эмбиент я синтезировал своим инструментом.",
-      "collaborators": [
-        { "role": "Код", "name": "Claude — в паре со мной" },
-        { "role": "Арт", "name": "ChatGPT — генерация по моим брифам; нарезка, слои и анимация — в коде" },
-        { "role": "Голос и звуки", "name": "ElevenLabs" },
-        { "role": "Музыка", "name": "Собственный синтезатор" }
-      ],
-      "aiNote": "ИИ был обязательным условием джема. Решения о механиках, балансе и подаче — мои; ИИ-инструменты выполняли реализацию, которую я проверял в игре.",
-      "concept": "Держишь кнопку — леска тонет, отпускаешь — поднимается, нажимаешь снова — крючок разворачивается. Рыба клюёт только на подъёме: нужно почувствовать поклёвку, дождаться рывка и подсечь любым изменением кнопки. Пойманную рыбу надо добросить до лодки, иначе улов потерян.",
-      "challenges": [
-        { "title": "Одна кнопка без потери глубины", "text": "Тема джема требовала одной кнопки. Задача — дать ей несколько значений, которые читаются по ситуации: погружение, подъём, разворот крючка, подсечка, бой." },
-        { "title": "Напряжение в каждом заплыве", "text": "Короткий заплыв должен заканчиваться риском, а не рутиной. Отсюда бросок улова в лодку и рыба, которая может уйти в последний момент." },
-        { "title": "Далёкая цель в короткой игре", "text": "Левиафан виден тенью задолго до того, как до него можно добраться. Апгрейды в гавани превращают эту цель в маршрут вниз." }
-      ],
-      "systems": [
-        { "title": "Цикл дня", "text": "День длится 150 секунд, у игрока три крючка. Затем взвешивание улова, рекорды и комбо." },
-        { "title": "Глубина и зоны", "text": "Пять зон от отмели до логова: 0, 150, 400, 750 и 1000 м. Дно — 1100 м, Левиафан спит на 1075 м." },
-        { "title": "Гавань и апгрейды", "text": "Длиннее леска (300 → 1100 м), больше крючок (4 → 8 рыб за заплыв), ярче лампа. Каждый апгрейд открывает новую воду и новых рыб." },
-        { "title": "Рыбы и мусор", "text": "12 видов рыб со своим поведением клёва, трофеи и редкие экземпляры. Ботинок тянет вниз и занимает слот, утка тянет вверх." },
-        { "title": "Немезида", "text": "Сорвавшийся трофей возвращается со шрамами и именем — рыба, которая ушла, помнит игрока." },
-        { "title": "Море дня", "text": "Все, кто играет в одну дату по UTC, ловят в одном и том же море." }
-      ],
-      "designDecisions": [
-        { "title": "Бой — только HOLD и RELEASE", "text": "В схватке с трофеем и Левиафаном два состояния: держать, когда рыба тянет, отпускать, чтобы подматывать. Других вариантов нет — так бой остаётся читаемым на одной кнопке." },
-        { "title": "Засчитывается только то, что упало в лодку", "text": "Улов надо добросить до лодки. Промах стоит рыбы — и именно этот момент игроки запомнили сильнее всего." },
-        { "title": "Подъём Левиафана — одна поза", "text": "Монстр поднимается одной позой через прозрачность, а не сменой кадров: переходы между позами выглядели дёшево, одна поза держит масштаб." },
-        { "title": "Надписи вписаны в картинку", "text": "Подсказки и всплывающие надписи сделаны полупрозрачными и вписаны в сцену, чтобы не перебивать живопись." }
-      ],
-      "implementation": "Игра — один canvas-файл без фреймворков и сборки: Canvas 2D и Web Audio, около 2 950 строк кода, логический экран 720×1280 в портрете, прогресс сохраняется в localStorage. Арт сгенерирован в стиле гуаши, затем нарезан и вырезан скриптами и собран в слои с параллаксом. Звуки и голос рассказчика прошли через собственную обработку и выравнивание громкости.",
-      "testing": "Проверкой стал сам джем: оценки участников и комментарии на itch.io. Игрокам понравилось вытаскивать полный крючок, а улов, упущенный мимо лодки, злил, но учил; один игрок дошёл до Левиафана на шестой день. Главная проблема: не все поняли, что повторное нажатие разворачивает крючок, — игра должна учить этому сама. Почти все комментаторы — участники джема, то есть тёплая аудитория.",
-      "results": "25 место из 390 в общем зачёте (Overall, 3,80). По критериям: соответствие теме — 11 место (4,60), визуал — 24 место (3,60), Fun — 58 место (3,20). Оценка рассчитана по 5 голосам и скорректирована по медиане голосов в джеме. Сильнее всего сработали тема и визуал, слабее — удовольствие от игры.",
-      "currentState": "Джем-версия остаётся на itch.io без изменений, как зафиксированный результат джема. После итогов игра продолжена как отдельный проект: первая задача — первые минуты игры и обучение, чтобы подтянуть самую слабую оценку (Fun).",
-      "imageAlt": "Старый рыбак в лодке на закате и надпись DEPTH над водой",
-      "cardRole": "Автор · геймдизайн · разработка",
-      "cardPlatform": "Web · itch.io",
-      "cardSummary": "Однокнопочная рыбалка: 25 место из 390 на джеме и продолжение разработки."
-    },
-    "en": {
-      "status": "Slapjam #3 · 25th of 390",
-      "genre": "One-button fishing · browser · HTML5 Canvas",
-      "subtitle": "One button. One line. One monster sleeping at 1075 m.",
-      "description": "After forty years on the water, an old fisherman hooks something that should not exist: it breaks his boat and goes to sleep at 1075 metres. Every day the player takes the old man's line deeper, until one day they can pull the Leviathan up.",
-      "facts": [
-        { "label": "Jam", "value": "Slapjam AI #3 · theme “One Button”" },
-        { "label": "Result", "value": "25th of 390 (Overall)" },
-        { "label": "My role", "value": "Author: game design and development" },
-        { "label": "Platform", "value": "Browser · phone in portrait, mouse and keyboard" }
-      ],
-      "about": "DEPTH was made for the Slapjam AI #3 jam on itch.io. The theme was “One Button”, and using AI was a jam requirement. The game was submitted on 30 Nov 2026, about 40 minutes before the deadline, and is free to play in the browser.",
-      "contribution": "I am the author and the only developer: idea, game design, balance, briefs for the AI tools and acceptance of the result in the game. The code was written together with Claude, the art was generated by ChatGPT from my briefs, the narrator's voice and most sound effects were made in ElevenLabs, and I synthesized the music and ambience with my own tool.",
-      "collaborators": [
-        { "role": "Code", "name": "Claude — paired with me" },
-        { "role": "Art", "name": "ChatGPT — generated from my briefs; cutting, layering and animation in code" },
-        { "role": "Voice and sound", "name": "ElevenLabs" },
-        { "role": "Music", "name": "My own synthesizer" }
-      ],
-      "aiNote": "AI was a jam requirement. Decisions on mechanics, balance and presentation are mine; the AI tools carried out the implementation, which I checked in the game.",
-      "concept": "Hold the button and the line sinks, let go and it rises, press again and the hook turns. Fish bite only on the way up: feel the nibble, wait for the tug and strike with any change of the button. A catch has to be thrown into the boat, or it is lost.",
-      "challenges": [
-        { "title": "One button without losing depth", "text": "The jam theme demanded a single button. The task was to give it several meanings that read from the situation: sink, rise, turn the hook, strike, fight." },
-        { "title": "Tension in every dive", "text": "A short dive should end in risk, not routine. Hence throwing the catch into the boat, and a fish that can still get away at the last moment." },
-        { "title": "A distant goal in a short game", "text": "The Leviathan shows as a shadow long before it can be reached. Harbor upgrades turn that goal into a route downwards." }
-      ],
-      "systems": [
-        { "title": "Day cycle", "text": "A day lasts 150 seconds with three hooks. Then the catch is weighed, with records and combos." },
-        { "title": "Depth and zones", "text": "Five zones from the shallows to the lair: 0, 150, 400, 750 and 1000 m. The bottom is at 1100 m; the Leviathan sleeps at 1075 m." },
-        { "title": "Harbor and upgrades", "text": "A longer line (300 → 1100 m), a bigger hook (4 → 8 fish per dive), a brighter lamp. Each upgrade opens new water and new fish." },
-        { "title": "Fish and junk", "text": "12 fish species with their own biting behaviour, trophies and rare catches. A boot drags the line down and takes a slot; a duck pulls it up." },
-        { "title": "Nemesis", "text": "A trophy that gets away comes back with scars and a name — the fish that got away remembers the player." },
-        { "title": "Sea of the day", "text": "Everyone playing on the same UTC date fishes in the same sea." }
-      ],
-      "designDecisions": [
-        { "title": "The fight is only HOLD and RELEASE", "text": "Fighting a trophy or the Leviathan has two states: hold when it pulls, release to reel in. Nothing else — so the fight stays readable on one button." },
-        { "title": "Only what lands in the boat counts", "text": "The catch has to be thrown into the boat. A miss costs the fish — and players remembered that moment most." },
-        { "title": "The Leviathan rises in a single pose", "text": "The monster rises in one pose through transparency rather than a change of frames: transitions between poses looked cheap, one pose keeps the scale." },
-        { "title": "Labels belong to the picture", "text": "Prompts and pop-up labels are translucent and set into the scene so they do not fight the painting." }
-      ],
-      "implementation": "The game is a single canvas file with no framework or build step: Canvas 2D and Web Audio, about 2,950 lines of code, a 720×1280 portrait logical screen, progress saved in localStorage. The art was generated in a gouache style, then sliced and cut out with scripts and assembled into parallax layers. Sound effects and the narrator's voice went through my own processing and loudness levelling.",
-      "testing": "The jam itself was the test: ratings from participants and comments on itch.io. Players enjoyed pulling up a full hook, and a catch lost past the boat annoyed them but taught them; one player reached the Leviathan on day six. The main problem: not everyone understood that pressing again turns the hook — the game should teach it by itself. Almost all commenters were jam participants, a warm audience.",
-      "results": "25th of 390 overall (Overall, 3.80). By criteria: Theme Following 11th (4.60), Visual Appeal 24th (3.60), Fun 58th (3.20). The score is based on 5 votes and adjusted by the jam's median vote count. Theme and visuals worked best; fun was the weakest.",
-      "currentState": "The jam build stays on itch.io unchanged, as the jam's recorded result. After the results the game continues as a separate project: the first task is the opening minutes and the tutorial, to lift the weakest score (Fun).",
-      "imageAlt": "The old fisherman in his boat at sunset and the DEPTH title above the water",
-      "cardRole": "Author · game design · development",
-      "cardPlatform": "Web · itch.io",
-      "cardSummary": "One-button fishing: 25th of 390 at a jam, now in further development."
-    }
-  },
-  {
-    "slug": "puzzle",
-    "name": "4×4",
-    "category": "PUZZLE",
-    "featured": false,
-    "published": false,
-    "image": "",
-    "videoUrl": "",
-    "stores": [],
-    "ru": {
-      "status": "В разработке",
-      "genre": "Пространственная головоломка",
-      "subtitle": "Маленькое поле. Длинная цепочка последствий.",
-      "description": "Перемещать цветные фишки между комнатами просто. Сложнее провести нужную фишку через узкие проходы, не разрушив уже собранное решение.",
-      "facts": [
-        {
-          "label": "Моя работа",
-          "value": "Механики, прототипирование, уровни, UX"
-        },
-        {
-          "label": "Инструмент",
-          "value": "Unity"
-        },
-        {
-          "label": "Сейчас",
-          "value": "Прототип и проверка визуала"
-        }
-      ],
-      "cases": [
-        {
-          "label": "A / Задача",
-          "text": "Сделать понятную с первого взгляда систему, в которой трудность возникает из положения фишек и ограничений пространства."
-        },
-        {
-          "label": "B / Решение",
-          "text": "Отказался от процедурной сложности в пользу уровней, где каждый ход меняет возможности нескольких комнат. Десять исторических раскладок служат внутренним ориентиром для анализа."
-        },
-        {
-          "label": "C / Проверка",
-          "text": "Следующий этап — наблюдать новых игроков: понимают ли цель, где застревают и какие подсказки нужны. Публичная версия и собственная кампания ещё готовятся."
-        }
-      ],
-      "cardRole": "Механики · прототипирование · уровни",
-      "cardPlatform": "Unity",
-      "cardSummary": "Пространственная головоломка, где каждый ход меняет путь через комнаты."
-    },
-    "en": {
-      "status": "In development",
-      "genre": "Spatial puzzle",
-      "subtitle": "A small board. A long chain of consequences.",
-      "description": "Moving colored pieces between rooms is simple. Getting the right piece through narrow passages without undoing the rest of your solution is harder.",
-      "facts": [
-        {
-          "label": "My work",
-          "value": "Mechanics, prototyping, levels, UX"
-        },
-        {
-          "label": "Tool",
-          "value": "Unity"
-        },
-        {
-          "label": "Now",
-          "value": "Prototype and visual exploration"
-        }
-      ],
-      "cases": [
-        {
-          "label": "A / Challenge",
-          "text": "Build a system that reads at a glance, while the difficulty comes from piece positions and spatial constraints."
-        },
-        {
-          "label": "B / Decision",
-          "text": "I chose designed levels over procedural complexity. Each move changes the possibilities in several rooms. Ten earlier layouts remain an internal reference for analysis."
-        },
-        {
-          "label": "C / Next test",
-          "text": "Next I need to watch new players: do they understand the goal, where do they get stuck, and what hints do they need? The public version and a new set of original levels are still in progress."
-        }
-      ],
-      "cardRole": "Mechanics · prototyping · levels",
-      "cardPlatform": "Unity",
-      "cardSummary": "A spatial puzzle where every move reshapes your route through the rooms."
-    }
   },
   {
     "slug": "blood-rave",
@@ -390,6 +493,7 @@
       "cases": [],
       "cardRole": "Геймдизайн · игровые системы",
       "cardSummary": "Системный экшен о выборе: рискнуть в толпе или вовремя выйти.",
+      "cardContribution": "Геймдизайн и игровые системы. Арт нарисовал CheCho.",
       "imageAlt": "Обложка Blood Rave: четыре персонажа на фоне красной луны и толпы рейва"
     },
     "en": {
@@ -418,7 +522,94 @@
       "cases": [],
       "cardRole": "Game design · game systems",
       "cardSummary": "A systems-driven action game about staying in the crowd or getting out in time.",
+      "cardContribution": "Game design and game systems. Art by CheCho.",
       "imageAlt": "Blood Rave cover: four characters against a red moon and a rave crowd"
+    }
+  },
+  {
+    "slug": "puzzle",
+    "name": "4×4",
+    "category": "PUZZLE",
+    "featured": false,
+    "published": false,
+    "image": "",
+    "videoUrl": "",
+    "stores": [],
+    "ru": {
+      "status": "Прототип, работа на паузе",
+      "genre": "Пространственная головоломка",
+      "subtitle": "Маленькое поле. Длинная цепочка последствий.",
+      "description": "Перемещать цветные фишки между комнатами просто. Сложнее провести нужную фишку через узкие проходы, не разрушив уже собранное решение.",
+      "facts": [
+        {
+          "label": "Моя работа",
+          "value": "Механики, прототипирование, уровни, UX"
+        },
+        {
+          "label": "Инструмент",
+          "value": "Unity"
+        },
+        {
+          "label": "Сейчас",
+          "value": "Прототип, работа на паузе"
+        }
+      ],
+      "cases": [
+        {
+          "label": "A / Задача",
+          "text": "Сделать понятную с первого взгляда систему, в которой трудность возникает из положения фишек и ограничений пространства."
+        },
+        {
+          "label": "B / Решение",
+          "text": "Отказался от процедурной сложности в пользу уровней, где каждый ход меняет возможности нескольких комнат. Десять исторических раскладок служат внутренним ориентиром для анализа."
+        },
+        {
+          "label": "C / Проверка",
+          "text": "Наблюдений за новыми игроками пока нет. Когда работа продолжится, первым делом нужно увидеть, понимают ли они цель, где застревают и какие подсказки нужны."
+        }
+      ],
+      "cardRole": "Механики · прототипирование · уровни",
+      "cardPlatform": "Unity",
+      "cardSummary": "Пространственная головоломка, где каждый ход меняет путь через комнаты.",
+      "cardContribution": "Механики, уровни, прототип в Unity и UX."
+    },
+    "en": {
+      "status": "Prototype, on hold",
+      "genre": "Spatial puzzle",
+      "subtitle": "A small board. A long chain of consequences.",
+      "description": "Moving colored pieces between rooms is simple. Getting the right piece through narrow passages without undoing the rest of your solution is harder.",
+      "facts": [
+        {
+          "label": "My work",
+          "value": "Mechanics, prototyping, levels, UX"
+        },
+        {
+          "label": "Tool",
+          "value": "Unity"
+        },
+        {
+          "label": "Now",
+          "value": "Prototype, on hold"
+        }
+      ],
+      "cases": [
+        {
+          "label": "A / Challenge",
+          "text": "Build a system that reads at a glance, while the difficulty comes from piece positions and spatial constraints."
+        },
+        {
+          "label": "B / Decision",
+          "text": "I chose designed levels over procedural complexity. Each move changes the possibilities in several rooms. Ten earlier layouts remain an internal reference for analysis."
+        },
+        {
+          "label": "C / Next test",
+          "text": "There are no observations of new players yet. When work resumes, the first thing to learn is whether they understand the goal, where they get stuck and which hints they need."
+        }
+      ],
+      "cardRole": "Mechanics · prototyping · levels",
+      "cardPlatform": "Unity",
+      "cardSummary": "A spatial puzzle where every move reshapes your route through the rooms.",
+      "cardContribution": "Mechanics, levels, the Unity prototype and UX."
     }
   }
 ]

@@ -1,0 +1,23 @@
+---
+// The short contact on the home page: one clear way to write, plus the code.
+import Arrow from './Arrow.astro';
+import { design, pages } from '../lib/data';
+import { safeLink } from '../lib/media';
+import { localePath, type Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+  source: string;
+}
+const { lang, source } = Astro.props;
+const email = typeof pages.site.email === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pages.site.email) ? pages.site.email : null;
+const github = safeLink(design.githubUrl) ?? 'https://github.com/Thnktwce';
+const threads = safeLink(design.threadsUrl) ?? 'https://www.threads.net/@polyushw_';
+const ru = lang === 'ru';
+---
+
+<div class="actions">
+  <a class="button" href={threads} target="_blank" rel="noopener noreferrer" data-track="career_contact_click" data-track-param-channel="threads" data-track-param-page={source}>{ru ? 'Написать в Threads' : 'Message me on Threads'} <Arrow /></a>
+  {email && <a class="arrow-link" href={`mailto:${email}`} data-track="career_contact_click" data-track-param-channel="email" data-track-param-page={source}>Email <Arrow /></a>}
+  <a class="arrow-link" href={github} target="_blank" rel="noopener noreferrer" data-track="career_contact_click" data-track-param-channel="github" data-track-param-page={source}>GitHub <Arrow /></a>
+  <a class="arrow-link" href={localePath(lang, '/contact/')}>{ru ? 'Все способы связи' : 'All contact options'} <Arrow to="right" /></a>
+</div>

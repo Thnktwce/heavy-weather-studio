@@ -17,17 +17,20 @@ export const isLang = (value: unknown): value is Lang => value === 'ru' || value
 const ui = {
   ru: {
     navHome: 'Главная',
-    navGames: 'Game Design',
-    navEngineering: 'Engineering',
-    navCreative: 'Creative',
     navJournal: 'Journal',
-    navAbout: 'About / CV',
-    navContact: 'Контакт',
     mainNav: 'Основная навигация',
     langSwitch: 'Язык / Language',
     homeLabel: 'POLYUS — на главную',
-    openCase: 'Открыть кейс ↗',
-    allGames: 'Все игры',
+    openCase: 'Читать кейс',
+    status: 'Статус',
+    result: 'Результат',
+    resultSource: 'Страница результатов на itch.io',
+    nextCase: 'Следующий кейс',
+    task: 'Задача',
+    solution: 'Решение',
+    checked: 'Что проверили',
+    outcome: 'Результат и статус',
+    allGames: 'Все проекты',
     caseLabel: 'Кейс',
     about: 'О проекте',
     myRole: 'Мой вклад',
@@ -41,15 +44,13 @@ const ui = {
     testing: 'Тестирование',
     results: 'Результаты и выводы',
     currentState: 'Текущее состояние',
-    stills: 'Кадры из игры / пролистайте →',
+    stills: 'Кадры из игры',
     openStill: 'Открыть оригинал',
     frame: 'кадр',
     stores: 'Играть / страницы игры',
     watchGameplay: 'Смотреть геймплей',
     watchVideo: 'Смотреть ролик',
-    videoPending: 'Геймплейное видео готовится',
     readMore: 'Подробнее ↗',
-    backToTop: 'Наверх ↑',
     breadcrumbs: 'Навигационная цепочка',
     draftNote: 'Черновик: текст ждёт согласования владельца.',
     careerCta: 'Работа и сотрудничество',
@@ -67,17 +68,20 @@ const ui = {
   },
   en: {
     navHome: 'Home',
-    navGames: 'Game Design',
-    navEngineering: 'Engineering',
-    navCreative: 'Creative',
     navJournal: 'Journal',
-    navAbout: 'About / CV',
-    navContact: 'Contact',
     mainNav: 'Main navigation',
     langSwitch: 'Language / Язык',
     homeLabel: 'POLYUS — home',
-    openCase: 'View case study ↗',
-    allGames: 'All games',
+    openCase: 'Read the case',
+    status: 'Status',
+    result: 'Result',
+    resultSource: 'Results page on itch.io',
+    nextCase: 'Next case',
+    task: 'Challenge',
+    solution: 'Solution',
+    checked: 'What was tested',
+    outcome: 'Result and status',
+    allGames: 'All projects',
     caseLabel: 'Case study',
     about: 'About the game',
     myRole: 'My contribution',
@@ -91,15 +95,13 @@ const ui = {
     testing: 'Testing',
     results: 'Results and lessons',
     currentState: 'Current state',
-    stills: 'In-game stills / scroll →',
+    stills: 'In-game stills',
     openStill: 'Open full image',
     frame: 'frame',
     stores: 'Play / game pages',
     watchGameplay: 'Watch gameplay',
     watchVideo: 'Watch video',
-    videoPending: 'Gameplay video in preparation',
     readMore: 'Read more ↗',
-    backToTop: 'Back to top ↑',
     breadcrumbs: 'Breadcrumbs',
     draftNote: 'Draft: this copy awaits the owner’s approval.',
     careerCta: 'Work and collaboration',
@@ -121,6 +123,13 @@ type ContentCopy = (typeof content)['ru'];
 export type Copy = ContentCopy & (typeof ui)['ru'];
 
 export const t = (lang: Lang): Copy => ({ ...content[lang], ...ui[lang] }) as Copy;
+
+/** Call to action for a store or a game page. */
+export const storeCta = (platform: string, lang: Lang) => {
+  if (/itch/i.test(platform)) return lang === 'ru' ? 'Играть на itch.io' : 'Play on itch.io';
+  if (/google play/i.test(platform)) return lang === 'ru' ? 'Установить из Google Play' : 'Get it on Google Play';
+  return platform;
+};
 
 export const RUBRICS = ['game-design', 'engineering', 'creative-development', 'developers-notes'] as const;
 export type Rubric = (typeof RUBRICS)[number];

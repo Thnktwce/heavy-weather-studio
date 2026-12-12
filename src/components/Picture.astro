@@ -8,13 +8,16 @@ interface Props {
   fetchpriority?: 'high' | 'low' | 'auto';
   width?: number;
   height?: number;
+  /** Used only when the image has generated width variants. */
+  sizes?: string;
 }
-const { src, alt, class: className, loading = 'lazy', fetchpriority, width, height } = Astro.props;
+const { src, alt, class: className, loading = 'lazy', fetchpriority, width, height, sizes } = Astro.props;
 const info = await imageInfo(src);
+const srcset = info.variants.length > 0 ? [...info.variants.map((v) => `${v.url} ${v.width}w`), `${info.webp ?? src} ${Math.min(info.width ?? 1600, 1600)}w`].join(', ') : info.webp;
 ---
 
 <picture>
-  {info.webp && <source srcset={info.webp} type="image/webp" />}
+  {srcset && <source srcset={srcset} sizes={info.variants.length > 0 ? (sizes ?? '100vw') : undefined} type="image/webp" />}
   <img
     src={src}
     alt={alt}

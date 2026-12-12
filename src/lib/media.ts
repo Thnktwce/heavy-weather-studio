@@ -50,7 +50,10 @@ export const videoSource = (value: unknown): VideoSource | null => {
   return null;
 };
 
-export type ImageInfo = { src: string; webp: string | null; width?: number; height?: number };
+/** Widths generated for the hero plate by scripts/optimize-images.mjs: <name>-<width>.webp. */
+export const VARIANT_WIDTHS = [480, 800];
+
+export type ImageInfo = { src: string; webp: string | null; variants: { url: string; width: number }[]; width?: number; height?: number };
 const cache = new Map<string, Promise<ImageInfo>>();
 
 /** Intrinsic size (prevents layout shift) and the generated WebP sibling, if any. */
@@ -60,14 +63,16 @@ export const imageInfo = (src: string): Promise<ImageInfo> => {
       src,
       (async () => {
         const file = path.join(publicDir, decodeURIComponent(src));
-        if (!existsSync(file)) return { src, webp: null };
+        if (!existsSync(file)) return { src, webp: null, variants: [] };
         const webpPath = /\.(png|jpe?g)$/i.test(src) ? src.replace(/\.(png|jpe?g)$/i, '.webp') : null;
         const webp = webpPath && existsSync(path.join(publicDir, webpPath)) ? webpPath : null;
+        const base = src.replace(/\.(png|jpe?g|webp)$/i, '');
+        const variants = VARIANT_WIDTHS.map((w) => ({ url: `${base}-${w}.webp`, width: w })).filter((v) => existsSync(path.join(publicDir, v.url)));
         try {
           const meta = await sharp(file).metadata();
-          return { src, webp, width: meta.width, height: meta.height };
+          return { src, webp, variants, width: meta.width, height: meta.height };
         } catch {
-          return { src, webp };
+          return { src, webp, variants };
         }
       })(),
     );

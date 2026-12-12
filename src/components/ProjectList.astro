@@ -1,0 +1,29 @@
+---
+// Editorial order: the lead project, the second one mirrored, everything else in a shared row.
+import ProjectCard from './ProjectCard.astro';
+import { t, type Lang } from '../lib/i18n';
+import { getGames } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+  /** Level of the project names; the "more work" heading takes the same level. */
+  heading?: 'h2' | 'h3';
+  eager?: boolean;
+}
+const { lang, heading: H = 'h3', eager = false } = Astro.props;
+const [lead, second, ...more] = getGames(lang);
+const Small = H === 'h2' ? 'h3' : 'h4';
+---
+
+<div class="entries">
+  {lead && <ProjectCard game={lead} lang={lang} variant="lead" heading={H} eager={eager} />}
+  {second && <ProjectCard game={second} lang={lang} variant="wide" heading={H} />}
+  {
+    more.length > 0 && (
+      <div class="entries-more">
+        <H>{t(lang).projectsMore}</H>
+        {more.map((g) => <ProjectCard game={g} lang={lang} variant="small" heading={Small} />)}
+      </div>
+    )
+  }
+</div>

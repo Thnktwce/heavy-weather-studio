@@ -1,6 +1,7 @@
 ---
 // GitHub Pages serves this file for every unknown address, in both languages.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
 import { t } from '../lib/i18n';
 const ru = t('ru');
 const en = t('en');
@@ -8,14 +9,13 @@ const en = t('en');
 
 <BaseLayout lang="ru" path="/404.html" title={`${ru.notFoundTitle} · POLYUS`} description={ru.notFoundText} hasAlternate={false} noindex>
   <section class="not-found shell">
-    <p class="eyebrow">404 / SIGNAL LOST</p>
+    <p class="eyebrow">404</p>
     <h1>{ru.notFoundTitle}</h1>
     <p>{ru.notFoundText}</p>
-    <a class="arrow-link" href="/"><span>{ru.toHome}</span> <span aria-hidden="true">↗</span></a>
-    <div lang="en" style="margin-top:70px">
-      <p class="eyebrow">EN</p>
+    <a class="arrow-link" href="/">{ru.toHome} <Arrow to="right" /></a>
+    <div lang="en">
       <p>{en.notFoundTitle}. {en.notFoundText}</p>
-      <a class="arrow-link" href="/en/"><span>{en.toHome}</span> <span aria-hidden="true">↗</span></a>
+      <a class="arrow-link" href="/en/">{en.toHome} <Arrow to="right" /></a>
     </div>
   </section>
 </BaseLayout>

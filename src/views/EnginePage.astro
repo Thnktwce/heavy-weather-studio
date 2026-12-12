@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
-import EngineDeck from '../components/EngineDeck.astro';
+import EngineScheme from '../components/EngineScheme.astro';
 import EngineMap from '../components/EngineMap.astro';
 import { localePath, formatDate, type Lang } from '../lib/i18n';
 import { engine, engineModules, pageCopy } from '../lib/data';
@@ -17,8 +17,8 @@ const flows = engineModules.flows[lang];
 const decisions = engineModules.decisions[lang];
 const limits = engineModules.limits[lang];
 const L = lang === 'ru'
-  ? { version: 'Версия', released: 'Релиз', unity: 'Unity', snapshot: 'Срез', modules: 'Модули и зависимости', modulesIntro: 'Зависимости направлены внутрь: адаптеры зависят от приложения и домена, композиция собирает реализации. Редакторские инструменты отделены от рантайма.', flows: 'Потоки данных', flowsLabel: 'RUNTIME / ДАННЫЕ', flowsIntro: 'Три пути, на которых держатся сохранения, монетизация и телеметрия.', decisions: 'Решения и их причины', decisionsLabel: 'ADR / ПОЧЕМУ ТАК', limits: 'Известные ограничения', limitsLabel: 'ГРАНИЦЫ', limitsIntro: 'То, что ещё не доказано или сознательно не сделано.', title: 'Enterprise Engine — инженерный кейс · POLYUS' }
-  : { version: 'Version', released: 'Released', unity: 'Unity', snapshot: 'Snapshot', modules: 'Modules and dependencies', modulesIntro: 'Dependencies point inward: adapters depend on application and domain, composition wires the implementations. Editor tools stay apart from the runtime.', flows: 'Data flows', flowsLabel: 'RUNTIME / DATA', flowsIntro: 'Three paths that saves, monetization and telemetry rely on.', decisions: 'Decisions and their reasons', decisionsLabel: 'ADR / WHY', limits: 'Known limitations', limitsLabel: 'LIMITS', limitsIntro: 'What is not proven yet or deliberately not done.', title: 'Enterprise Engine — engineering case · POLYUS' };
+  ? { version: 'Версия', released: 'Релиз', unity: 'Unity', snapshot: 'Срез', modules: 'Модули и зависимости', modulesIntro: 'Зависимости направлены внутрь: адаптеры зависят от приложения и домена, композиция собирает реализации. Редакторские инструменты отделены от рантайма.', flows: 'Потоки данных', flowsIntro: 'Три пути, на которых держатся сохранения, монетизация и телеметрия.', decisions: 'Решения и их причины', limits: 'Известные ограничения', limitsIntro: 'То, что ещё не доказано или сознательно не сделано.', title: 'Enterprise Engine — инженерный кейс · POLYUS' }
+  : { version: 'Version', released: 'Released', unity: 'Unity', snapshot: 'Snapshot', modules: 'Modules and dependencies', modulesIntro: 'Dependencies point inward: adapters depend on application and domain, composition wires the implementations. Editor tools stay apart from the runtime.', flows: 'Data flows', flowsIntro: 'Three paths that saves, monetization and telemetry rely on.', decisions: 'Decisions and their reasons', limits: 'Known limitations', limitsIntro: 'What is not proven yet or deliberately not done.', title: 'Enterprise Engine — engineering case · POLYUS' };
 const site = Astro.site!;
 const jsonLd = [
   {
@@ -36,33 +36,38 @@ const jsonLd = [
 <BaseLayout lang={lang} path="/engineering/enterprise-engine/" title={L.title} description={eng.intro} nav="engineering" jsonLd={jsonLd}>
   <PageHead lang={lang} eyebrow="ENGINEERING / CASE" title="Enterprise Engine" lead={eng.intro} crumbs={[{ label: 'Engineering', href: '/engineering/' }, { label: 'Enterprise Engine' }]} />
 
-  <section class="engine section-block flush-top">
+  <div class="shell">
+    <p class="ai-note">{page.aiNote}</p>
+    <dl class="engine-facts">
+      <div><dt>{L.version}</dt><dd>{snap.version}</dd></div>
+      <div><dt>{L.released}</dt><dd>{formatDate(new Date(snap.released), lang)}</dd></div>
+      <div><dt>{L.unity}</dt><dd>{snap.unity}</dd></div>
+      <div><dt>{L.snapshot}</dt><dd>{formatDate(new Date(snap.date), lang)} · {snap.branch}</dd></div>
+    </dl>
+  </div>
+
+  <section class="engine night section-block engine-spread" aria-labelledby="engine-lead">
     <div class="shell">
-      <p class="ai-note">{page.aiNote}</p>
-      <dl class="engine-facts">
-        <div><dt>{L.version}</dt><dd>{snap.version}</dd></div>
-        <div><dt>{L.released}</dt><dd>{formatDate(new Date(snap.released), lang)}</dd></div>
-        <div><dt>{L.unity}</dt><dd>{snap.unity}</dd></div>
-        <div><dt>{L.snapshot}</dt><dd>{formatDate(new Date(snap.date), lang)} · {snap.branch}</dd></div>
-      </dl>
-
-      <div class="engine-summary">
-        <p class="engine-lead">{eng.lead}</p>
-        <div><p>{eng.summary}</p><span class="engine-status">{eng.status}</span></div>
-      </div>
-      <EngineDeck lang={lang} />
-
-      <div class="engine-detail">
-        <div class="engine-detail-heading">
-          <p class="eyebrow">{eng.architectureLabel}</p>
-          <div><h3>{eng.architectureTitle}</h3><p>{eng.architectureIntro}</p></div>
+      <div class="engine-intro">
+        <div><h2 id="engine-lead">{eng.lead}</h2></div>
+        <div>
+          <p>{eng.summary}</p>
+          <p class="engine-status">{eng.status}</p>
         </div>
+      </div>
+      <EngineScheme lang={lang} />
+    </div>
+  </section>
+
+  <section class="section-block flush-top engine-case">
+    <div class="shell">
+      <div class="engine-detail">
+        <div><h2>{eng.architectureTitle}</h2><p>{eng.architectureIntro}</p></div>
         <div class="engine-layers">
           {
             eng.layers.map((layer) => (
               <article class="engine-layer">
-                <span class="engine-layer-number">{layer.number}</span>
-                <h4>{layer.title}</h4>
+                <h3>{layer.title}</h3>
                 <div><span class="engine-layer-tag">{layer.tag}</span><p>{layer.text}</p></div>
               </article>
             ))
@@ -72,8 +77,7 @@ const jsonLd = [
 
       <div class="engine-block wide" id="modules">
         <div>
-          <p class="eyebrow">{lang === 'ru' ? 'КАТАЛОГ / ЗАВИСИМОСТИ' : 'CATALOG / DEPENDENCIES'}</p>
-          <h3>{L.modules}</h3>
+          <h2>{L.modules}</h2>
           <p>{L.modulesIntro}</p>
         </div>
         <div>
@@ -82,13 +86,12 @@ const jsonLd = [
       </div>
 
       <div class="engine-boundary">
-        <div><p class="eyebrow">{eng.flowLabel}</p><h3>{eng.flowTitle}</h3></div>
+        <div><h2>{eng.flowTitle}</h2></div>
         <div class="engine-flow">
           {
-            eng.flow.map((step, i) => (
+            eng.flow.map((step) => (
               <div class="engine-flow-step">
-                <span class="eyebrow">{String(i + 1).padStart(2, '0')}</span>
-                <h4>{step.title}</h4>
+                <h3>{step.title}</h3>
                 <p>{step.text}</p>
               </div>
             ))
@@ -97,12 +100,12 @@ const jsonLd = [
       </div>
 
       <div class="engine-block wide">
-        <div><p class="eyebrow">{L.flowsLabel}</p><h3>{L.flows}</h3><p>{L.flowsIntro}</p></div>
+        <div><h2>{L.flows}</h2><p>{L.flowsIntro}</p></div>
         <div class="engine-flows">
           {
             flows.map((flow) => (
               <div class="engine-flow-card">
-                <h4>{flow.title}</h4>
+                <h3>{flow.title}</h3>
                 <ol>
                   {flow.steps.map((s) => (
                     <li>{s}</li>
@@ -115,12 +118,12 @@ const jsonLd = [
       </div>
 
       <div class="engine-block">
-        <div><p class="eyebrow">{L.decisionsLabel}</p><h3>{L.decisions}</h3></div>
+        <div><h2>{L.decisions}</h2></div>
         <ul class="engine-decisions">
           {
             decisions.map((d) => (
               <li>
-                <h4>{d.title}</h4>
+                <h3>{d.title}</h3>
                 <p>{d.why}</p>
               </li>
             ))
@@ -129,13 +132,13 @@ const jsonLd = [
       </div>
 
       <div class="engine-evidence">
-        <div><p class="eyebrow">{eng.evidenceLabel}</p><h3>{eng.evidenceTitle}</h3><p>{eng.evidenceIntro}</p></div>
+        <div><h2>{eng.evidenceTitle}</h2><p>{eng.evidenceIntro}</p></div>
         <div class="engine-evidence-list">
           {
             eng.evidence.map((item) => (
               <article class="engine-evidence-item">
-                <span class="engine-proof-tag">{item.state}</span>
-                <div><h4>{item.title}</h4><p>{item.text}</p></div>
+                <span class="state">{item.state.toLowerCase()}</span>
+                <div><h3>{item.title}</h3><p>{item.text}</p></div>
               </article>
             ))
           }
@@ -143,13 +146,13 @@ const jsonLd = [
       </div>
 
       <div class="engine-roadmap">
-        <div><p class="eyebrow">{eng.roadmapLabel}</p><h3>{eng.roadmapTitle}</h3><p>{eng.roadmapIntro}</p></div>
+        <div><h2>{eng.roadmapTitle}</h2><p>{eng.roadmapIntro}</p></div>
         <ol>
           {
             eng.roadmap.map((item) => (
               <li>
-                <span class="engine-proof-tag">{item.state}</span>
-                <h4>{item.title}</h4>
+                <span class="state">{item.state.toLowerCase()}</span>
+                <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </li>
             ))
@@ -158,9 +161,9 @@ const jsonLd = [
       </div>
 
       <div class="engine-roadmap">
-        <div><p class="eyebrow">{L.limitsLabel}</p><h3>{L.limits}</h3><p>{L.limitsIntro}</p></div>
+        <div><h2>{L.limits}</h2><p>{L.limitsIntro}</p></div>
         <ol>
-          {limits.map((item) => <li><p style="color:var(--ivory)">{item}</p></li>)}
+          {limits.map((item) => <li><p>{item}</p></li>)}
         </ol>
       </div>
 

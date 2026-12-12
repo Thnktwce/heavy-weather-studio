@@ -1,7 +1,7 @@
 // Generates WebP siblings for PNG/JPEG files in public/media and the default
 // Open Graph image. Originals stay in place: old links keep working.
 // Runs before every build; files are regenerated only when the source is newer.
-import { readdir, stat, mkdir } from 'node:fs/promises';
+import { readdir, readFile, stat, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -22,11 +22,27 @@ for (const name of await readdir(mediaDir)) {
   made++;
 }
 
+// The hero plate (design.json → heroImage) also gets narrow variants for srcset.
+// Keep the widths in step with VARIANT_WIDTHS in src/lib/media.ts.
+const { heroImage, background } = JSON.parse(await readFile(path.join(root, 'src', 'data', 'design.json'), 'utf8'));
+const heroSrc = /^\/media\/[^/]+\.(png|jpe?g|webp)$/i.test(heroImage ?? '') ? path.join(root, 'public', heroImage) : null;
+if (heroSrc && existsSync(heroSrc)) {
+  for (const width of [480, 800]) {
+    const out = heroSrc.replace(/\.(png|jpe?g|webp)$/i, `-${width}.webp`);
+    if (!(await newer(heroSrc, out))) continue;
+    await sharp(heroSrc).resize({ width, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out);
+    made++;
+  }
+}
+
 await mkdir(ogDir, { recursive: true });
-const ogSrc = path.join(mediaDir, 'hero.webp');
 const ogOut = path.join(ogDir, 'default.jpg');
-if (existsSync(ogSrc) && (await newer(ogSrc, ogOut))) {
-  await sharp(ogSrc).resize(1200, 630, { fit: 'cover', position: 'attention' }).modulate({ brightness: 0.8 }).jpeg({ quality: 84 }).toFile(ogOut);
+if (heroSrc && existsSync(heroSrc) && (await newer(heroSrc, ogOut))) {
+  // Same blend as on the page: the drawing is multiplied onto the paper colour.
+  const plate = await sharp(heroSrc).resize(1200, 630, { fit: 'cover', position: 'centre' }).toBuffer();
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: background ?? '#F7F2E8' } })
+    .composite([{ input: plate, blend: 'multiply' }])
+    .jpeg({ quality: 84 }).toFile(ogOut);
   made++;
 }
 

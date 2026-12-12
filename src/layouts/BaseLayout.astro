@@ -1,6 +1,8 @@
 ---
+import '../styles/tokens.css';
 import '../styles/base.css';
-import '../styles/site.css';
+import '../styles/components.css';
+import '../styles/pages.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { localePath, otherLang, t, type Lang } from '../lib/i18n';
@@ -54,15 +56,17 @@ const ogImage = new URL(image, site).href;
 
 const hex = (v: unknown) => (typeof v === 'string' && /^#[\da-f]{6}$/i.test(v) ? v : null);
 const vars = [
-  ['--ink', hex(design.background)],
-  ['--panel', hex(design.panel)],
-  ['--ivory', hex(design.paper)],
-  ['--muted', hex(design.muted)],
-  ['--red', hex(design.accent)],
+  ['--c-background', hex(design.background)],
+  ['--c-panel', hex(design.panel)],
+  ['--c-ink', hex(design.ink)],
+  ['--c-muted', hex(design.muted)],
+  ['--c-accent', hex(design.accent)],
+  ['--c-night', hex(design.night)],
 ]
   .filter(([, v]) => v)
   .map(([k, v]) => `${k}:${v}`)
   .join(';');
+const script = lang === 'ru' ? 'cyrillic' : 'latin';
 const headlineScale = ['compact', 'standard', 'large'].includes(design.headlineScale ?? '') ? design.headlineScale : 'standard';
 ---
 
@@ -79,7 +83,9 @@ const headlineScale = ['compact', 'standard', 'large'].includes(design.headlineS
     {hasAlternate && <link rel="alternate" hreflang="ru" href={ruHref} />}
     {hasAlternate && <link rel="alternate" hreflang="en" href={enHref} />}
     {hasAlternate && <link rel="alternate" hreflang="x-default" href={ruHref} />}
-    <meta name="theme-color" content={hex(design.background) ?? '#1A1A1A'} />
+    <meta name="theme-color" content={hex(design.background) ?? '#F7F2E8'} />
+    <link rel="preload" href={`/fonts/brygada-1918-${script}-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`/fonts/onest-${script}-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="POLYUS JOURNAL" href={localePath(lang, '/journal/rss.xml')} />
     <meta property="og:type" content={type} />

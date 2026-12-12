@@ -19,6 +19,8 @@
         { "tag": "TOOLS", "title": "Инструменты для авторинга", "text": "Редакторские утилиты и диагностика помогают собирать контент быстрее и находить ошибки раньше." }
       ],
       "engineLink": "Инженерный кейс Enterprise Engine",
+      "engineVerified": "Что проверено",
+      "engineNext": "Что сделано и что впереди",
       "creativeLink": "Creative Development и Playable Ads",
       "journalLabel": "06 / JOURNAL",
       "journalTitle": "Последние публикации",
@@ -59,7 +61,7 @@
       "description": "POLYUS JOURNAL — статьи о геймдизайне, инженерии игровых систем и производстве игровых креативов."
     },
     "about": {
-      "title": "About",
+      "title": "Обо мне",
       "description": "POLYUS — Technical Game Designer: игровые системы, прототипы и инструменты на Unity.",
       "lead": "Я Technical Game Designer: проектирую игровые системы, собираю играбельные прототипы и разрабатываю инструменты, на которых они держатся.",
       "paragraphs": [
@@ -86,7 +88,7 @@
       "careerText": "Позиции Technical Game Designer, геймдизайн, прототипирование, совместные проекты.",
       "businessTitle": "Коммерческий запрос",
       "businessText": "Playable Ads, видеокреативы, прототип механики для теста.",
-      "emailPending": "Адрес для писем появится после согласования. Пока доступны каналы ниже."
+      "emailPending": "Адрес для писем появится после согласования. Пока доступны каналы выше."
     },
     "privacy": {
       "title": "Конфиденциальность",
@@ -113,6 +115,8 @@
         { "tag": "TOOLS", "title": "Authoring tools", "text": "Editor utilities and diagnostics help assemble content faster and catch mistakes earlier." }
       ],
       "engineLink": "Enterprise Engine engineering case",
+      "engineVerified": "What has been verified",
+      "engineNext": "Done and still ahead",
       "creativeLink": "Creative Development and Playable Ads",
       "journalLabel": "06 / JOURNAL",
       "journalTitle": "Latest articles",
@@ -180,7 +184,7 @@
       "careerText": "Technical Game Designer roles, game design, prototyping, joint projects.",
       "businessTitle": "Business enquiry",
       "businessText": "Playable Ads, video creatives, a mechanic prototype for a test.",
-      "emailPending": "An email address will be added after approval. For now, use the channels below."
+      "emailPending": "An email address will be added after approval. For now, use the channels above."
     },
     "privacy": {
       "title": "Privacy",

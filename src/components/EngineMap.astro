@@ -12,8 +12,8 @@ const { rings, modules, statuses } = engineModules;
 const statusText = (s: string) => (statuses as Record<string, { ru: string; en: string }>)[s]?.[lang] ?? s;
 const ringName = (id: string) => rings.find((r) => r.id === id)?.[lang] ?? id;
 const L = lang === 'ru'
-  ? { title: 'КАРТА МОДУЛЕЙ', hint: 'Выберите модуль — подсветятся его зависимости.', idle: 'Модуль не выбран', idleText: 'Нажмите на любой пакет, чтобы увидеть назначение, кольцо, тип и зависимости.', catalog: 'Каталог модулей', th: ['Пакет', 'Кольцо', 'Тип', 'Статус', 'Назначение'], deps: 'Зависит от', none: 'нет зависимостей', ring: 'Кольцо', kind: 'Тип', status: 'Статус' }
-  : { title: 'MODULE MAP', hint: 'Pick a module to highlight what it depends on.', idle: 'No module selected', idleText: 'Press any package to see its purpose, ring, type and dependencies.', catalog: 'Module catalog', th: ['Package', 'Ring', 'Type', 'Status', 'Purpose'], deps: 'Depends on', none: 'no dependencies', ring: 'Ring', kind: 'Type', status: 'Status' };
+  ? { title: 'Карта модулей', hint: 'Выберите модуль — подсветятся его зависимости.', idle: 'Модуль не выбран', idleText: 'Нажмите на любой пакет, чтобы увидеть назначение, кольцо, тип и зависимости.', catalog: 'Каталог модулей', th: ['Пакет', 'Кольцо', 'Тип', 'Статус', 'Назначение'], deps: 'Зависит от', none: 'нет зависимостей', ring: 'Кольцо', kind: 'Тип', status: 'Статус' }
+  : { title: 'Module map', hint: 'Pick a module to highlight what it depends on.', idle: 'No module selected', idleText: 'Press any package to see its purpose, ring, type and dependencies.', catalog: 'Module catalog', th: ['Package', 'Ring', 'Type', 'Status', 'Purpose'], deps: 'Depends on', none: 'no dependencies', ring: 'Ring', kind: 'Type', status: 'Status' };
 const payload = modules.map((m) => ({ id: m.id, ring: ringName(m.ring), kind: m.kind, status: statusText(m.status), deps: m.dependsOn, text: m[lang] }));
 ---
 
@@ -49,7 +49,7 @@ const payload = modules.map((m) => ({ id: m.id, ring: ringName(m.ring), kind: m.
     }
   </div>
   <div class="engine-detail-card" aria-live="polite" data-detail>
-    <h4>{L.idle}</h4>
+    <h3>{L.idle}</h3>
     <p>{L.idleText}</p>
   </div>
 </div>
@@ -101,12 +101,12 @@ const payload = modules.map((m) => ({ id: m.id, ring: ringName(m.ring), kind: m.
         chip.classList.toggle('is-dep', Boolean(mod?.deps.includes(chip.dataset.module || '')));
       });
       if (!mod) {
-        detail.replaceChildren(el('h4', null, L.idle), el('p', null, L.idleText));
+        detail.replaceChildren(el('h3', null, L.idle), el('p', null, L.idleText));
         return;
       }
       track('engine_explore', { module: mod.id }, { once: 'engine_explore' });
       detail.replaceChildren(
-        el('h4', null, mod.id),
+        el('h3', null, mod.id),
         el('p', null, mod.text),
         el('p', 'meta', `${L.ring}: ${mod.ring} · ${L.kind}: ${mod.kind} · ${L.status}: ${mod.status}`),
         el('p', 'meta', `${L.deps}: ${mod.deps.length ? mod.deps.join(', ') : L.none}`),

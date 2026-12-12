@@ -26,6 +26,10 @@ export type GameCopy = {
   cardRole?: string;
   cardPlatform?: string;
   cardSummary?: string;
+  /** One sentence: what I did on this project. */
+  cardContribution?: string;
+  /** Short result shown with a link to Game.resultUrl. */
+  resultText?: string;
   concept?: string;
   challenges?: Titled[];
   constraints?: string;
@@ -47,6 +51,10 @@ export type Game = {
   imageFit?: string;
   /** object-position of the cover inside a cropped card frame, e.g. "center top". */
   imagePosition?: string;
+  /** Frame for the project entry when it differs from the cover. */
+  cardImage?: string;
+  cardImagePosition?: string;
+  resultUrl?: string;
   icon?: string;
   videoUrl?: string;
   stores?: { platform: string; url: string }[];
@@ -95,12 +103,11 @@ export const getPlayables = (lang: Lang) => (playablesJson as Playable[]).filter
 export const design = designJson as {
   background?: string;
   panel?: string;
-  paper?: string;
+  ink?: string;
   muted?: string;
   accent?: string;
+  night?: string;
   heroImage?: string;
-  heroPosition?: string;
-  heroShade?: number;
   headlineScale?: string;
   githubUrl?: string;
   threadsUrl?: string;

@@ -1,5 +1,5 @@
 ---
-// Click-to-load video: nothing is requested from YouTube/Vimeo before the visitor presses play.
+// Click-to-load video; renders nothing without a source. Nothing is requested from YouTube/Vimeo before the visitor presses play.
 import { t, type Lang } from '../lib/i18n';
 import { safeImage, videoSource } from '../lib/media';
 interface Props {
@@ -8,10 +8,8 @@ interface Props {
   title: string;
   lang: Lang;
   kind?: 'game' | 'creative';
-  /** Hide the "video in preparation" placeholder when there is no video. */
-  hideWhenEmpty?: boolean;
 }
-const { url, poster, title, lang, kind = 'game', hideWhenEmpty = false } = Astro.props;
+const { url, poster, title, lang, kind = 'game' } = Astro.props;
 const source = videoSource(url);
 const posterUrl = safeImage(poster);
 const copy = t(lang);
@@ -19,21 +17,14 @@ const label = kind === 'creative' ? copy.watchVideo : copy.watchGameplay;
 ---
 
 {
-  source ? (
+  source && (
     <figure class="project-video" data-video={source.url} data-video-type={source.type} data-video-title={`${label}: ${title}`}>
       <button class="video-trigger" type="button" aria-label={`${label}: ${title}`}>
         {posterUrl && <img src={posterUrl} alt="" loading="lazy" />}
-        <span class="video-play-icon">▶</span>
+        <span class="video-play-icon" aria-hidden="true">▶</span>
         <span class="video-play-label">{label}</span>
       </button>
     </figure>
-  ) : (
-    !hideWhenEmpty && (
-      <figure class="project-video video-pending">
-        <span class="video-pending-mark">▶</span>
-        <figcaption>{copy.videoPending}</figcaption>
-      </figure>
-    )
   )
 }
 

@@ -1,41 +1,60 @@
 ---
+// One project entry: what the game is, what I did, its status, one frame and clear links.
+import Arrow from './Arrow.astro';
 import Picture from './Picture.astro';
-import { localePath, t, type Lang } from '../lib/i18n';
-import { safeImage } from '../lib/media';
+import { localePath, storeCta, t, type Lang } from '../lib/i18n';
+import { safeImage, safeLink } from '../lib/media';
 import type { Game } from '../lib/data';
 
 interface Props {
   game: Game;
-  index: number;
-  featured: boolean;
   lang: Lang;
+  variant: 'lead' | 'wide' | 'small';
+  heading?: 'h2' | 'h3' | 'h4';
+  /** The frame is near the first screen and should not wait for scrolling. */
+  eager?: boolean;
 }
-const { game, index, featured, lang } = Astro.props;
+const { game, lang, variant, heading: H = 'h3', eager = false } = Astro.props;
 const copy = game[lang]!;
 const ui = t(lang);
-const image = safeImage(game.image);
-const number = `${String(index + 1).padStart(2, '0')} / ${game.category || 'GAME'}`;
-const headingId = `card-heading-${game.slug}`;
-// Which part of a cropped cover stays in the card frame ("center top", "50% 30%"…).
-const position = typeof game.imagePosition === 'string' && /^(?:left|center|right|\d{1,3}%) (?:top|center|bottom|\d{1,3}%)$/.test(game.imagePosition) ? game.imagePosition : null;
+const href = localePath(lang, `/games/${game.slug}/`);
+const frame = safeImage(game.cardImage);
+const image = frame ?? safeImage(game.image);
+// Which part of a cropped picture stays in the frame ("center top", "50% 30%"…).
+const wanted = frame ? game.cardImagePosition : game.imagePosition;
+const position = typeof wanted === 'string' && /^(?:left|center|right|\d{1,3}%) (?:top|center|bottom|\d{1,3}%)$/.test(wanted) ? wanted : null;
+const shot = game.screenshots?.find((s) => s.image === game.cardImage);
+const alt = (frame && shot ? (lang === 'ru' ? shot.ruAlt : shot.enAlt) : copy.imageAlt) || game.name;
+const store = (game.stores ?? []).map((s) => ({ label: (s.platform || '').trim(), url: safeLink(s.url) })).find((s) => s.label && s.url);
+const resultUrl = safeLink(game.resultUrl);
+// A project without a written case gets an honest label instead of "Read the case".
+const linkLabel = copy.cases?.length || copy.concept || copy.designDecisions?.length || copy.systems?.length ? ui.openCase : ui.about;
+const contribution = copy.cardContribution || copy.cardRole;
 ---
 
-<article class:list={['project-card', featured ? 'card-featured' : 'card-compact']} aria-labelledby={headingId}>
-  <a class="project-card-link" href={localePath(lang, `/games/${game.slug}/`)}>
-    <div class:list={['project-card-media', image ? (game.imageFit === 'cover' ? 'is-cover' : '') : 'card-type-media']} style={position ? `--card-image-position:${position}` : undefined}>
-      {image ? <Picture src={image} alt="" /> : <h3 class="card-art-mark" id={headingId}>{game.name}</h3>}
-    </div>
-    <div class="project-card-copy">
-      <div class="project-card-topline"><span>{number}</span><span>{copy.status}</span></div>
-      {image && <h3 id={headingId}>{game.name}</h3>}
-      <p class="project-card-description">{copy.cardSummary || copy.description || copy.subtitle}</p>
-      {(copy.cardRole || copy.cardPlatform) && (
-        <div class="project-card-meta">
-          {copy.cardRole && <span>{copy.cardRole}</span>}
-          {copy.cardPlatform && <span>{copy.cardPlatform}</span>}
-        </div>
+<article class:list={['entry', `entry-${variant}`]} aria-labelledby={`entry-${game.slug}`}>
+  {
+    image ? (
+      <a class="entry-media" href={href} tabindex="-1" style={position ? `--position:${position}` : undefined}>
+        <Picture src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} />
+      </a>
+    ) : (
+      <a class="entry-media entry-sheet" href={href} tabindex="-1" aria-hidden="true">{game.name}</a>
+    )
+  }
+  <div class="entry-copy">
+    <H class="entry-name" id={`entry-${game.slug}`}><a href={href}>{game.name}</a></H>
+    <p class="entry-summary">{copy.cardSummary || copy.description || copy.subtitle}</p>
+    <dl class="entry-facts">
+      {contribution && <div><dt>{ui.myRole}</dt><dd>{contribution}</dd></div>}
+      {copy.status && <div><dt>{ui.status}</dt><dd>{copy.status}</dd></div>}
+      {copy.resultText && (
+        <div><dt>{ui.result}</dt><dd>{resultUrl ? <a class="text-link" href={resultUrl} target="_blank" rel="noopener noreferrer">{copy.resultText}</a> : copy.resultText}</dd></div>
       )}
-      <span class="project-card-cta">{ui.openCase}</span>
+    </dl>
+    <div class="actions">
+      {store && <a class="button quiet" href={store.url!} target="_blank" rel="noopener noreferrer">{storeCta(store.label, lang)} <Arrow /></a>}
+      <a class="arrow-link" href={href} aria-label={`${linkLabel}: ${game.name}`}>{linkLabel} <Arrow to="right" /></a>
     </div>
-  </a>
+  </div>
 </article>

@@ -21,10 +21,9 @@ const buildUrl = (src: string) => (/^https:\/\//.test(src) ? src : `${PLAYABLES_
 <BaseLayout lang={lang} path="/creative/" title={`${page.title} · Playable Ads · POLYUS`} description={page.description} nav="creative">
   <PageHead lang={lang} eyebrow="POLYUS / CREATIVE DEVELOPMENT" title={page.title} lead={page.intro} crumbs={[{ label: 'Creative Development' }]} draft />
 
-  <section class="creative section-block" id="playable-ads" aria-labelledby="playable-title">
+  <section class="section-block" id="playable-ads" aria-labelledby="playable-title">
     <div class="shell">
       <div class="section-head">
-        <p class="eyebrow">01 / PLAYABLE ADS</p>
         <h2 id="playable-title">{page.playableTitle}</h2>
         <p>{page.playableIntro}</p>
       </div>
@@ -62,15 +61,14 @@ const buildUrl = (src: string) => (/^https:\/\//.test(src) ? src : `${PLAYABLES_
   <section class="section-block" id="video" aria-labelledby="video-title">
     <div class="shell">
       <div class="section-head">
-        <p class="eyebrow">02 / VIDEO CREATIVES</p>
         <h2 id="video-title">{page.videoTitle}</h2>
         <p>{copy.creativeIntro}</p>
       </div>
       <div class="creative-overview">
         <p class="creative-lead">{copy.creativeLead}</p>
         <div class="creative-capabilities">
-          <div><span class="eyebrow">01 / UNITY</span><h3>{copy.creativeOne}</h3><p>{copy.creativeOneText}</p></div>
-          <div><span class="eyebrow">02 / VIDEO</span><h3>{copy.creativeTwo}</h3><p>{copy.creativeTwoText}</p></div>
+          <div><h3>{copy.creativeOne}</h3><p>{copy.creativeOneText}</p></div>
+          <div><h3>{copy.creativeTwo}</h3><p>{copy.creativeTwoText}</p></div>
         </div>
       </div>
       {
@@ -106,9 +104,7 @@ const buildUrl = (src: string) => (/^https:\/\//.test(src) ? src : `${PLAYABLES_
   <section class="section-block" id="services" aria-labelledby="services-title">
     <div class="shell">
       <div class="section-head">
-        <p class="eyebrow">03 / SERVICES</p>
         <h2 id="services-title">{page.servicesTitle}</h2>
-        <p>{page.ctaText}</p>
       </div>
       <ul class="services">
         {
@@ -124,10 +120,9 @@ const buildUrl = (src: string) => (/^https:\/\//.test(src) ? src : `${PLAYABLES_
     </div>
   </section>
 
-  <section class="contact section-block" aria-labelledby="creative-contact">
+  <section class="section-block" aria-labelledby="creative-contact">
     <div class="shell">
       <div class="section-head">
-        <p class="eyebrow">04 / CONTACT</p>
         <h2 id="creative-contact">{page.ctaTitle}</h2>
         <p>{page.ctaText}</p>
       </div>

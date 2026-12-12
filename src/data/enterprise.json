@@ -5,9 +5,6 @@
     "summary": "Enterprise Engine — набор движковых пакетов и контрактов поверх Unity. Игры подключаются как отдельные проекты: общие системы не зависят от их жанра, а конкретные сцены и контент остаются у каждой игры.",
     "status": "В разработке · внутреннее использование",
     "deckLabel": "КОРОТКО О СИСТЕМЕ",
-    "previous": "Предыдущий слайд",
-    "next": "Следующий слайд",
-    "chooseSlide": "Выбрать слайд",
     "slides": [
       {
         "eyebrow": "01 / ЗАЧЕМ",
@@ -33,6 +30,38 @@
         "text": "Системы применялись в разных прототипах. Изолированный тестовый запуск прошёл полный набор Unity EditMode и PlayMode и 10.11.2026 влит в dev.",
         "note": "325 EditMode + 260 PlayMode · 02.11.2026"
       }
+    ],
+    "scheme": [
+      {
+        "title": "Игра",
+        "note": "Картридж: отдельный проект",
+        "items": [
+          "Механика",
+          "Контент",
+          "Сцены и настройки"
+        ]
+      },
+      {
+        "title": "Контракты и общие сервисы",
+        "note": "Пакеты движка поверх Unity",
+        "items": [
+          "Сохранения и экономика",
+          "События и телеметрия",
+          "Звук, ввод, эффекты"
+        ]
+      },
+      {
+        "title": "Адаптеры платформ",
+        "note": "Проверены не полностью",
+        "items": [
+          "CrazyGames, WebGL: в игровых ветках",
+          "Steam: проверен на заглушке API"
+        ]
+      }
+    ],
+    "schemeLinks": [
+      "просит сервис",
+      "Composition выбирает адаптер"
     ],
     "architectureLabel": "АРХИТЕКТУРА / КОНТРАКТЫ",
     "architectureTitle": "Как устроено",
@@ -136,9 +165,6 @@
     "summary": "Enterprise Engine is a set of reusable packages and contracts built on Unity. Each game connects as a separate project: shared systems do not depend on its genre, while its scenes and content stay with the game.",
     "status": "In development · internal use",
     "deckLabel": "THE SYSTEM IN FOUR SLIDES",
-    "previous": "Previous slide",
-    "next": "Next slide",
-    "chooseSlide": "Show slide",
     "slides": [
       {
         "eyebrow": "01 / PURPOSE",
@@ -164,6 +190,38 @@
         "text": "The systems have been used in different prototypes. An isolated test run passed a full Unity EditMode and PlayMode suite and was merged into dev on 10 Nov 2026.",
         "note": "325 EditMode + 260 PlayMode · 02 Nov 2026"
       }
+    ],
+    "scheme": [
+      {
+        "title": "Game",
+        "note": "Cartridge: a separate project",
+        "items": [
+          "Mechanics",
+          "Content",
+          "Scenes and tuning"
+        ]
+      },
+      {
+        "title": "Contracts and shared services",
+        "note": "Engine packages on top of Unity",
+        "items": [
+          "Saves and economy",
+          "Events and telemetry",
+          "Audio, input, effects"
+        ]
+      },
+      {
+        "title": "Platform adapters",
+        "note": "Only partly verified",
+        "items": [
+          "CrazyGames, WebGL: in game branches",
+          "Steam: tested against an API stub"
+        ]
+      }
+    ],
+    "schemeLinks": [
+      "asks for a service",
+      "Composition picks the adapter"
     ],
     "architectureLabel": "ARCHITECTURE / CONTRACTS",
     "architectureTitle": "How it works",

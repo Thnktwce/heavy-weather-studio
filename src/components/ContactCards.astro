@@ -1,5 +1,6 @@
 ---
 // Two separate contact paths. Clicks are tracked as *_contact_click, never as submitted requests.
+import Arrow from './Arrow.astro';
 import { pageCopy, pages, design } from '../lib/data';
 import { safeLink } from '../lib/media';
 import type { Lang } from '../lib/i18n';
@@ -22,17 +23,17 @@ const subject = (kind: string) => encodeURIComponent(lang === 'ru' ? (kind === '
     <H>{c.careerTitle}</H>
     <p>{c.careerText}</p>
     <div class="links">
-      {email && <a class="arrow-link" href={`mailto:${email}?subject=${subject('career')}`} data-track="career_contact_click" data-track-param-channel="email" data-track-param-page={source}>Email <span aria-hidden="true">↗</span></a>}
-      <a class="arrow-link" href={github} target="_blank" rel="noopener noreferrer" data-track="career_contact_click" data-track-param-channel="github" data-track-param-page={source}>GitHub <span aria-hidden="true">↗</span></a>
-      <a class="arrow-link" href={threads} target="_blank" rel="noopener noreferrer" data-track="career_contact_click" data-track-param-channel="threads" data-track-param-page={source}>Threads / POLYUS <span aria-hidden="true">↗</span></a>
+      {email && <a class="arrow-link" href={`mailto:${email}?subject=${subject('career')}`} data-track="career_contact_click" data-track-param-channel="email" data-track-param-page={source}>Email <Arrow /></a>}
+      <a class="arrow-link" href={github} target="_blank" rel="noopener noreferrer" data-track="career_contact_click" data-track-param-channel="github" data-track-param-page={source}>GitHub <Arrow /></a>
+      <a class="arrow-link" href={threads} target="_blank" rel="noopener noreferrer" data-track="career_contact_click" data-track-param-channel="threads" data-track-param-page={source}>Threads / POLYUS <Arrow /></a>
     </div>
   </div>
   <div class="contact-card">
     <H>{c.businessTitle}</H>
     <p>{c.businessText}</p>
     <div class="links">
-      {email && <a class="arrow-link" href={`mailto:${email}?subject=${subject('business')}`} data-track="business_contact_click" data-track-param-channel="email" data-track-param-page={source}>Email <span aria-hidden="true">↗</span></a>}
-      <a class="arrow-link" href={threads} target="_blank" rel="noopener noreferrer" data-track="business_contact_click" data-track-param-channel="threads" data-track-param-page={source}>Threads / POLYUS <span aria-hidden="true">↗</span></a>
+      {email && <a class="arrow-link" href={`mailto:${email}?subject=${subject('business')}`} data-track="business_contact_click" data-track-param-channel="email" data-track-param-page={source}>Email <Arrow /></a>}
+      <a class="arrow-link" href={threads} target="_blank" rel="noopener noreferrer" data-track="business_contact_click" data-track-param-channel="threads" data-track-param-page={source}>Threads / POLYUS <Arrow /></a>
     </div>
   </div>
 </div>

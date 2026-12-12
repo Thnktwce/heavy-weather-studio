@@ -1,9 +1,11 @@
 ---
-// Reusable game case template (report, appendix A). Sections without data are not rendered.
+// Reusable game case: challenge → solution → my contribution → what was tested → result and status.
+// Parts without data are not rendered. Legacy `cases` (A/B/C) feed the matching sections.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
 import Picture from '../components/Picture.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
-import { localePath, t, type Lang } from '../lib/i18n';
+import { localePath, storeCta, t, type Lang } from '../lib/i18n';
 import { getGames, type Game } from '../lib/data';
 import { safeImage, safeLink } from '../lib/media';
 
@@ -21,9 +23,18 @@ const image = safeImage(game.image);
 const icon = safeImage(game.icon);
 const shots = (game.screenshots ?? []).map((s) => ({ ...s, url: safeImage(s.image) })).filter((s) => s.url);
 const stores = (game.stores ?? []).map((s) => ({ label: (s.platform || '').trim(), url: safeLink(s.url) })).filter((s) => s.label && s.url);
+const resultUrl = safeLink(game.resultUrl);
 const path = `/games/${game.slug}/`;
 const description = copy.cardSummary || copy.description || copy.subtitle || '';
-const isFeatured = list[0]?.slug === game.slug;
+const [caseTask, caseSolution, caseCheck] = (copy.cases ?? []).map((c) => c.text);
+const decisions = (copy.designDecisions ?? []).filter((d) => d?.title && d?.text);
+const has = {
+  task: Boolean(caseTask || copy.challenges?.length || copy.constraints),
+  solution: Boolean(caseSolution || copy.concept || copy.systems?.length || decisions.length || copy.implementation),
+  role: Boolean(copy.contribution || copy.collaborators?.length || copy.aiNote),
+  checked: Boolean(caseCheck || copy.testing),
+  outcome: Boolean(copy.results || copy.currentState),
+};
 const site = Astro.site!;
 const jsonLd = [
   {
@@ -31,7 +42,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'POLYUS', item: new URL(localePath(lang, '/'), site).href },
-      { '@type': 'ListItem', position: 2, name: 'Game Design', item: new URL(localePath(lang, '/games/'), site).href },
+      { '@type': 'ListItem', position: 2, name: ui.navProjects, item: new URL(localePath(lang, '/games/'), site).href },
       { '@type': 'ListItem', position: 3, name: game.name, item: new URL(localePath(lang, path), site).href },
     ],
   },
@@ -50,199 +61,154 @@ const jsonLd = [
   jsonLd={jsonLd}
   trackView={{ name: 'case_open', params: { case: game.slug } }}
 >
-  <div class="shell case-page">
-    <nav class="breadcrumbs" aria-label={ui.breadcrumbs} style="padding-top:clamp(30px,4vw,50px)">
-      <ol>
-        <li><a href={localePath(lang, '/')}>POLYUS</a></li>
-        <li><a href={localePath(lang, '/games/')}>Game Design</a></li>
-        <li><span aria-current="page">{game.name}</span></li>
-      </ol>
-    </nav>
-    <article class:list={['project', isFeatured ? 'featured' : 'secondary', `project-${game.slug}`]} aria-labelledby="case-title">
-      <div class="project-index"><span>{`${String(index + 1).padStart(2, '0')} / ${game.category || 'GAME'}`}</span><span>{copy.status}</span></div>
+  <article class="shell case-page" aria-labelledby="case-title">
+    <header class:list={['case-head', !image && 'no-cover']}>
+      <div class="case-intro">
+        <nav class="breadcrumbs" aria-label={ui.breadcrumbs}>
+          <ol>
+            <li><a href={localePath(lang, '/')}>POLYUS</a></li>
+            <li><a href={localePath(lang, '/games/')}>{ui.navProjects}</a></li>
+            <li><span aria-current="page">{game.name}</span></li>
+          </ol>
+        </nav>
+        <div class="case-title-row">
+          <h1 id="case-title" class="case-title">{game.name}</h1>
+          {icon && <Picture src={icon} alt="" class="project-app-icon" width={64} height={64} loading="eager" />}
+        </div>
+        {copy.subtitle && <p class="project-subtitle">{copy.subtitle}</p>}
+        {copy.description && <p class="case-description">{copy.description}</p>}
+        {stores.length > 0 && (
+          <div class="actions">
+            {stores.map((s, i) => (
+              <a class={i === 0 ? 'button' : 'arrow-link'} href={s.url} target="_blank" rel="noopener noreferrer">{i === 0 ? storeCta(s.label, lang) : s.label} <Arrow /></a>
+            ))}
+          </div>
+        )}
+      </div>
       {
         image && (
-          <figure class="project-media">
+          <figure class="case-cover">
             <Picture src={image} alt={copy.imageAlt || `${game.name} — ${copy.genre || ''}`} loading="eager" fetchpriority="high" />
           </figure>
         )
       }
-      <div class="project-body">
-        <div class="project-title">
-          <p class="eyebrow">{copy.genre}</p>
-          {icon && <Picture src={icon} alt="" class="project-app-icon" width={72} height={72} />}
-          <h1 id="case-title" class="case-title">{game.name}</h1>
-          {copy.subtitle && <p class="project-subtitle">{copy.subtitle}</p>}
-        </div>
-        <div class="project-detail">
-          {copy.description && <p>{copy.description}</p>}
-          {
-            copy.facts && copy.facts.length > 0 && (
-              <dl class="facts">
-                {copy.facts.map((f) => (
-                  <div>
-                    <dt>{f.label}</dt>
-                    <dd>{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )
-          }
-        </div>
-      </div>
+    </header>
 
-      <VideoEmbed url={game.videoUrl} poster={game.image} title={game.name} lang={lang} />
+    <dl class="facts">
+      {copy.status && <div><dt>{ui.status}</dt><dd>{copy.status}</dd></div>}
+      {(copy.facts ?? []).filter((f) => f.label !== ui.status && f.value !== copy.status).map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+    </dl>
 
-      {
-        shots.length > 0 && (
-          <section class="project-gallery" aria-label={lang === 'ru' ? `Скриншоты игры ${game.name}` : `${game.name} screenshots`}>
-            <p class="eyebrow">{ui.stills}</p>
-            <div class="project-gallery-track" tabindex="0">
-              {shots.map((s, i) => (
-                <figure>
-                  <a class="project-gallery-original" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${ui.openStill}: ${game.name}, ${ui.frame} ${i + 1}`}>
-                    <Picture src={s.url!} alt={(lang === 'ru' ? s.ruAlt : s.enAlt) || `${game.name} — ${i + 1}`} />
-                  </a>
-                </figure>
-              ))}
-            </div>
-          </section>
-        )
-      }
+    <VideoEmbed url={game.videoUrl} poster={game.image} title={game.name} lang={lang} />
 
-      {
-        stores.length > 0 && (
-          <div class="project-stores">
-            <p class="eyebrow">{ui.stores}</p>
-            <div class="store-links">
-              {stores.map((s) => (
-                <a class="store-link" href={s.url} target="_blank" rel="noopener noreferrer">
-                  {s.label}
-                  <span class="store-arrow">↗</span>
+    {
+      shots.length > 0 && (
+        <section class="project-gallery" aria-label={lang === 'ru' ? `Скриншоты игры ${game.name}` : `${game.name} screenshots`}>
+          <p class="eyebrow">{ui.stills}: {shots.length}</p>
+          <div class="project-gallery-track" tabindex="0" role="group" aria-label={ui.stills}>
+            {shots.map((s, i) => (
+              <figure>
+                <a class="project-gallery-original" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${ui.openStill}: ${(lang === 'ru' ? s.ruAlt : s.enAlt) || `${game.name}, ${ui.frame} ${i + 1}`}`}>
+                  <Picture src={s.url!} alt={(lang === 'ru' ? s.ruAlt : s.enAlt) || `${game.name} — ${i + 1}`} />
                 </a>
-              ))}
-            </div>
-          </div>
-        )
-      }
-
-      {
-        copy.cases && copy.cases.length > 0 && (
-          <div class="case-study">
-            {copy.cases.map((c) => (
-              <div>
-                <span class="case-number">{c.label}</span>
-                <p>{c.text}</p>
-              </div>
+              </figure>
             ))}
           </div>
+        </section>
+      )
+    }
+
+    <div class="case-body" hidden={!copy.about && !Object.values(has).some(Boolean)}>
+      {copy.about && (<section class="case-section"><h2>{ui.about}</h2><div><p>{copy.about}</p></div></section>)}
+
+      {
+        has.task && (
+          <section class="case-section">
+            <h2>{ui.task}</h2>
+            <div>
+              {caseTask && <p>{caseTask}</p>}
+              {copy.challenges && copy.challenges.length > 0 && (
+                <ul class="case-grid">{copy.challenges.map((c) => <li><h3>{c.title}</h3><p>{c.text}</p></li>)}</ul>
+              )}
+              {copy.constraints && <div class="case-part"><h3>{ui.constraints}</h3><p>{copy.constraints}</p></div>}
+            </div>
+          </section>
         )
       }
 
       {
-        (copy.about || copy.contribution) && (
-          <div class="project-story">
-            <div class="project-story-intro">
-              {copy.about && (
-                <section>
-                  <h2 class="eyebrow">{ui.about}</h2>
-                  <p>{copy.about}</p>
-                </section>
+        has.solution && (
+          <section class="case-section">
+            <h2>{ui.solution}</h2>
+            <div>
+              {caseSolution && <p>{caseSolution}</p>}
+              {copy.concept && <p>{copy.concept}</p>}
+              {decisions.length > 0 && (
+                <div class="case-part">
+                  <h3>{ui.decisions}</h3>
+                  <ul class="case-grid">{decisions.map((d) => <li><h4>{d.title}</h4><p>{d.text}</p></li>)}</ul>
+                </div>
               )}
-              {copy.contribution && (
-                <section>
-                  <h2 class="eyebrow">{ui.myRole}</h2>
-                  <p>{copy.contribution}</p>
-                </section>
+              {copy.systems && copy.systems.length > 0 && (
+                <div class="case-part">
+                  <h3>{ui.systems}</h3>
+                  <ul class="case-grid">{copy.systems.map((c) => <li><h4>{c.title}</h4><p>{c.text}</p></li>)}</ul>
+                </div>
+              )}
+              {copy.implementation && <div class="case-part"><h3>{ui.implementation}</h3><p>{copy.implementation}</p></div>}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        has.role && (
+          <section class="case-section">
+            <h2>{ui.myRole}</h2>
+            <div>
+              {copy.contribution && <p>{copy.contribution}</p>}
+              {(copy.collaborators?.length || copy.aiNote) && (
+                <div class="case-part">
+                  <h3>{ui.collaborators}</h3>
+                  {copy.collaborators && copy.collaborators.length > 0 && (
+                    <ul class="people">{copy.collaborators.map((p) => <li><span>{p.role}</span><span>{p.name}</span></li>)}</ul>
+                  )}
+                  {copy.aiNote && <p class="case-note">{copy.aiNote}</p>}
+                </div>
               )}
             </div>
-          </div>
+          </section>
         )
       }
 
       {
-        (copy.collaborators?.length || copy.aiNote) && (
+        has.checked && (
           <section class="case-section">
-            <h2>{ui.collaborators}</h2>
-            {copy.collaborators && copy.collaborators.length > 0 && (
-              <ul class="people">
-                {copy.collaborators.map((p) => (
-                  <li>
-                    <span>{p.role}</span>
-                    <span>{p.name}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {copy.aiNote && <p style="margin-top:16px">{copy.aiNote}</p>}
+            <h2>{ui.checked}</h2>
+            <div>
+              {caseCheck && <p>{caseCheck}</p>}
+              {copy.testing && <p>{copy.testing}</p>}
+            </div>
           </section>
         )
       }
 
-      {copy.concept && (<section class="case-section"><h2>{ui.concept}</h2><p>{copy.concept}</p></section>)}
-
       {
-        copy.challenges && copy.challenges.length > 0 && (
+        has.outcome && (
           <section class="case-section">
-            <h2>{ui.challenges}</h2>
-            <ul class="case-grid">
-              {copy.challenges.map((c) => (
-                <li><h3>{c.title}</h3><p>{c.text}</p></li>
-              ))}
-            </ul>
+            <h2>{ui.outcome}</h2>
+            <div>
+              {copy.results && <p>{copy.results}{resultUrl && <>{' '}<a class="text-link" href={resultUrl} target="_blank" rel="noopener noreferrer">{ui.resultSource}</a></>}</p>}
+              {copy.currentState && <p>{copy.currentState}</p>}
+            </div>
           </section>
         )
       }
-
-      {copy.constraints && (<section class="case-section"><h2>{ui.constraints}</h2><p>{copy.constraints}</p></section>)}
-
-      {
-        copy.systems && copy.systems.length > 0 && (
-          <section class="case-section">
-            <h2>{ui.systems}</h2>
-            <ul class="case-grid">
-              {copy.systems.map((c) => (
-                <li><h3>{c.title}</h3><p>{c.text}</p></li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-
-      {
-        copy.designDecisions && copy.designDecisions.length > 0 && (
-          <section class="project-decisions">
-            <h2 class="eyebrow">{ui.decisions}</h2>
-            <ol>
-              {copy.designDecisions.filter((d) => d?.title && d?.text).map((d, i) => (
-                <li>
-                  <span class="case-number">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 class="decision-title">{d.title}</h3>
-                  <p>{d.text}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )
-      }
-
-      {copy.implementation && (<section class="case-section"><h2>{ui.implementation}</h2><p>{copy.implementation}</p></section>)}
-      {copy.testing && (<section class="case-section"><h2>{ui.testing}</h2><p>{copy.testing}</p></section>)}
-      {copy.results && (<section class="case-section"><h2>{ui.results}</h2><p>{copy.results}</p></section>)}
-
-      {
-        copy.currentState && (
-          <section class="project-story-state">
-            <h2 class="eyebrow">{ui.currentState}</h2>
-            <p>{copy.currentState}</p>
-          </section>
-        )
-      }
-    </article>
+    </div>
 
     <nav class="case-nav" aria-label={ui.allGames}>
-      <a href={localePath(lang, '/games/')}>← {ui.allGames}</a>
-      {next && next.slug !== game.slug && <a href={localePath(lang, `/games/${next.slug}/`)}>{next.name} →</a>}
+      <a href={localePath(lang, '/games/')}>{ui.allGames}</a>
+      {next && next.slug !== game.slug && <a href={localePath(lang, `/games/${next.slug}/`)}>{ui.nextCase}: {next.name}</a>}
     </nav>
-  </div>
+  </article>
 </BaseLayout>

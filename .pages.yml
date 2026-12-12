@@ -37,26 +37,26 @@ content:
     - name: navCreative
       label: 'Меню: креативы'
       type: string
+    - name: navAbout
+      label: 'Меню: обо мне'
+      type: string
     - name: navPractice
       label: 'Меню: подход'
       type: string
     - name: navContact
       label: 'Меню: контакт'
       type: string
-    - name: heroKicker
-      label: Надпись над главным заголовком
+    - name: heroName
+      label: Имя над главным заголовком
       type: string
-    - name: heroIndex
-      label: Индекс в шапке
+    - name: heroRole
+      label: Роль рядом с именем
       type: string
-    - name: heroTitleA
-      label: 'Заголовок: строка 1'
+    - name: heroTitle
+      label: Главный заголовок
       type: string
-    - name: heroTitleB
-      label: 'Заголовок: строка 2'
-      type: string
-    - name: heroTitleC
-      label: 'Заголовок: строка 3'
+    - name: heroPlate
+      label: Подпись иллюстрации
       type: string
     - name: heroIntro
       label: Вступление
@@ -70,6 +70,9 @@ content:
     - name: projectsIntro
       label: Описание раздела проектов
       type: text
+    - name: projectsMore
+      label: Заголовок остальных работ
+      type: string
     - name: projectNote
       label: Примечание после проектов
       type: text
@@ -136,14 +139,8 @@ content:
     - name: methodThreeText
       label: 'Шаг 3: описание'
       type: text
-    - name: contactTitleA
-      label: 'Контакт: строка 1'
-      type: string
-    - name: contactTitleB
-      label: 'Контакт: строка 2'
-      type: string
-    - name: contactTitleC
-      label: 'Контакт: строка 3'
+    - name: contactTitle
+      label: Заголовок контактов
       type: string
     - name: contactIntro
       label: 'Контакт: описание'
@@ -179,26 +176,26 @@ content:
     - name: navCreative
       label: 'Меню: креативы'
       type: string
+    - name: navAbout
+      label: 'Меню: обо мне'
+      type: string
     - name: navPractice
       label: 'Меню: подход'
       type: string
     - name: navContact
       label: 'Меню: контакт'
       type: string
-    - name: heroKicker
-      label: Надпись над главным заголовком
+    - name: heroName
+      label: Имя над главным заголовком
       type: string
-    - name: heroIndex
-      label: Индекс в шапке
+    - name: heroRole
+      label: Роль рядом с именем
       type: string
-    - name: heroTitleA
-      label: 'Заголовок: строка 1'
+    - name: heroTitle
+      label: Главный заголовок
       type: string
-    - name: heroTitleB
-      label: 'Заголовок: строка 2'
-      type: string
-    - name: heroTitleC
-      label: 'Заголовок: строка 3'
+    - name: heroPlate
+      label: Подпись иллюстрации
       type: string
     - name: heroIntro
       label: Вступление
@@ -212,6 +209,9 @@ content:
     - name: projectsIntro
       label: Описание раздела проектов
       type: text
+    - name: projectsMore
+      label: Заголовок остальных работ
+      type: string
     - name: projectNote
       label: Примечание после проектов
       type: text
@@ -278,14 +278,8 @@ content:
     - name: methodThreeText
       label: 'Шаг 3: описание'
       type: text
-    - name: contactTitleA
-      label: 'Контакт: строка 1'
-      type: string
-    - name: contactTitleB
-      label: 'Контакт: строка 2'
-      type: string
-    - name: contactTitleC
-      label: 'Контакт: строка 3'
+    - name: contactTitle
+      label: Заголовок контактов
       type: string
     - name: contactIntro
       label: 'Контакт: описание'
@@ -335,6 +329,18 @@ content:
         label: Целиком без обрезки
       - name: cover
         label: Заполнить кадр обложкой
+  - name: imagePosition
+    label: Какая часть обложки видна в карточке
+    type: string
+    description: 'Например: center top, center bottom или 50% 40%'
+  - name: cardImage
+    label: Кадр для карточки вместо обложки (необязательно)
+    type: image
+    description: Настоящий кадр из игры. Первая карточка вертикальная, 5:6.
+  - name: cardImagePosition
+    label: Какая часть кадра видна в карточке
+    type: string
+    description: 'Например: center top, center bottom или 50% 40%'
   - name: icon
     label: Иконка игры (необязательно)
     type: image
@@ -377,6 +383,9 @@ content:
       label: Ссылка на страницу игры (https://)
       type: string
       required: true
+  - name: resultUrl
+    label: Ссылка на подтверждение результата (https://)
+    type: string
   - name: ru
     label: Русский
     type: object
@@ -390,6 +399,12 @@ content:
     - name: cardSummary
       label: Короткое описание карточки
       type: text
+    - name: cardContribution
+      label: Мой вклад в карточке · одно предложение
+      type: text
+    - name: resultText
+      label: Короткий результат в карточке
+      type: string
     - name: cardRole
       label: Роль в короткой карточке
       type: string
@@ -420,7 +435,7 @@ content:
         label: Значение
         type: string
     - name: cases
-      label: Задача / решение / проверка
+      label: Задача / решение / проверка · коротко, в этом порядке
       type: object
       list:
         collapsible:
@@ -436,8 +451,45 @@ content:
     - name: about
       label: О проекте · подробное описание
       type: text
+    - name: challenges
+      label: Задача · пункты
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Название
+        type: string
+      - name: text
+        label: Текст
+        type: text
+    - name: constraints
+      label: Ограничения
+      type: text
+    - name: concept
+      label: Решение · суть механики
+      type: text
     - name: contribution
       label: Мой вклад
+      type: text
+    - name: collaborators
+      label: Участники и инструменты
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}'
+      fields:
+      - name: name
+        label: Имя
+        type: string
+      - name: role
+        label: Роль
+        type: string
+    - name: aiNote
+      label: Примечание об ИИ
       type: text
     - name: designDecisions
       label: Ключевые дизайнерские решения
@@ -453,6 +505,29 @@ content:
       - name: text
         label: Обоснование
         type: text
+    - name: systems
+      label: Механики и системы
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Название
+        type: string
+      - name: text
+        label: Текст
+        type: text
+    - name: implementation
+      label: Техническая реализация
+      type: text
+    - name: testing
+      label: Что проверили
+      type: text
+    - name: results
+      label: Результат
+      type: text
     - name: currentState
       label: Текущее состояние
       type: text
@@ -469,6 +544,12 @@ content:
     - name: cardSummary
       label: Короткое описание карточки
       type: text
+    - name: cardContribution
+      label: My contribution on the card, one sentence
+      type: text
+    - name: resultText
+      label: Short result on the card
+      type: string
     - name: cardRole
       label: Роль в короткой карточке
       type: string
@@ -499,7 +580,7 @@ content:
         label: Значение
         type: string
     - name: cases
-      label: Задача / решение / проверка
+      label: Challenge / solution / testing, short, in this order
       type: object
       list:
         collapsible:
@@ -515,8 +596,45 @@ content:
     - name: about
       label: About the game
       type: text
+    - name: challenges
+      label: Challenge, items
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: Text
+        type: text
+    - name: constraints
+      label: Constraints
+      type: text
+    - name: concept
+      label: Solution, core mechanic
+      type: text
     - name: contribution
       label: My contribution
+      type: text
+    - name: collaborators
+      label: Collaborators and tools
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}'
+      fields:
+      - name: name
+        label: Name
+        type: string
+      - name: role
+        label: Role
+        type: string
+    - name: aiNote
+      label: Note on AI
       type: text
     - name: designDecisions
       label: Key design decisions
@@ -532,6 +650,29 @@ content:
       - name: text
         label: Reasoning
         type: text
+    - name: systems
+      label: Mechanics and systems
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: Text
+        type: text
+    - name: implementation
+      label: Technical implementation
+      type: text
+    - name: testing
+      label: What was tested
+      type: text
+    - name: results
+      label: Result
+      type: text
     - name: currentState
       label: Current state
       type: text
@@ -605,19 +746,19 @@ content:
   format: json
   fields:
   - name: background
-    label: Тёмный фон
+    label: Бумага · фон сайта
     type: string
     pattern:
       regex: ^#[0-9a-fA-F]{6}$
       message: 'Введите цвет в формате #RRGGBB'
   - name: panel
-    label: Цвет карточек
+    label: Подложка кадров
     type: string
     pattern:
       regex: ^#[0-9a-fA-F]{6}$
       message: 'Введите цвет в формате #RRGGBB'
-  - name: paper
-    label: Светлая секция и текст
+  - name: ink
+    label: Чернила · основной текст
     type: string
     pattern:
       regex: ^#[0-9a-fA-F]{6}$
@@ -629,23 +770,21 @@ content:
       regex: ^#[0-9a-fA-F]{6}$
       message: 'Введите цвет в формате #RRGGBB'
   - name: accent
-    label: Сигнальный акцент
+    label: Терракота · кнопки и отметки
+    type: string
+    pattern:
+      regex: ^#[0-9a-fA-F]{6}$
+      message: 'Введите цвет в формате #RRGGBB'
+  - name: night
+    label: Индиго · раздел Enterprise Engine
     type: string
     pattern:
       regex: ^#[0-9a-fA-F]{6}$
       message: 'Введите цвет в формате #RRGGBB'
   - name: heroImage
-    label: Фон первого экрана
+    label: Иллюстрация первого экрана
     type: image
-  - name: heroPosition
-    label: 'Позиция фона (например: center 62%)'
-    type: string
-  - name: heroShade
-    label: Затемнение фона, от 0 до 1
-    type: number
-    options:
-      min: 0
-      max: 1
+    description: Формат 3:2, от 1200 px по ширине, светлый фон. Уменьшенные версии создаются при сборке.
   - name: headlineScale
     label: Размер большого заголовка
     type: select
@@ -686,19 +825,32 @@ content:
       label: Статус
       type: string
     - name: deckLabel
-      label: Надпись над слайдами
+      label: Название блока объяснений / доступность
       type: string
-    - name: previous
-      label: Предыдущий слайд / доступность
+    - name: scheme
+      label: 'Схема: игра → сервисы → платформы (три узла)'
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Узел
+        type: string
+      - name: note
+        label: Пояснение
+        type: string
+      - name: items
+        label: Что внутри
+        type: string
+        list: true
+    - name: schemeLinks
+      label: Подписи двух стрелок схемы
       type: string
-    - name: next
-      label: Следующий слайд / доступность
-      type: string
-    - name: chooseSlide
-      label: Выбор слайда / доступность
-      type: string
+      list: true
     - name: slides
-      label: Объяснительные слайды
+      label: Объяснения под схемой
       type: object
       list:
         collapsible:
@@ -838,19 +990,32 @@ content:
       label: Статус
       type: string
     - name: deckLabel
-      label: Надпись над слайдами
+      label: Название блока объяснений / доступность
       type: string
-    - name: previous
-      label: Предыдущий слайд / доступность
+    - name: scheme
+      label: 'Схема: игра → сервисы → платформы (три узла)'
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Узел
+        type: string
+      - name: note
+        label: Пояснение
+        type: string
+      - name: items
+        label: Что внутри
+        type: string
+        list: true
+    - name: schemeLinks
+      label: Подписи двух стрелок схемы
       type: string
-    - name: next
-      label: Следующий слайд / доступность
-      type: string
-    - name: chooseSlide
-      label: Выбор слайда / доступность
-      type: string
+      list: true
     - name: slides
-      label: Объяснительные слайды
+      label: Объяснения под схемой
       type: object
       list:
         collapsible:
@@ -980,8 +1145,14 @@ content:
   filename: '{fields.slug}.{fields.lang}.mdx'
   format: yaml-frontmatter
   view:
-    fields: [title, lang, rubric, status, date]
-    sort: [date]
+    fields:
+    - title
+    - lang
+    - rubric
+    - status
+    - date
+    sort:
+    - date
   fields:
   - name: title
     label: Заголовок
@@ -995,7 +1166,9 @@ content:
     label: Язык
     type: select
     options:
-      values: [ru, en]
+      values:
+      - ru
+      - en
     required: true
   - name: slug
     label: Адрес (латиница, цифры, дефис)
@@ -1045,7 +1218,9 @@ content:
     label: Статус
     type: select
     options:
-      values: [draft, published]
+      values:
+      - draft
+      - published
     default: draft
   - name: notionUrl
     label: Исходник в Notion

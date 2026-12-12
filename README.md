@@ -33,8 +33,8 @@ src/
   pages/           Routes: RU at the root, EN under en/
   components/      Header, cards, case blocks, Engine map, playable stage, contacts
   scripts/         Analytics hook, playable stage element
-  styles/          base.css (the v0.9 visual system) + site.css (2.0 additions)
-public/            Media, favicon, CNAME, robots.txt — served as is
+  styles/          tokens.css (colours, type, fonts), base.css (frame), components.css, pages.css
+public/            Media, self-hosted fonts (OFL), favicon, CNAME, robots.txt — served as is
 scripts/           Image optimization and post-build checks
 ```
 

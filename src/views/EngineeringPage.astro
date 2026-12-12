@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
 import PageHead from '../components/PageHead.astro';
 import { localePath, type Lang } from '../lib/i18n';
 import { engine, pageCopy } from '../lib/data';
@@ -15,10 +16,9 @@ const eng = engine[lang];
 <BaseLayout lang={lang} path="/engineering/" title={`${page.engineering.title} · POLYUS`} description={page.engineering.description} nav="engineering">
   <PageHead lang={lang} eyebrow="POLYUS / ENGINEERING" title={page.engineering.title} lead={page.engineering.intro} crumbs={[{ label: 'Engineering' }]} />
 
-  <section class="expertise section-block">
+  <section class="section-block">
     <div class="shell">
       <div class="section-head">
-        <p class="eyebrow">01 / EXPERTISE</p>
         <h2>{page.home.expertiseTitle}</h2>
         <p>{page.home.expertiseIntro}</p>
       </div>
@@ -36,20 +36,19 @@ const eng = engine[lang];
     </div>
   </section>
 
-  <section class="engine section-block" aria-labelledby="engine-title">
+  <section class="engine night section-block" aria-labelledby="engine-title">
     <div class="shell">
-      <div class="section-head">
-        <p class="eyebrow">02 / CASE STUDY</p>
-        <h2 id="engine-title">Enterprise<br />Engine</h2>
-        <p>{eng.intro}</p>
+      <div class="engine-intro">
+        <div>
+          <h2 id="engine-title">Enterprise Engine</h2>
+          <p class="engine-lead">{eng.lead}</p>
+        </div>
+        <div>
+          <p>{eng.summary}</p>
+          <p class="engine-status">{eng.status}</p>
+        </div>
       </div>
-      <div class="engine-summary">
-        <p class="engine-lead">{eng.lead}</p>
-        <div><p>{eng.summary}</p><span class="engine-status">{eng.status}</span></div>
-      </div>
-      <div class="section-links" style="margin-top:0">
-        <a class="arrow-link" href={localePath(lang, '/engineering/enterprise-engine/')}><span>{page.home.engineLink}</span> <span aria-hidden="true">↗</span></a>
-      </div>
+      <a class="arrow-link" href={localePath(lang, '/engineering/enterprise-engine/')}>{page.home.engineLink} <Arrow to="right" /></a>
     </div>
   </section>
 </BaseLayout>

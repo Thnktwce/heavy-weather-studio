@@ -1,0 +1,18 @@
+---
+// Three steps as three landings on one trajectory (the line is drawing only; the list carries the order).
+import { t, type Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+}
+const copy = t(Astro.props.lang);
+---
+
+<svg class="method-path" viewBox="0 0 1200 110" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <path d="M8 98C110 34 300 34 412 96M412 96C520 -22 715 -22 813 95" />
+  <circle cx="8" cy="99" r="6" fill="currentColor" stroke="none" /><circle cx="412" cy="99" r="6" fill="currentColor" stroke="none" /><circle cx="818" cy="100" r="7" />
+</svg>
+<ol class="method-steps">
+  <li><h3>{copy.methodOne}</h3><p>{copy.methodOneText}</p></li>
+  <li><h3>{copy.methodTwo}</h3><p>{copy.methodTwoText}</p></li>
+  <li><h3>{copy.methodThree}</h3><p>{copy.methodThreeText}</p></li>
+</ol>
